@@ -32,7 +32,9 @@ open OrdinalRecursion
 #check AlephOmegaOne.separation
 ```
 
-For `γ ≤ β`, `recCof_isLeast` shows that the least domain of a cofinal Σ₁ map into `γ` is unchanged if domains up to `β` are allowed. Under the two strict cofinality inequalities, `OrderType.length_eq_orderType` identifies `OrderType.length P` with Mathlib’s `Ordinal.typeLT` for `P ∈ S_β` with `P ⊆ β∗`. The universe lift in the statement accounts for the type of ordinals in `P`.
+Let `β` be a nonzero limit ordinal. For `γ ≤ β`, `recCof_isLeast` shows that allowing cofinal Σ₁ maps into `γ` with domains up to `β` gives the same least domain as restricting to domains up to `γ`. The identity on `γ` witnesses the bound. For `γ < β` its graph is defined by `x = y ∧ x ∈ γ` with parameter `γ`. For `γ = β` it is equality restricted to the ordinals of `S_β`.
+
+Suppose `sigmaOneCof β < projectum β` and `projectumCof β < projectum β`. For `P ∈ S_β` with `P ⊆ β∗`, `OrderType.length_eq_orderType` identifies `OrderType.length P` with the order type of the ordinals in `P` under `<`. The lift accounts for the higher universe of the subtype of ordinals in `P`. In Mathlib, `open scoped Ordinal` makes `typeLT α` available as notation for `Ordinal.type (α := α) (· < ·)`.
 
 ## Source index
 

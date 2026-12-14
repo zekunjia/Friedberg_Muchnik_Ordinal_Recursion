@@ -66,8 +66,9 @@ theorem exists_pair_for_universal_relation (β : Ordinal.{u}) (h : IsSuccLimit �
 open Eval in
 /-- Suppose β is a nonzero limit ordinal with `cf_Σ₁(β) < β∗` and `cf^β_Σ₁(β∗) < β∗`.
 There are two β-r.e. subsets of β∗, each containing 0 and omitting 1, such that for every
-binary Σ₁ relation W on `S_β` and every `e ∈ S_β`, the test `T(P, N, U, V) ↔ W(e, ⟨P, N, U, V⟩)`
-fails in each direction on a positive input `(P, ∅)` with `P ∈ S_β`, `P ⊆ β∗` and `otp(P) = β∗`. -/
+binary Σ₁ relation `W` on `S_β` and every `e ∈ S_β`, the proposed strong reduction defined by
+`T(P, N, U, V) ↔ W(e, ⟨P, N, U, V⟩)` fails in each direction on a positive input `(P, ∅)`
+with `P ∈ S_β`, `P ⊆ β∗` and `otp(P) = β∗`. -/
 theorem exists_pair_for_all_evaluators (β : Ordinal.{u}) (h : IsSuccLimit β)
     (hc : sigmaOneCof β < projectum β) (hd : projectumCof β < projectum β) :
     ∃ A, Normalized h A ∧

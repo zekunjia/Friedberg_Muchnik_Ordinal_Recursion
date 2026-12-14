@@ -2,11 +2,11 @@
 
 For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable subsets of $`S_\beta`$ such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem].
 
-The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg 1957](#references), [Muchnik 1956](#references)). The ordinal analogue depends on which reducibility one uses.
+The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg57][friedberg], [Muchnik56][muchnik]). The ordinal analogue depends on which reducibility one uses.
 
 ## Friedman’s question
 
-Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ in Jensen’s hierarchy [J72, §2][jensen]. We use $`\Sigma_1(S_\beta)`$ for definability over $`(S_\beta,\in)`$ by a finite, possibly empty, block of unbounded existential quantifiers followed by a bounded formula, with finitely many parameters from $`S_\beta`$ [J72, §0][jensen]. A map is $`\Sigma_1(S_\beta)`$ if its graph is.
+Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ in Jensen’s hierarchy [J72, §2][levels]. We allow finitely many parameters from $`S_\beta`$ in definitions over $`(S_\beta,\in)`$. A $`\Sigma_1(S_\beta)`$ relation is defined by a finite, possibly empty, block of unbounded existential quantifiers followed by a bounded formula. Since $`S_\beta`$ is closed under pairing, [`SigmaOne.packed`](Friedberg_Muchnik_Ordinal_Recursion/Definability/Witness.lean#L16-L37) reduces this block to a single existential quantifier as in [J72, §0][syntax]. A map is $`\Sigma_1(S_\beta)`$ if its graph is.
 
 A set $`A\subseteq S_\beta`$ is **$`\beta`$-recursively enumerable** ($`\beta`$-r.e.) if it is $`\Sigma_1(S_\beta)`$. A set $`P`$ is **$`\beta`$-finite** if $`P\in S_\beta`$ [Fri80, p. 30][post]. For background on projecta and cofinalities, see [CF99, §II][survey].
 
@@ -14,7 +14,7 @@ A set $`A\subseteq S_\beta`$ is **$`\beta`$-recursively enumerable** ($`\beta`$-
 - The **$`\Sigma_1`$ cofinality of $`\beta`$**, denoted by $`\mathrm{cf}_{\Sigma_1}(\beta)`$, is the least $`\delta\le\beta`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta`$.
 - The **$`\Sigma_1^\beta`$ cofinality of $`\beta^\ast`$**, denoted by $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$, is the least $`\delta\le\beta^\ast`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta^\ast`$. The superscript $`\beta`$ indicates that definability is still over $`S_\beta`$.
 
-**The domain bound.** [Friedman 1979, p. 178][minima] takes $`\delta\le\gamma`$ for a limit ordinal $`\gamma\le\beta`$. Here the target is $`\gamma=\beta^\ast`$, itself a limit ordinal (`projectum_limit`). Allowing $`\delta\le\beta`$ gives the same minimum. The identity map on $`\beta^\ast`$ is cofinal. If $`\beta^\ast\lt\beta`$, its graph is defined by $`x=y\land x\in\beta^\ast`$ with parameter $`\beta^\ast`$. If $`\beta^\ast=\beta`$, its graph is defined by the condition that $`x=y`$ and $`x`$ is an ordinal of $`S_\beta`$. Thus the least domain in the wider range is at most $`\beta^\ast`$ and is also a candidate in the narrower range. [`recCof_isLeast`](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Minima.lean#L76-L93) proves the equivalence for every $`\gamma\le\beta`$.
+**The domain bound.** [Fri79, p. 178][minima] bounds the domain by the target limit ordinal, here $`\beta^\ast`$ (`projectum_limit`). Allowing $`\delta\le\beta`$ gives the same minimum. The identity on $`\beta^\ast`$ is a cofinal $`\Sigma_1(S_\beta)`$ map, so the least such $`\delta`$ already satisfies $`\delta\le\beta^\ast`$. [`recCof_isLeast`](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Minima.lean#L84-L93) proves this for every target $`\gamma\le\beta`$.
 
 A **$`\beta`$-r.e. degree** is the equivalence class of a $`\beta`$-r.e. set under mutual [strong $`\beta`$-reducibility](#notation-and-definitions). Strong reducibility is reflexive and transitive (`Strong.refl`, `Strong.trans`), so it orders these degrees [Fri80, p. 30][post]. In [Fri81, Problem 2, p. 43][problem], Friedman asks whether there are incomparable $`\beta`$-r.e. degrees when
 
@@ -43,7 +43,7 @@ The second theorem covers the case where both cofinalities are strictly below $`
 
 ### Lean proofs of known results
 
-Friedman and Sacks announced the following weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs]. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. The second uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
+Friedman and Sacks announced both weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs], where they credit Theorem 3 to S. D. Friedman. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. The second uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -54,7 +54,7 @@ The earlier negative solution in [Fri78, §1, p. 128][first] concerns weak compa
 
 ### Positive inputs
 
-For $`X,Y\subseteq S_\beta`$, a **proposed strong reduction** of $`X`$ to $`Y`$ is a $`\Sigma_1(S_\beta)`$ relation $`T\subseteq S_\beta^4`$. It **fails** at $`(P,N)`$ if the two sides of the [defining equivalence for strong reducibility](#notation-and-definitions) have different truth values at that input. A **positive input** is a pair $`(P,\varnothing)`$ with $`P\in S_\beta`$. The question is whether $`P\subseteq X`$. The word “positive” specifies the form of the question. A failure can be a false positive or a false negative.
+For $`X,Y\subseteq S_\beta`$, a **proposed strong reduction** of $`X`$ to $`Y`$ is a $`\Sigma_1(S_\beta)`$ relation $`T\subseteq S_\beta^4`$. It **fails** at $`(P,N)`$ if the two sides of the [defining equivalence for strong reducibility](#notation-and-definitions) have different truth values at that input. A **positive input** is a pair $`(P,\varnothing)`$ with $`P\in S_\beta`$. It asks whether the $`\beta`$-finite set $`P`$ is contained in $`X`$. Either a false positive or a false negative counts as a failure.
 
 Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. There are $`\beta`$-r.e. sets $`A_0,A_1\subseteq\beta^\ast`$, both containing $`0`$ and omitting $`1`$, with the following property.
 
@@ -126,7 +126,7 @@ x\notin X &\quad\Longleftrightarrow\quad \exists U,V\in S_\beta\ \bigl(E_-(x,U,V
 
 The declaration `signed_iff_weak` combines the two tests into a single relation with an extra argument, as in [Fri80, p. 30][post]. Any two distinct tags suffice. Friedman uses $`0`$ for membership and $`1`$ for nonmembership.
 
-**A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][dynamic]. In their equations (3) and (4), the reduction chooses an enumeration of $`Y`$. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$, which may depend on the input, together with $`V\cap Y=\varnothing`$. Here $`H_Y(U,V)`$ tests $`U\subseteq Y`$ directly, with no common stage required.
+**A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][dynamic]. In their equations (3) and (4), the reduction fixes one enumeration of $`Y`$ for both tests. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$ that may depend on the input, together with $`V\cap Y=\varnothing`$. Restricting a strong reduction to singleton inputs gives weak reducibility (`Strong.weak`). The condition $`U\subseteq Y`$ in ordinary weak reducibility does not by itself supply such a stage.
 
 **Recursive regularity.** Let $`\gamma\lt\beta^\ast`$ and let $`f\colon\gamma\to\beta^\ast`$ be a total function whose graph and its complement in $`S_\beta^2`$ are both $`\Sigma_1`$. The projectum $`\beta^\ast`$ is recursively regular if every such function has bounded range [Fri80, p. 40][regularity]. That is, for each such $`f`$ there is a $`\delta\lt\beta^\ast`$ with $`f(i)\lt\delta`$ for all $`i\lt\gamma`$.
 
@@ -165,17 +165,21 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 
 - **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203). Section and theorem references here follow the author version.
 - **CM90.** C. T. Chong and K. J. Mourad. *Positive solutions to Post’s problem*. In *Recursion Theory Week*, Lecture Notes in Mathematics **1432**, 33–40, Springer, 1990. [DOI](https://doi.org/10.1007/BFb0086112) · [Publisher preview][dynamic].
-- **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI](https://doi.org/10.1073/pnas.43.2.236) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
+- **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI][friedberg] · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
 - **Fri78.** Sy D. Friedman. *Negative solutions to Post’s problem, I*. In *Generalized Recursion Theory II*, Studies in Logic and the Foundations of Mathematics **94**, 127–133, North-Holland, 1978. [DOI](https://doi.org/10.1016/S0049-237X(08)70930-3) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf).
 - **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].
 - **Fri80.** Sy D. Friedman. *Post’s problem without admissibility*. Advances in Mathematics **35**(1), 30–49, 1980. [DOI](https://doi.org/10.1016/0001-8708(80)90042-0) · [Author copy][post].
 - **Fri81.** Sy D. Friedman. *Negative solutions to Post’s problem, II*. Annals of Mathematics **113**(1), 25–43, 1981. [DOI](https://doi.org/10.2307/1971132) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf).
 - **FS77.** Sy D. Friedman and Gerald E. Sacks. *Inadmissible recursion theory*. Bulletin of the American Mathematical Society **83**(2), 255–256, 1977. [DOI](https://doi.org/10.1090/S0002-9904-1977-14289-4) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.gerald.pdf).
 - **J72.** R. Björn Jensen. *The fine structure of the constructible hierarchy*. Annals of Mathematical Logic **4**(3), 229–308, 1972. [DOI](https://doi.org/10.1016/0003-4843(72)90001-0) · [PDF][jensen].
-- **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956.
+- **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956. [Bibliographic record][muchnik].
 
 [problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
+[friedberg]: https://doi.org/10.1073/pnas.43.2.236
+[muchnik]: https://www.ispras.ru/mathbib/pub/pub497.php
 [jensen]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf
+[syntax]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf#page=3
+[levels]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf#page=16
 [beta]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf
 [minima]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=7
 [dynamic]: https://page-one.springer.com/pdf/preview/10.1007/BFb0086112#page=2
