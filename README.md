@@ -71,7 +71,7 @@ The pair $`A_0,A_1`$ is fixed before $`i`$ and $`T`$ are chosen. The witness $`P
 
 The declaration `exists_pair_for_all_evaluators` gives the same conclusion simultaneously for all binary $`\Sigma_1`$ relations $`W\subseteq S_\beta^2`$ and all $`e\in S_\beta`$, with $`T(P,N,U,V)`$ given by $`W(e,\langle P,N,U,V\rangle)`$. Tuples are right-associated Kuratowski pairs.
 
-**Significance.** Strong incomparability alone leaves open which inputs witness failure. Here every proposed reduction in either direction fails on a question of the form “Is $`P\subseteq A_i`$?” with $`P`$ of order type exactly $`\beta^\ast`$. The reduction may still use both membership and nonmembership information about the oracle $`A_{1-i}`$.
+**Significance.** Under the two strict inequalities $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, we prove a stronger conclusion. For the pair constructed above, every proposed strong reduction in either direction fails on a containment question “Is $`P\subseteq A_i`$?” with $`P`$ of order type exactly $`\beta^\ast`$. The reduction may still use both membership and nonmembership information about the oracle $`A_{1-i}`$. The general strong incomparability theorem holds for every nonzero limit ordinal and leaves the form of the witnessing input unspecified.
 
 ## Examples
 
