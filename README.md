@@ -1,78 +1,111 @@
 # Strong and weak reducibility in ordinal recursion theory
 
-For every nonzero limit ordinal $\beta$, there are two $\beta$-recursively enumerable sets such that neither is strongly $\beta$-reducible to the other. These Lean 4 proofs also give a level $S_\beta$ at which, assuming $V=L$, any two subsets of $S_\beta$ are comparable under weak $\beta$-reducibility.
+For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable sets such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem].
+
+The classical [Friedberg–Muchnik theorem](#references) gives two recursively enumerable sets of natural numbers of incomparable Turing degrees. The ordinal analogue depends on which reducibility one uses.
+
+## Friedman’s question
+
+Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ in Jensen’s hierarchy [J72, §2][jensen]. A set $`A\subseteq S_\beta`$ is **$`\beta`$-recursively enumerable** ($`\beta`$-r.e.) if it is $`\Sigma_1`$-definable over $`(S_\beta,\in)`$ with finitely many parameters from $`S_\beta`$. We use this convention for all relations and for the graphs of functions, following [Fri79][beta] and [CF99, §II][survey].
+
+- The **$`\Sigma_1`$-projectum** $`p=\beta^*`$ is the least ordinal admitting a $`\Sigma_1`$ injection from $`\beta`$.
+- Write $`c`$ and $`d`$ for the least ordinals admitting $`\Sigma_1`$ cofinal maps into $`\beta`$ and $`p`$, respectively. Both maps are total on their stated domains. In particular, the map into $`p`$ is defined over $`S_\beta`$.
+
+[Friedman, Problem 2, p. 43][problem] asks whether there are incomparable $`\beta`$-r.e. degrees when $`c,d\lt p`$ and $`c\ne d`$. These are degrees under [strong $`\beta`$-reducibility](#notation-and-definitions). On the same page Friedman credits Harrington with the case $`c=d\lt p`$.
+
+Post’s problem as stated in [Fri80, p. 30][post] and [CF99, §II][reductions] asks for **weakly** incomparable $`\beta`$-r.e. sets. Strong reducibility implies weak reducibility (`Strong.weak`), so weak incomparability implies strong incomparability. The [second example](#examples) shows that the converse fails under $`V=L`$.
 
 ## Main results
 
-Fix a nonzero limit ordinal $\beta$. Write $\beta=\omega\cdot\xi$ and $M=S_\beta=J_\xi$, where $J$ is the Jensen hierarchy. A $\beta$-recursively enumerable ($\beta$-r.e.) set is a subset of $M$ defined over $(M,\in)$ by a $\Sigma_1$ formula with finitely many parameters from $M$. All definability conditions below use this convention.
+All Lean declarations below are in the namespace `OrdinalRecursion`.
 
-The **projectum** $p$ is the least ordinal for which there is a $\Sigma_1$ injection $\beta\to p$. Write $c$ for the least ordinal admitting a $\Sigma_1$ cofinal map into $\beta$, and $d$ for the least ordinal admitting one into $p$. In each case the map is total on its stated domain, and definability refers to its graph.
-
-The Lean declarations below are in the namespace `OrdinalRecursion`.
+### New results
 
 | Statement | Lean declaration |
-|---|---|
-| There exist two strongly incomparable $\beta$-r.e. subsets of $M$. | `exists_strongly_incomparable` |
-| If $c\lt p$ and $d\lt p$, there are two $\beta$-r.e. subsets of $p$ for which every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) of order type $p$. | `exists_full_support_disagreement` |
-| If $p\le c$, there are weakly incomparable $\beta$-r.e. subsets of $M$. | `weak_incomparable_high` |
-| The projectum $p$ is recursively regular exactly when $d=p$. In this case there are weakly incomparable $\beta$-r.e. subsets of $p$. | `regularity_and_weak_incomparability` |
+| --- | --- |
+| For every nonzero limit ordinal $`\beta`$ there are strongly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$. The case $`c,d\lt p`$ with $`c\ne d`$ answers [Fri81, Problem 2][problem]. | `exists_strongly_incomparable` |
+| If $`c,d\lt p`$, there are two $`\beta`$-r.e. subsets of $`p`$ such that every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) of order type $`p`$. This strengthens the conclusion for both $`c=d`$ and $`c\ne d`$. | `exists_full_support_disagreement` |
+
+Since the identity on $`p`$ witnesses $`d\le p`$, the case $`c,d\lt p`$ together with the two weak incomparability results below covers every nonzero limit ordinal.
+
+### Lean proofs of known results
+
+Friedman and Sacks announced the two weak incomparability results in [FS77, Theorems 2 and 3][fs]. Friedman’s [Theorem 3.13][high] includes $`p=c`$. For [Theorem 9][regular], `regular_iff` identifies [recursive regularity](#notation-and-definitions) of $`p`$ with $`d=p`$.
+
+| Statement | Lean declaration |
+| --- | --- |
+| If $`p\le c`$, there are weakly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$ [Fri79, Theorem 3.13, p. 195][high]. | `weak_incomparable_high` |
+| If $`p`$ is recursively regular, there are weakly incomparable $`\beta`$-r.e. subsets of $`p`$ [Fri80, Theorem 9, p. 43][regular]. | `regularity_and_weak_incomparability` |
+| Assuming $`V=L`$, at $`\beta=\aleph^L_{\omega_1}\cdot\omega`$ any two subsets of $`S_\beta`$ are weakly comparable. See [Fri81, Theorem 10(ii), p. 35][comparison] and [CF99, §II, discussion of Theorem 3][negative]. | `AlephOmegaOne.compare` |
+
+Immediately after Theorem 10, Friedman states the weak comparability conclusion for subsets of $`\beta`$, as do Chong and Friedman in their survey. The Lean proof treats arbitrary subsets of $`S_\beta`$. The earlier negative solution in [Fri78, §1, p. 128][first] concerns $`\beta`$-r.e. sets at the $`\omega`$-th primitive-recursively closed ordinal above $`\aleph^L_{\omega_1}`$.
 
 ### Positive inputs
 
-A positive input is a pair $(P,\varnothing)$ with $P\in M$. Suppose $c\lt p$ and $d\lt p$. There exist $\beta$-r.e. sets $A_0,A_1\subseteq p$, both containing $0$ and omitting $1$, with the following property. For each $i\in\{0,1\}$ and each $\Sigma_1$ relation $T\subseteq M^4$, there is a $P\in M$ with $P\subseteq p$ and $\operatorname{otp}(P)=p$ such that
+A positive input has the form $`(P,\varnothing)`$ with $`P\in S_\beta`$. Suppose $`c,d\lt p`$. There are $`\beta`$-r.e. sets $`A_0,A_1\subseteq p`$, both containing $`0`$ and omitting $`1`$, with the following property. For every $`i\in\lbrace 0,1\rbrace`$ and every $`\Sigma_1`$ relation $`T\subseteq S_\beta^4`$, there is a $`P\in S_\beta`$ with $`P\subseteq p`$ and $`\operatorname{otp}(P)=p`$ such that
 
-$$
-\neg\left(P\subseteq A_i\ \longleftrightarrow\quad
-\exists U,V\in M\ \bigl(T(P,\varnothing,U,V)\land U\subseteq A_{1-i}\land V\cap A_{1-i}=\varnothing\bigr)\right).
-$$
+```math
+\neg\Bigl(P\subseteq A_i\ \longleftrightarrow\quad
+  \exists U,V\in S_\beta\,
+  \bigl(T(P,\varnothing,U,V)\land U\subseteq A_{1-i}\land V\cap A_{1-i}=\varnothing\bigr)\Bigr).
+```
 
-The pair is fixed before choosing $i$ or $T$. The witness $P$ may depend on both. The sets $U$ and $V$ range over the whole level. The declaration `exists_pair_for_all_evaluators` gives the same conclusion simultaneously for all binary $\Sigma_1$ relations $W\subseteq M^2$ and all indices $e\in M$, with $T(P,N,U,V)$ given by $W(e,\langle P,N,U,V\rangle)$. Tuples are right-associated Kuratowski pairs.
+The pair $`A_0,A_1`$ is fixed before $`i`$ and $`T`$ are chosen. The witness $`P`$ may depend on both. The order type is taken in the ordinal ordering of $`p`$. The sets $`U,V`$ range over all of $`S_\beta`$.
+
+The declaration `exists_pair_for_all_evaluators` gives the same conclusion simultaneously for all binary $`\Sigma_1`$ relations $`W\subseteq S_\beta^2`$ and all $`e\in S_\beta`$, with $`T(P,N,U,V)`$ given by $`W(e,\langle P,N,U,V\rangle)`$. Tuples are right-associated Kuratowski pairs.
 
 ## Examples
 
-The heights use ordinal multiplication. The notation $\aleph^L_\eta$ denotes the infinite cardinal of index $\eta$ in the constructible universe, starting at $\omega$. The hypothesis $V=L$ means that every set belongs to some Jensen level.
+Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constructible universe, starting with $`\aleph^L_0=\omega`$. Multiplication is ordinal multiplication. The hypothesis $`V=L`$ says that every set belongs to some Jensen level.
 
-| Level $\beta$ | Hypothesis | $p$ | $c$ | $d$ | Lean declaration |
-|---|---|---|---|---|---|
-| $\aleph^L_\omega\cdot\omega$ | None | $\aleph^L_\omega$ | $\omega$ | $\omega$ | `AlephOmega.minima` |
-| $\aleph^L_{\omega_1}\cdot\omega$ | $V=L$ | $\aleph^L_{\omega_1}$ | $\omega$ | $\omega_1$ | `AlephOmegaOne.minima` |
+| Level $`\beta`$ | Hypothesis | $`p`$ | $`c`$ | $`d`$ | Lean declarations |
+| --- | --- | --- | --- | --- | --- |
+| $`\aleph^L_\omega\cdot\omega`$ | None | $`\aleph^L_\omega`$ | $`\omega`$ | $`\omega`$ | `AlephOmega.isAlephL`, `AlephOmega.minima` |
+| $`\aleph^L_{\omega_1}\cdot\omega`$ | $`V=L`$ | $`\aleph^L_{\omega_1}`$ | $`\omega`$ | $`\omega_1`$ | `AlephOmegaOne.isAlephL`, `AlephOmegaOne.minima` |
 
-The first row gives an unconditional example with $c\lt p$ and $d\lt p$. The declaration `exists_level_with_full_support_disagreement` gives the level and the witnesses together. Under $V=L$ at the second level, `AlephOmegaOne.compare` proves weak comparability of arbitrary subsets of $M$. In particular, `AlephOmegaOne.separation` gives two weakly comparable $\beta$-r.e. sets that are strongly incomparable.
+- **Equal cofinalities.** The first level realizes $`c=d\lt p`$ without assuming $`V=L`$. The declaration `AlephOmega.disagreement_at_height` gives the positive-input conclusion at this level. The existential statement is `exists_level_with_full_support_disagreement`.
+- **Unequal cofinalities.** Under $`V=L`$, the second level realizes $`c\ne d`$ with $`c,d\lt p`$. The proof of `AlephOmegaOne.separation` uses `AlephOmegaOne.compare` to obtain two $`\beta`$-r.e. subsets of $`p`$ that are strongly incomparable and weakly comparable.
 
 ## Notation and definitions
 
-Let $X,Y\subseteq M$. For $P,N\in M$, write
+Let $`X,Y\subseteq S_\beta`$. For $`P,N\in S_\beta`$, write
 
-$$
+```math
 H_X(P,N)\quad\Longleftrightarrow\quad P\subseteq X\ \land\ N\cap X=\varnothing.
-$$
+```
 
-**Strong reducibility.** A strong $\beta$-reduction of $X$ to $Y$ is one $\Sigma_1$ relation $T$ such that for every $P,N\in M$,
+**Strong reducibility.** We write $`X\le_\beta Y`$ if there is a single $`\Sigma_1`$ relation $`T\subseteq S_\beta^4`$ such that for all $`P,N\in S_\beta`$,
 
-$$
+```math
 H_X(P,N)\quad\Longleftrightarrow\quad
-\exists U,V\in M\ \bigl(T(P,N,U,V)\land H_Y(U,V)\bigr).
-$$
+\exists U,V\in S_\beta\ \bigl(T(P,N,U,V)\land H_Y(U,V)\bigr).
+```
 
-**Weak reducibility.** A weak $\beta$-reduction of $X$ to $Y$ consists of two $\Sigma_1$ relations $E_+$ and $E_-$ such that for every $x\in M$,
+The declaration `strong_iff_separate` proves equivalence with the two tests in [CF99, §II][reductions]. One tests $`P\subseteq X`$ and the other tests $`N\cap X=\varnothing`$, each using its own $`\Sigma_1`$ relation and the same oracle $`Y`$.
 
-$$
+**Weak reducibility.** We write $`X\le_{w\beta}Y`$ if there are $`\Sigma_1`$ relations $`E_+,E_-\subseteq S_\beta^3`$ such that for all $`x\in S_\beta`$,
+
+```math
 \begin{aligned}
-x\in X &\quad\Longleftrightarrow\quad \exists U,V\in M\ \bigl(E_+(x,U,V)\land H_Y(U,V)\bigr),\\
-x\notin X &\quad\Longleftrightarrow\quad \exists U,V\in M\ \bigl(E_-(x,U,V)\land H_Y(U,V)\bigr).
+x\in X &\quad\Longleftrightarrow\quad \exists U,V\in S_\beta\ \bigl(E_+(x,U,V)\land H_Y(U,V)\bigr),\\
+x\notin X &\quad\Longleftrightarrow\quad \exists U,V\in S_\beta\ \bigl(E_-(x,U,V)\land H_Y(U,V)\bigr).
 \end{aligned}
-$$
+```
 
-**Recursive regularity.** The projectum $p$ is recursively regular if every total $f\colon\gamma\to p$ with $\gamma\lt p$ whose graph and its complement are $\Sigma_1$ has bounded range in $p$. Explicitly, some $\delta\lt p$ satisfies $f(i)\lt \delta$ for all $i\lt \gamma$.
+The declaration `signed_iff_weak` proves equivalence with the formulation in [Fri80, p. 30][post] using one relation with an extra argument to distinguish the two tests.
+
+**Recursive regularity.** Let $`\gamma\lt p`$ and let $`f\colon\gamma\to p`$ be a total function whose graph and its complement in $`S_\beta^2`$ are both $`\Sigma_1`$. The projectum $`p`$ is recursively regular if every such function has bounded range [Fri80, p. 40][regularity]. That is, for each such $`f`$ there is a $`\delta\lt p`$ with $`f(i)\lt\delta`$ for all $`i\lt\gamma`$.
 
 | Notation | Lean expression |
-|---|---|
-| $M$ and its membership relation | `Obj β`, `Mem` |
-| $X$ is $\beta$-r.e. | `Native1 Mem X` |
-| $p$, $c$, $d$ | `projectum β`, `c β`, `d β` |
-| $H_X(P,N)$ | `H Mem X P N` |
-| Strong and weak reducibility | `Strong Mem X Y`, `Weak Mem X Y` |
-| Recursive regularity of $p$ | `RecRegular β` |
+| --- | --- |
+| $`S_\beta`$ and its membership relation | `Obj β`, `Mem` |
+| $`X`$ is $`\beta`$-r.e. | `Native1 Mem X` |
+| $`p`$, $`c`$, $`d`$ | `projectum β`, `c β`, `d β` |
+| $`H_X(P,N)`$ | `H Mem X P N` |
+| $`X\le_\beta Y`$, $`X\le_{w\beta}Y`$ | `Strong Mem X Y`, `Weak Mem X Y` |
+| Recursive regularity of $`p`$ | `RecRegular β` |
+| $`\rho=\aleph^L_\eta`$ | `IsAlephL η ρ` |
+| $`V=L`$ | `AlephOmegaOne.Constructible` |
 
 ## Build and verify
 
@@ -85,3 +118,29 @@ lake env lean Verify.lean
 ```
 
 The [verification file](Verify.lean) checks the statements and audits the axiom dependencies of every local declaration. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See [Using the library](BUILD.md) for imports, the source index and kernel replay.
+
+## References
+
+- **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203).
+- **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI](https://doi.org/10.1073/pnas.43.2.236) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
+- **Fri78.** Sy D. Friedman. *Negative solutions to Post’s problem, I*. In *Generalized Recursion Theory II*, Studies in Logic and the Foundations of Mathematics **94**, 127–133, North-Holland, 1978. [DOI](https://doi.org/10.1016/S0049-237X(08)70930-3) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf).
+- **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].
+- **Fri80.** Sy D. Friedman. *Post’s problem without admissibility*. Advances in Mathematics **35**, 30–49, 1980. [DOI](https://doi.org/10.1016/0001-8708(80)90042-0) · [Author copy][post].
+- **Fri81.** Sy D. Friedman. *Negative solutions to Post’s problem, II*. Annals of Mathematics **113**(1), 25–43, 1981. [DOI](https://doi.org/10.2307/1971132) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf).
+- **FS77.** Sy D. Friedman and Gerald E. Sacks. *Inadmissible recursion theory*. Bulletin of the American Mathematical Society **83**(2), 255–256, 1977. [DOI](https://doi.org/10.1090/S0002-9904-1977-14289-4) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.gerald.pdf).
+- **J72.** R. Björn Jensen. *The fine structure of the constructible hierarchy*. Annals of Mathematical Logic **4**(3), 229–308, 1972. [DOI](https://doi.org/10.1016/0003-4843(72)90001-0) · [PDF][jensen].
+- **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956.
+
+[problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
+[jensen]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf
+[beta]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf
+[survey]: https://arxiv.org/pdf/math/9609203#page=13
+[reductions]: https://arxiv.org/pdf/math/9609203#page=14
+[post]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf
+[fs]: https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.gerald.pdf#page=2
+[high]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=24
+[regular]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf#page=14
+[comparison]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=12
+[negative]: https://arxiv.org/pdf/math/9609203#page=16
+[first]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf#page=2
+[regularity]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf#page=11
