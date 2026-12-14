@@ -71,6 +71,8 @@ The pair $`A_0,A_1`$ is fixed before $`i`$ and $`T`$ are chosen. The witness $`P
 
 The declaration `exists_pair_for_all_evaluators` gives the same conclusion simultaneously for all binary $`\Sigma_1`$ relations $`W\subseteq S_\beta^2`$ and all $`e\in S_\beta`$, with $`T(P,N,U,V)`$ given by $`W(e,\langle P,N,U,V\rangle)`$. Tuples are right-associated Kuratowski pairs.
 
+**Significance.** Strong incomparability alone leaves open which inputs witness failure. Here every proposed reduction in either direction fails on a question of the form “Is $`P\subseteq A_i`$?” with $`P`$ of order type exactly $`\beta^\ast`$. The reduction may still use both membership and nonmembership information about the oracle $`A_{1-i}`$.
+
 ## Examples
 
 Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constructible universe, starting with $`\aleph^L_0=\omega`$. Multiplication is ordinal multiplication. The hypothesis $`V=L`$ says that every set belongs to some Jensen level.
