@@ -32,15 +32,35 @@ open OrdinalRecursion
 
 ## Source index
 
+The links show paths relative to the [Friedberg_Muchnik_Ordinal_Recursion](Friedberg_Muchnik_Ordinal_Recursion/) source directory. A path such as
+`Regular/Actions` corresponds to the Lean import `Friedberg_Muchnik_Ordinal_Recursion.Regular.Actions`.
+Declarations live in the `OrdinalRecursion` namespace and its subnamespaces.
+
 | Topic | Files |
 |---|---|
-| Jensen hierarchy and membership | [Hierarchy](Friedberg_Muchnik_Ordinal_Recursion/Hierarchy.lean), [Levels](Friedberg_Muchnik_Ordinal_Recursion/Levels.lean) |
-| $\Sigma_1$ definability and reducibility | [Syntax](Friedberg_Muchnik_Ordinal_Recursion/Syntax.lean), [Supports](Friedberg_Muchnik_Ordinal_Recursion/Supports.lean), [Tables](Friedberg_Muchnik_Ordinal_Recursion/Tables.lean) |
-| Projectum and cofinalities | [Minima](Friedberg_Muchnik_Ordinal_Recursion/Minima.lean) |
-| Strong incomparability and universal relations | [Results](Friedberg_Muchnik_Ordinal_Recursion/Results.lean), [Universal](Friedberg_Muchnik_Ordinal_Recursion/Universal.lean) |
-| Weak incomparability and recursive regularity | [RegularSubset](Friedberg_Muchnik_Ordinal_Recursion/RegularSubset.lean), [RegularGraph](Friedberg_Muchnik_Ordinal_Recursion/RegularGraph.lean) |
-| Cardinals of $L$ and the two examples | [AlephIndex](Friedberg_Muchnik_Ordinal_Recursion/AlephIndex.lean), [Examples](Friedberg_Muchnik_Ordinal_Recursion/Examples.lean) |
-| Weak comparability under $V=L$ | [AlephOmegaOneComparison](Friedberg_Muchnik_Ordinal_Recursion/AlephOmegaOneComparison.lean) |
+| Jensen levels and membership | [Jensen/Hierarchy](Friedberg_Muchnik_Ordinal_Recursion/Jensen/Hierarchy.lean), [Jensen/Levels](Friedberg_Muchnik_Ordinal_Recursion/Jensen/Levels.lean) |
+| Formulas and definable relations | [Definability/Syntax](Friedberg_Muchnik_Ordinal_Recursion/Definability/Syntax.lean), [Definability/Strict](Friedberg_Muchnik_Ordinal_Recursion/Definability/Strict.lean), [Reducibility/Tables](Friedberg_Muchnik_Ordinal_Recursion/Reducibility/Tables.lean) |
+| Oracle supports and reducibility | [Reducibility/Supports](Friedberg_Muchnik_Ordinal_Recursion/Reducibility/Supports.lean), [Reducibility/Reductions](Friedberg_Muchnik_Ordinal_Recursion/Reducibility/Reductions.lean), [Reducibility/Variants](Friedberg_Muchnik_Ordinal_Recursion/Reducibility/Variants.lean) |
+| Definable maps, projectum and cofinalities | [Recursion/OrdinalGraphs](Friedberg_Muchnik_Ordinal_Recursion/Recursion/OrdinalGraphs.lean), [Recursion/Minima](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Minima.lean), [Recursion/Threshold](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Threshold.lean) |
+| Order type and the full support criterion | [OrderType/Enumeration](Friedberg_Muchnik_Ordinal_Recursion/OrderType/Enumeration.lean), [OrderType/Cardinal](Friedberg_Muchnik_Ordinal_Recursion/OrderType/Cardinal.lean) |
+| Universal relations and their codes | [Eval/Universal](Friedberg_Muchnik_Ordinal_Recursion/Eval/Universal.lean), [Eval/FixedPoint](Friedberg_Muchnik_Ordinal_Recursion/Eval/FixedPoint.lean), [Eval/Diagonal](Friedberg_Muchnik_Ordinal_Recursion/Eval/Diagonal.lean) |
+| Strong incomparability and positive inputs | [Results](Friedberg_Muchnik_Ordinal_Recursion/Results.lean), [Endpoints](Friedberg_Muchnik_Ordinal_Recursion/Endpoints.lean) |
+| Weak incomparability and recursive regularity | [Regular/Subset](Friedberg_Muchnik_Ordinal_Recursion/Regular/Subset.lean), [Regular/Graph](Friedberg_Muchnik_Ordinal_Recursion/Regular/Graph.lean) |
+| Cardinals of $L$ and the constructibility assumption | [Examples/AlephOmega/Cardinal](Friedberg_Muchnik_Ordinal_Recursion/Examples/AlephOmega/Cardinal.lean), [Examples/AlephOmegaOne/Small](Friedberg_Muchnik_Ordinal_Recursion/Examples/AlephOmegaOne/Small.lean), [Examples/AlephIndex](Friedberg_Muchnik_Ordinal_Recursion/Examples/AlephIndex.lean) |
+| Cofinalities, weak comparison and separation | [Examples/AlephOmega/Cofinalities](Friedberg_Muchnik_Ordinal_Recursion/Examples/AlephOmega/Cofinalities.lean), [Examples/AlephOmegaOne/Comparison](Friedberg_Muchnik_Ordinal_Recursion/Examples/AlephOmegaOne/Comparison.lean), [Examples/Separation](Friedberg_Muchnik_Ordinal_Recursion/Examples/Separation.lean) |
+
+### Following the proofs
+
+Start with [Results](Friedberg_Muchnik_Ordinal_Recursion/Results.lean). The case split compares `sigmaOneCof β` and `projectumCof β` with `projectum β`.
+
+- **Both cofinalities strictly below the projectum.** [Recursion/Threshold](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Threshold.lean) defines `theta β` and `kappa β`.
+  When `theta β ≤ kappa β`, follow [Short/Machine/Solution](Friedberg_Muchnik_Ordinal_Recursion/Short/Machine/Solution.lean) and [Short/Run/Consequences](Friedberg_Muchnik_Ordinal_Recursion/Short/Run/Consequences.lean).
+  When `kappa β < theta β`, [Long/Run/Existence](Friedberg_Muchnik_Ordinal_Recursion/Long/Run/Existence.lean) constructs the run and [Long/Run/Consequences](Friedberg_Muchnik_Ordinal_Recursion/Long/Run/Consequences.lean) proves the disagreement.
+  Both branches use the priority arguments in [Priority/Short](Friedberg_Muchnik_Ordinal_Recursion/Priority/Short.lean) and [Priority/Disagreement](Friedberg_Muchnik_Ordinal_Recursion/Priority/Disagreement.lean), respectively.
+- **Cofinality at least the projectum.** When `projectum β ≤ sigmaOneCof β`, [HighOrdinal/Solution](Friedberg_Muchnik_Ordinal_Recursion/HighOrdinal/Solution.lean) proves weak incomparability.
+- **Recursively regular projectum.** When `projectumCof β = projectum β`, [Regular/Subset](Friedberg_Muchnik_Ordinal_Recursion/Regular/Subset.lean) obtains two weakly incomparable subsets of `projectum β`.
+  For `sigmaOneCof β < projectum β`, the proof starts with `Regular.Setting` in [Regular/Actions](Friedberg_Muchnik_Ordinal_Recursion/Regular/Actions.lean) and concludes in [Regular/Solution](Friedberg_Muchnik_Ordinal_Recursion/Regular/Solution.lean).
+  For `sigmaOneCof β = projectum β` and `projectum β < sigmaOneCof β`, see [EqualCase/Solution](Friedberg_Muchnik_Ordinal_Recursion/EqualCase/Solution.lean) and [OrdinalSubset/Solution](Friedberg_Muchnik_Ordinal_Recursion/OrdinalSubset/Solution.lean), respectively.
 
 ## Additional checks
 
@@ -48,6 +68,9 @@ open OrdinalRecursion
 lake env lean scripts/Dependencies.lean
 lake env leanchecker --fresh -v Friedberg_Muchnik_Ordinal_Recursion
 lake env lean scripts/Replay.lean
+lake shake --add-public
 ```
 
 [Dependencies.lean](scripts/Dependencies.lean) follows the types and bodies of the main proofs. It rejects unexpected axioms and unsafe or partial dependencies. The second command replays the library and its dependencies in a fresh kernel environment. [Replay.lean](scripts/Replay.lean) separately replays the modules in import order and checks that the main declarations are theorems.
+
+The import check uses `--add-public` to preserve the library’s public exports. The main file explicitly re-exports [Examples/Separation](Friedberg_Muchnik_Ordinal_Recursion/Examples/Separation.lean) so that a single import includes both examples.

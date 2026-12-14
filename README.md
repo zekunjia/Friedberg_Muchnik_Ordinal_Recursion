@@ -39,7 +39,7 @@ The identity map on $`\beta^\ast`$ witnesses $`\mathrm{cf}^{\beta}_{\Sigma_1}(\b
 
 ### Lean proofs of known results
 
-Friedman and Sacks announced the two weak incomparability results in [FS77, Theorems 2 and 3][fs]. Friedman’s [Theorem 3.13][high] includes the case $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)`$. For [Theorem 9][regular], `regular_iff` identifies [recursive regularity](#notation-and-definitions) of $`\beta^\ast`$ with $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$.
+Friedman and Sacks announced the two weak incomparability results in [FS77, Theorems 2 and 3][fs]. Friedman’s [Theorem 3.13][high] includes the case $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)`$. For [Theorem 9][regular], `recRegular_iff` identifies [recursive regularity](#notation-and-definitions) of $`\beta^\ast`$ with $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$.
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -124,8 +124,8 @@ The declaration `signed_iff_weak` proves equivalence with the formulation in [Fr
 | $`S_\beta`$ and its membership relation | `Obj β`, `Mem` |
 | $`X`$ is $`\beta`$-r.e. | `Native1 Mem X` |
 | $`\beta^\ast`$ | `projectum β` |
-| $`\mathrm{cf}_{\Sigma_1}(\beta)`$ | `recCof β β` |
-| $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$ | `recCof β (projectum β)` |
+| $`\mathrm{cf}_{\Sigma_1}(\beta)`$ | `sigmaOneCof β` (`recCof β β`) |
+| $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$ | `projectumCof β` (`recCof β (projectum β)`) |
 | $`H_X(P,N)`$ | `H Mem X P N` |
 | $`X\le_\beta Y`$, $`X\le_{w\beta}Y`$ | `Strong Mem X Y`, `Weak Mem X Y` |
 | Recursive regularity of $`\beta^\ast`$ | `RecRegular β` |
