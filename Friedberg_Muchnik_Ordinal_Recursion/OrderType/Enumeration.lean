@@ -90,8 +90,9 @@ theorem index_total (h : IsSuccLimit β) (l : CofBelow β) (sub : Below X)
 def Realized (X : Obj β) (i : Ordinal.{u}) : Prop :=
   ∃ x y, Index X x y ∧ y.val = i.toZFSet
 
-/-- The least ordinal omitted by the indices assigned by `Index`. Under `CofBelow β`
-at a nonzero limit β, this is the order type of `X` whenever `X ⊆ β∗`. -/
+/-- The least ordinal omitted by `Index`. For a nonzero limit β with `CofBelow β`
+and `X ⊆ β∗`, this is the order type of `X` by `index_total`, `Index.strict` and `index_range`.
+The equivalence for `length X = β∗` is `OrderType.fullSupport_iff`. -/
 noncomputable def length (X : Obj β) : Ordinal.{u} :=
   sInf {i | ¬ Realized X i}
 

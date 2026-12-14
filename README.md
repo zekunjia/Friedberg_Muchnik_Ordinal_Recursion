@@ -12,7 +12,7 @@ Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ i
 - The **$`\Sigma_1`$ cofinality of $`\beta`$**, denoted by $`\mathrm{cf}_{\Sigma_1}(\beta)`$, is the least $`\delta\le\beta`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta`$.
 - The **$`\Sigma_1^\beta`$ cofinality of $`\beta^\ast`$**, denoted by $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$, is the least $`\delta\le\beta`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta^\ast`$. The superscript $`\beta`$ indicates that definability is still over $`S_\beta`$.
 
-[Friedman, Problem 2, p. 43][problem] asks whether there are incomparable $`\beta`$-r.e. degrees under [strong $`\beta`$-reducibility](#notation-and-definitions) when
+In [Fri81, Problem 2, p. 43][problem], Friedman asks whether there are incomparable $`\beta`$-r.e. degrees under [strong $`\beta`$-reducibility](#notation-and-definitions) when
 
 ```math
 \mathrm{cf}_{\Sigma_1}(\beta)<\beta^\ast,\qquad
@@ -86,7 +86,7 @@ Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constru
 | Identification of the cardinal | `AlephOmega.isAlephL` | `AlephOmegaOne.isAlephL` |
 | Projectum and cofinalities | `AlephOmega.minima` | `AlephOmegaOne.minima` |
 
-- **Equal cofinalities.** At the first level $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\omega\lt\beta^\ast`$ without assuming $`V=L`$. The declaration `AlephOmega.disagreement_at_height` gives the positive-input conclusion at this level. The existential statement is `exists_level_with_full_support_disagreement`.
+- **Equal cofinalities.** At the first level $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\omega\lt\beta^\ast`$ without assuming $`V=L`$. The declaration `AlephOmega.disagreement_at_height` proves the positive-input conclusion for the universal table `codedTable`. By `codedTable_spec`, every proposed strong reduction occurs in this table. The existential statement is `exists_level_with_full_support_disagreement`.
 - **Unequal cofinalities.** Under $`V=L`$, the second level satisfies $`\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\omega_1=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. The proof of `AlephOmegaOne.separation` uses `AlephOmegaOne.compare` to obtain two $`\beta`$-r.e. subsets of $`\beta^\ast`$ that are strongly incomparable and weakly comparable.
 
 ## Notation and definitions
@@ -150,7 +150,7 @@ The [verification file](Verify.lean) checks the statements and audits the axiom 
 - **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI](https://doi.org/10.1073/pnas.43.2.236) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
 - **Fri78.** Sy D. Friedman. *Negative solutions to Post’s problem, I*. In *Generalized Recursion Theory II*, Studies in Logic and the Foundations of Mathematics **94**, 127–133, North-Holland, 1978. [DOI](https://doi.org/10.1016/S0049-237X(08)70930-3) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf).
 - **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].
-- **Fri80.** Sy D. Friedman. *Post’s problem without admissibility*. Advances in Mathematics **35**, 30–49, 1980. [DOI](https://doi.org/10.1016/0001-8708(80)90042-0) · [Author copy][post].
+- **Fri80.** Sy D. Friedman. *Post’s problem without admissibility*. Advances in Mathematics **35**(1), 30–49, 1980. [DOI](https://doi.org/10.1016/0001-8708(80)90042-0) · [Author copy][post].
 - **Fri81.** Sy D. Friedman. *Negative solutions to Post’s problem, II*. Annals of Mathematics **113**(1), 25–43, 1981. [DOI](https://doi.org/10.2307/1971132) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf).
 - **FS77.** Sy D. Friedman and Gerald E. Sacks. *Inadmissible recursion theory*. Bulletin of the American Mathematical Society **83**(2), 255–256, 1977. [DOI](https://doi.org/10.1090/S0002-9904-1977-14289-4) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.gerald.pdf).
 - **J72.** R. Björn Jensen. *The fine structure of the constructible hierarchy*. Annals of Mathematical Logic **4**(3), 229–308, 1972. [DOI](https://doi.org/10.1016/0003-4843(72)90001-0) · [PDF][jensen].

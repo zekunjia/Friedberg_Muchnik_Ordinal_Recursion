@@ -71,6 +71,44 @@ theorem Index.reflect (h : IsSuccLimit β) (l : CofBelow β)
   · have q := s.strict h l r v
     exact (lt_asymm (rank_lt_of_mem lt) (rank_lt_of_mem q)).elim
 
+/-- The order type of the ordinals in `X` under `<` is `length X`.
+The lift accounts for the universe of the subtype of ordinals. -/
+theorem length_eq_orderType (h : IsSuccLimit β) (l : CofBelow β)
+    (X : Obj β) (sub : Below X) :
+    typeLT {ξ : Ordinal.{u} // ξ.toZFSet ∈ X.val} =
+      Ordinal.lift.{u + 1} (length X) := by
+  let S := {ξ : Ordinal.{u} // ξ.toZFSet ∈ X.val}
+  let T := Set.Iio (length X)
+  have lt (x : S) : x.val < β :=
+    (toZFSet_mem_toZFSet_iff.mp (sub x.property)).trans_le (projectum_le h)
+  let pt (x : S) := point h (lt x)
+  have bound := (length_le h l X).trans (projectum_le h)
+  let idx (i : T) := point h (i.property.trans_le bound)
+  have exists_index (x : S) : ∃ i : T, Index X (pt x) (idx i) := by
+    obtain ⟨y, xy, _⟩ := index_total h l sub (show Mem (pt x) X from x.property)
+    obtain ⟨i, hi, rfl⟩ := (cut_iff h bound y).mp ((index_range h l).mp ⟨_, xy⟩)
+    exact ⟨⟨i, hi⟩, xy⟩
+  choose f hf using exists_index
+  have inj : Function.Injective f := by
+    intro x y eq
+    have e := (hf x).injective h l (show Index X (pt y) (idx (f x)) from eq.symm ▸ hf y)
+    exact Subtype.ext ((point_eq h _ _).mp e)
+  have surj : Function.Surjective f := by
+    intro i
+    obtain ⟨x, r⟩ := (index_range h l).mpr
+      (show Cut (length X) (idx i) from toZFSet_mem_toZFSet_iff.mpr i.property)
+    obtain ⟨a, ha, rfl⟩ := (cut_iff h (projectum_le h) x).mp (r.cuts h l).1
+    let y : S := ⟨a, (r.cuts h l).2.2⟩
+    exact ⟨y, Subtype.ext ((point_eq h _ _).mp ((hf y).unique h l r))⟩
+  rw [← type_lt_Iio]
+  apply Ordinal.type_eq.mpr
+  refine ⟨⟨Equiv.ofBijective f ⟨inj, surj⟩, ?_⟩⟩
+  intro x y
+  change (f x).val < (f y).val ↔ x.val < y.val
+  rw [← point_mem h ((f x).property.trans_le bound) ((f y).property.trans_le bound),
+    ← point_mem h (lt x) (lt y)]
+  exact ⟨(hf x).reflect h l (hf y), (hf x).strict h l (hf y)⟩
+
 theorem rank_lower (h : IsSuccLimit β) (l : CofBelow β) (sub : Below X)
     {f : Set.Iio (projectum β) → Set.Iio (projectum β)} (m : StrictMono f)
     (s : ∀ i, (f i).val.toZFSet ∈ X.val) (i : Set.Iio (projectum β))

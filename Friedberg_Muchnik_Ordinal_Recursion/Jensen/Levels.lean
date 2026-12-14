@@ -105,6 +105,8 @@ theorem Bounded.cut (h : IsSuccLimit β) (b : δ ≤ β) (ht : Term v t) :
   · exact (Bounded.ordinal ht).congr fun w => (cut_top h _).symm
   · exact .mem ht (.param (point h e))
 
+/-- `FullSupport p P` means that `P` is a subset of the ordinal `p` of order type `p`,
+witnessed by a strictly increasing enumeration with domain `p`. -/
 def FullSupport (p : Ordinal.{u}) (P : Obj β) : Prop :=
   ∃ f : Set.Iio p → Set.Iio p, StrictMono f ∧
     ∀ x : ZFSet.{u}, x ∈ P.val ↔ ∃ ξ, x = (f ξ).val.toZFSet

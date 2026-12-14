@@ -17,6 +17,8 @@ variable {β : Ordinal.{u}} (h : IsSuccLimit β)
 def SectionOfCode : Obj β → Obj β → Prop :=
   FixedPoint.SectionOf h (universalTable h)
 
+/-- A universal Σ₁ relation over `S_β`. Fixing its first argument gives a four-place
+relation, and every Σ₁ relation of that arity occurs this way by `codedTable_spec`. -/
 def codedTable : ObjRel5 β := FixedPoint.Table h (universalTable h)
 
 theorem codedTable_spec : Universal Mem (codedTable h) :=
