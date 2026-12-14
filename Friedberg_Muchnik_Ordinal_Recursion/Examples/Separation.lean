@@ -23,8 +23,8 @@ theorem AlephOmega.disagreement_at_height :
   full_support_disagreement AlephOmega.height AlephOmega.limit AlephOmega.cof_below
 
 /-- Some nonzero limit ordinal β satisfies `cf_Σ₁(β) < β∗` and `cf^β_Σ₁(β∗) < β∗`
-and admits two β-r.e. subsets of β∗ for which every proposed strong reduction
-in the coded universal table fails in each direction on some positive input
+and admits two β-r.e. subsets of β∗, each containing 0 and omitting 1, for which
+every section of `codedTable` fails in each direction on some positive input
 `(P, ∅)` with `P ∈ S_β`, `P ⊆ β∗` and `otp(P) = β∗`. The proof takes `β = ℵ^L_ω · ω`. -/
 theorem exists_level_with_full_support_disagreement :
     ∃ β : Ordinal.{u}, ∃ h : IsSuccLimit β, CofBelow β ∧ DisagreementAt h (codedTable h) :=
@@ -73,7 +73,9 @@ theorem disagreement_at_height (v : Constructible.{u}) :
   full_support_disagreement height limit (weak_comparison_and_cofinalities v).2
 
 /-- Assume V = L and let `β = ℵ^L_{ω₁} · ω`. There are two β-r.e. subsets of β∗
-that are strongly incomparable and weakly comparable. -/
+that are strongly incomparable and weakly comparable. Each contains 0 and omits 1.
+Every section of `codedTable` fails in each direction on some positive input
+`(P, ∅)` with `P ∈ S_β`, `P ⊆ β∗` and `otp(P) = β∗`. -/
 theorem separation (v : Constructible.{u}) :
     ∃ A : Bool → Obj height.{u} → Prop, Normalized limit A ∧
       Disagreements Mem (codedTable limit) (ops limit).empty

@@ -1,18 +1,22 @@
 # Strong and weak reducibility in ordinal recursion theory
 
-For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable sets such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem].
+For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable subsets of $`S_\beta`$ such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem].
 
-The classical [Friedberg–Muchnik theorem](#references) gives two recursively enumerable sets of natural numbers of incomparable Turing degrees. The ordinal analogue depends on which reducibility one uses.
+The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg 1957](#references), [Muchnik 1956](#references)). The ordinal analogue depends on which reducibility one uses.
 
 ## Friedman’s question
 
-Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ in Jensen’s hierarchy [J72, §2][jensen]. A set $`A\subseteq S_\beta`$ is **$`\beta`$-recursively enumerable** ($`\beta`$-r.e.) if it is $`\Sigma_1`$-definable over $`(S_\beta,\in)`$ with finitely many parameters from $`S_\beta`$. We use this convention for all relations and for the graphs of functions, following [Fri79][beta] and [CF99, §II][survey].
+Fix a nonzero limit ordinal $`\beta=\omega\cdot\xi`$ and let $`S_\beta=J_\xi`$ in Jensen’s hierarchy [J72, §2][jensen]. We use $`\Sigma_1(S_\beta)`$ for definability over $`(S_\beta,\in)`$ by a finite, possibly empty, block of unbounded existential quantifiers followed by a bounded formula, with finitely many parameters from $`S_\beta`$ [J72, §0][jensen]. A map is $`\Sigma_1(S_\beta)`$ if its graph is.
+
+A set $`A\subseteq S_\beta`$ is **$`\beta`$-recursively enumerable** ($`\beta`$-r.e.) if it is $`\Sigma_1(S_\beta)`$. A set $`P`$ is **$`\beta`$-finite** if $`P\in S_\beta`$ [Fri80, p. 30][post]. For background on projecta and cofinalities, see [CF99, §II][survey].
 
 - The **$`\Sigma_1`$-projectum** $`\beta^\ast`$ is the least $`\delta\le\beta`$ admitting a total injective $`\Sigma_1(S_\beta)`$ map $`\beta\to\delta`$.
 - The **$`\Sigma_1`$ cofinality of $`\beta`$**, denoted by $`\mathrm{cf}_{\Sigma_1}(\beta)`$, is the least $`\delta\le\beta`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta`$.
-- The **$`\Sigma_1^\beta`$ cofinality of $`\beta^\ast`$**, denoted by $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$, is the least $`\delta\le\beta`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta^\ast`$. The superscript $`\beta`$ indicates that definability is still over $`S_\beta`$.
+- The **$`\Sigma_1^\beta`$ cofinality of $`\beta^\ast`$**, denoted by $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$, is the least $`\delta\le\beta^\ast`$ admitting a total cofinal $`\Sigma_1(S_\beta)`$ map $`\delta\to\beta^\ast`$. The superscript $`\beta`$ indicates that definability is still over $`S_\beta`$.
 
-In [Fri81, Problem 2, p. 43][problem], Friedman asks whether there are incomparable $`\beta`$-r.e. degrees under [strong $`\beta`$-reducibility](#notation-and-definitions) when
+**The domain bound.** [Friedman 1979, p. 178][minima] takes $`\delta\le\gamma`$ for a limit ordinal $`\gamma\le\beta`$. Here the target is $`\gamma=\beta^\ast`$, itself a limit ordinal (`projectum_limit`). Allowing $`\delta\le\beta`$ gives the same minimum. To see this, consider the identity map on $`\beta^\ast`$. It is cofinal, and its graph is defined by $`x=y\land x\in\beta^\ast`$ using the parameter $`\beta^\ast`$ if $`\beta^\ast\lt\beta`$, and by $`x=y\land\operatorname{Ord}(x)`$ if $`\beta^\ast=\beta`$. Thus the least domain in the wider range is at most $`\beta^\ast`$ and is also a candidate in the narrower range. [`recCof_isLeast`](Friedberg_Muchnik_Ordinal_Recursion/Recursion/Minima.lean#L76-L93) proves the equivalence for every $`\gamma\le\beta`$.
+
+A **$`\beta`$-r.e. degree** is the equivalence class of a $`\beta`$-r.e. set under mutual [strong $`\beta`$-reducibility](#notation-and-definitions). Strong reducibility is reflexive and transitive (`Strong.refl`, `Strong.trans`), so it orders these degrees [Fri80, p. 30][post]. In [Fri81, Problem 2, p. 43][problem], Friedman asks whether there are incomparable $`\beta`$-r.e. degrees when
 
 ```math
 \mathrm{cf}_{\Sigma_1}(\beta)<\beta^\ast,\qquad
@@ -20,7 +24,7 @@ In [Fri81, Problem 2, p. 43][problem], Friedman asks whether there are incompara
 \mathrm{cf}_{\Sigma_1}(\beta)\ne\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast).
 ```
 
-On the same page Friedman credits Harrington with the case $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$.
+On the same page Friedman credits Harrington with the case $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. The formalization includes a proof of this case.
 
 Post’s problem as stated in [Fri80, p. 30][post] and [CF99, §II][reductions] asks for **weakly** incomparable $`\beta`$-r.e. sets. Strong reducibility implies weak reducibility (`Strong.weak`), so weak incomparability implies strong incomparability. The [second example](#examples) shows that the converse fails under $`V=L`$.
 
@@ -32,32 +36,33 @@ All Lean declarations below are in the namespace `OrdinalRecursion`.
 
 | Statement | Lean declaration |
 | --- | --- |
-| For every nonzero limit ordinal $`\beta`$ there are strongly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$. This answers [Fri81, Problem 2][problem] in the case of unequal cofinalities. | `exists_strongly_incomparable` |
-| If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, there are two $`\beta`$-r.e. subsets of $`\beta^\ast`$ such that every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) of order type $`\beta^\ast`$. This holds whether or not the cofinalities are equal. | `exists_full_support_disagreement` |
+| For every nonzero limit ordinal $`\beta`$ there are strongly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$. In particular, this answers [Fri81, Problem 2][problem]. | `exists_strongly_incomparable` |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, there are two $`\beta`$-r.e. subsets of $`\beta^\ast`$, each containing $`0`$ and omitting $`1`$, such that every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) $`(P,\varnothing)`$ with $`P\in S_\beta`$, $`P\subseteq\beta^\ast`$ and $`\mathrm{otp}(P)=\beta^\ast`$. This holds whether or not the cofinalities are equal. | `exists_full_support_disagreement` |
 
-The identity map on $`\beta^\ast`$ witnesses $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\le\beta^\ast`$. Thus the result on positive inputs and the two weak incomparability results below cover every nonzero limit ordinal.
+The second theorem covers the case where both cofinalities are strictly below $`\beta^\ast`$. Otherwise, either $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$ or $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$, since $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\le\beta^\ast`$ (`projectumCof_le`). In each of these cases the weak incomparability results below give strong incomparability.
 
 ### Lean proofs of known results
 
-Friedman and Sacks announced the two weak incomparability results in [FS77, Theorems 2 and 3][fs]. Friedman’s [Theorem 3.13][high] includes the case $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)`$. For [Theorem 9][regular], `recRegular_iff` identifies [recursive regularity](#notation-and-definitions) of $`\beta^\ast`$ with $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$.
+Friedman and Sacks announced the following weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs]. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. The second uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
 
 | Statement | Lean declaration |
 | --- | --- |
 | If $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$, there are weakly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$ [Fri79, Theorem 3.13, p. 195][high]. | `weak_incomparable_high` |
-| If $`\beta^\ast`$ is recursively regular, there are weakly incomparable $`\beta`$-r.e. subsets of $`\beta^\ast`$ [Fri80, Theorem 9, p. 43][regular]. | `regularity_and_weak_incomparability` |
-| Assuming $`V=L`$, at $`\beta=\aleph^L_{\omega_1}\cdot\omega`$ any two subsets of $`S_\beta`$ are weakly comparable. See [Fri81, Theorem 10(ii), p. 35][comparison] and [CF99, §II, discussion of Theorem 3][negative]. | `AlephOmegaOne.compare` |
+| The projectum $`\beta^\ast`$ is recursively regular if and only if $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$. Under these equivalent conditions there are weakly incomparable $`\beta`$-r.e. subsets of $`\beta^\ast`$ [Fri80, Theorem 9, p. 43][regular]. | `regularity_and_weak_incomparability` |
 
-Immediately after Theorem 10, Friedman states the weak comparability conclusion for subsets of $`\beta`$, as do Chong and Friedman in their survey. The Lean proof treats arbitrary subsets of $`S_\beta`$. The earlier negative solution in [Fri78, §1, p. 128][first] concerns $`\beta`$-r.e. sets at the $`\omega`$-th primitive-recursively closed ordinal above $`\aleph^L_{\omega_1}`$.
+The earlier negative solution in [Fri78, §1, p. 128][first] concerns weak comparability of $`\beta`$-r.e. sets at the $`\omega`$-th primitive-recursively closed ordinal above $`(\aleph_{\omega_1})^L`$. Both the index $`\omega_1^L`$ and the cardinal are computed in $`L`$. See the [second example](#examples) for the later comparison theorem.
 
 ### Positive inputs
 
-A positive input has the form $`(P,\varnothing)`$ with $`P\in S_\beta`$. Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. There are $`\beta`$-r.e. sets $`A_0,A_1\subseteq\beta^\ast`$, both containing $`0`$ and omitting $`1`$, with the following property.
+For $`X,Y\subseteq S_\beta`$, a **proposed strong reduction** of $`X`$ to $`Y`$ is a $`\Sigma_1(S_\beta)`$ relation $`T\subseteq S_\beta^4`$. It **fails** at $`(P,N)`$ if the two sides of the [defining equivalence for strong reducibility](#notation-and-definitions) have different truth values at that input. A **positive input** is a pair $`(P,\varnothing)`$ with $`P\in S_\beta`$. The question is whether $`P\subseteq X`$. The word “positive” specifies the form of the question. A failure can be a false positive or a false negative.
+
+Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. There are $`\beta`$-r.e. sets $`A_0,A_1\subseteq\beta^\ast`$, both containing $`0`$ and omitting $`1`$, with the following property.
 
 For every $`i\in\lbrace 0,1\rbrace`$ and every $`\Sigma_1`$ relation $`T\subseteq S_\beta^4`$, there is a set $`P`$ with
 
-$$
+```math
 P\in S_\beta,\qquad P\subseteq\beta^\ast,\qquad \mathrm{otp}(P)=\beta^\ast
-$$
+```
 
 such that
 
@@ -67,15 +72,15 @@ such that
   \bigl(T(P,\varnothing,U,V)\land U\subseteq A_{1-i}\land V\cap A_{1-i}=\varnothing\bigr)\Bigr).
 ```
 
-The pair $`A_0,A_1`$ is fixed before $`i`$ and $`T`$ are chosen. The witness $`P`$ may depend on both. The order type of $`P`$ is taken in the ordinal ordering of $`\beta^\ast`$. The sets $`U,V`$ range over all of $`S_\beta`$.
+The pair $`A_0,A_1`$ is fixed before $`i`$ and $`T`$ are chosen. The witness $`P`$ may depend on both. The sets $`U,V`$ range over all of $`S_\beta`$. Under the hypotheses above, [`OrderType.length_eq_orderType`](Friedberg_Muchnik_Ordinal_Recursion/OrderType/Cardinal.lean#L74-L110) identifies `OrderType.length P` with the order type of $`P`$ in the ordinal ordering of $`\beta^\ast`$.
 
 The declaration `exists_pair_for_all_evaluators` gives the same conclusion simultaneously for all binary $`\Sigma_1`$ relations $`W\subseteq S_\beta^2`$ and all $`e\in S_\beta`$, with $`T(P,N,U,V)`$ given by $`W(e,\langle P,N,U,V\rangle)`$. Tuples are right-associated Kuratowski pairs.
 
-**Significance.** Under the two strict inequalities $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, we prove a stronger conclusion. For the pair constructed above, every proposed strong reduction in either direction fails on a containment question “Is $`P\subseteq A_i`$?” with $`P`$ of order type exactly $`\beta^\ast`$. The reduction may still use both membership and nonmembership information about the oracle $`A_{1-i}`$. The general strong incomparability theorem holds for every nonzero limit ordinal and leaves the form of the witnessing input unspecified.
+**Significance.** Strong incomparability alone allows the witnessing question to involve both positive and negative information about $`A_i`$. Under the two strict inequalities $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, it suffices to ask “Is $`P\subseteq A_i`$?” for sets $`P`$ of order type exactly $`\beta^\ast`$. Even on these questions, no proposed reduction is always correct, although it may use both membership and nonmembership information about the oracle $`A_{1-i}`$.
 
 ## Examples
 
-Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constructible universe, starting with $`\aleph^L_0=\omega`$. Multiplication is ordinal multiplication. The hypothesis $`V=L`$ says that every set belongs to some Jensen level.
+Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constructible universe, starting with $`\aleph^L_0=\omega`$. In the second example, $`\omega_1`$ is the first uncountable ordinal, which equals $`\omega_1^L`$ under $`V=L`$. Multiplication is ordinal multiplication.
 
 | Level $`\beta`$ | $`\aleph^L_\omega\cdot\omega`$ | $`\aleph^L_{\omega_1}\cdot\omega`$ |
 | --- | --- | --- |
@@ -86,8 +91,12 @@ Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constru
 | Identification of the cardinal | `AlephOmega.isAlephL` | `AlephOmegaOne.isAlephL` |
 | Projectum and cofinalities | `AlephOmega.minima` | `AlephOmegaOne.minima` |
 
-- **Equal cofinalities.** At the first level $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\omega\lt\beta^\ast`$ without assuming $`V=L`$. The declaration `AlephOmega.disagreement_at_height` proves the positive-input conclusion for the universal table `codedTable`. By `codedTable_spec`, every proposed strong reduction occurs in this table. The existential statement is `exists_level_with_full_support_disagreement`.
-- **Unequal cofinalities.** Under $`V=L`$, the second level satisfies $`\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\omega_1=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. The proof of `AlephOmegaOne.separation` uses `AlephOmegaOne.compare` to obtain two $`\beta`$-r.e. subsets of $`\beta^\ast`$ that are strongly incomparable and weakly comparable.
+In both examples, `codedTable` is a five-place $`\Sigma_1(S_\beta)`$ relation. Fixing its first argument gives a four-place relation, and every proposed strong reduction occurs this way (`codedTable_spec`).
+
+- **Equal cofinalities.** At the first level $`\mathrm{cf}_{\Sigma_1}(\beta)=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\omega\lt\beta^\ast`$ without assuming $`V=L`$. The declaration `AlephOmega.disagreement_at_height` proves the [positive-input conclusion](#positive-inputs) for all sections of `codedTable`. The theorem `exists_level_with_full_support_disagreement` states that some level has both strict inequalities and this conclusion. Its statement leaves the relation between the two cofinalities unspecified.
+- **Unequal cofinalities.** Under $`V=L`$, the second level satisfies $`\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\omega_1=\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$. Here `AlephOmegaOne.separation` gives two $`\beta`$-r.e. subsets of $`\beta^\ast`$, each containing $`0`$ and omitting $`1`$, that are strongly incomparable and weakly comparable. The same pair satisfies the positive-input conclusion for all sections of `codedTable`.
+
+**Weak comparability at the second level.** Assuming $`V=L`$ and $`\beta=\aleph^L_{\omega_1}\cdot\omega`$, `AlephOmegaOne.compare` proves that **any two subsets of $`S_\beta`$** are weakly comparable. No enumerability hypothesis is needed. Friedman states weak comparability for subsets of $`\beta`$ immediately after [Fri81, Theorem 10, p. 35][comparison]. See also the discussion of Theorem 3 in [CF99, §II][negative].
 
 ## Notation and definitions
 
@@ -104,7 +113,7 @@ H_X(P,N)\quad\Longleftrightarrow\quad
 \exists U,V\in S_\beta\ \bigl(T(P,N,U,V)\land H_Y(U,V)\bigr).
 ```
 
-The declaration `strong_iff_separate` proves equivalence with the two tests in [CF99, §II][reductions]. One tests $`P\subseteq X`$ and the other tests $`N\cap X=\varnothing`$, each using its own $`\Sigma_1`$ relation and the same oracle $`Y`$.
+The declaration `strong_iff_separate` proves equivalence with the two tests in [CF99, §II][reductions]. One tests $`P\subseteq X`$ and the other tests $`N\cap X=\varnothing`$, each using its own $`\Sigma_1`$ relation and the same oracle $`Y`$. Both `strong_iff_separate` and `Strong.weak` use only an empty set, singletons and binary unions (`SupportOps`). For $`S_\beta`$, `ops h` supplies these operations given `h : IsSuccLimit β`.
 
 **Weak reducibility.** We write $`X\le_{w\beta}Y`$ if there are $`\Sigma_1`$ relations $`E_+,E_-\subseteq S_\beta^3`$ such that for all $`x\in S_\beta`$,
 
@@ -115,14 +124,22 @@ x\notin X &\quad\Longleftrightarrow\quad \exists U,V\in S_\beta\ \bigl(E_-(x,U,V
 \end{aligned}
 ```
 
-The declaration `signed_iff_weak` proves equivalence with the formulation in [Fri80, p. 30][post] using one relation with an extra argument to distinguish the two tests.
+The declaration `signed_iff_weak` combines the two tests into a single relation with an extra argument, as in [Fri80, p. 30][post]. Any two distinct tags suffice. Friedman uses $`0`$ for membership and $`1`$ for nonmembership.
+
+**A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][dynamic]. In their equations (3) and (4), the reduction chooses an enumeration of $`Y`$. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$, which may depend on the input, together with $`V\cap Y=\varnothing`$. Here $`H_Y(U,V)`$ tests $`U\subseteq Y`$ directly, with no common stage required.
 
 **Recursive regularity.** Let $`\gamma\lt\beta^\ast`$ and let $`f\colon\gamma\to\beta^\ast`$ be a total function whose graph and its complement in $`S_\beta^2`$ are both $`\Sigma_1`$. The projectum $`\beta^\ast`$ is recursively regular if every such function has bounded range [Fri80, p. 40][regularity]. That is, for each such $`f`$ there is a $`\delta\lt\beta^\ast`$ with $`f(i)\lt\delta`$ for all $`i\lt\gamma`$.
+
+In the table, `h : IsSuccLimit β` expresses that $`\beta`$ is a nonzero limit ordinal. For the order-type entry we assume the two strict inequalities and $`P\in S_\beta`$, $`P\subseteq\beta^\ast`$.
 
 | Notation | Lean expression |
 | --- | --- |
 | $`S_\beta`$ and its membership relation | `Obj β`, `Mem` |
+| $`\varnothing`$ | `(ops h).empty` |
+| $`0`$, $`1`$ | `zeroObj h`, `oneObj h` |
 | $`X`$ is $`\beta`$-r.e. | `Native1 Mem X` |
+| $`A\subseteq\beta^\ast`$ for $`A\subseteq S_\beta`$ | `∀ x, A x → Cut (projectum β) x` |
+| $`\mathrm{otp}(P)=\beta^\ast`$ | `OrderType.length P = projectum β` |
 | $`\beta^\ast`$ | `projectum β` |
 | $`\mathrm{cf}_{\Sigma_1}(\beta)`$ | `sigmaOneCof β` (`recCof β β`) |
 | $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)`$ | `projectumCof β` (`recCof β (projectum β)`) |
@@ -130,7 +147,7 @@ The declaration `signed_iff_weak` proves equivalence with the formulation in [Fr
 | $`X\le_\beta Y`$, $`X\le_{w\beta}Y`$ | `Strong Mem X Y`, `Weak Mem X Y` |
 | Recursive regularity of $`\beta^\ast`$ | `RecRegular β` |
 | $`\rho=\aleph^L_\eta`$ | `IsAlephL η ρ` |
-| $`V=L`$ | `AlephOmegaOne.Constructible` |
+| $`V=L`$ (every set belongs to a Jensen level) | `AlephOmegaOne.Constructible` (`AlephOmegaOne.constructible_iff`) |
 
 ## Build and verify
 
@@ -142,11 +159,12 @@ lake build
 lake env lean Verify.lean
 ```
 
-The [verification file](Verify.lean) checks the statements and audits the axiom dependencies of every local declaration. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See [Using the library](BUILD.md) for imports, the source index and kernel replay.
+The [verification file](Verify.lean) checks selected theorem statements, confirms that the root imports every library module and audits the axiom dependencies of every local library declaration. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See [Using the library](BUILD.md) for imports, the source index and kernel replay.
 
 ## References
 
-- **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203).
+- **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203). Section and theorem references here follow the author version.
+- **CM90.** C. T. Chong and K. J. Mourad. *Positive solutions to Post’s problem*. In *Recursion Theory Week*, Lecture Notes in Mathematics **1432**, 33–40, Springer, 1990. [DOI](https://doi.org/10.1007/BFb0086112) · [Publisher preview][dynamic].
 - **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI](https://doi.org/10.1073/pnas.43.2.236) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
 - **Fri78.** Sy D. Friedman. *Negative solutions to Post’s problem, I*. In *Generalized Recursion Theory II*, Studies in Logic and the Foundations of Mathematics **94**, 127–133, North-Holland, 1978. [DOI](https://doi.org/10.1016/S0049-237X(08)70930-3) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf).
 - **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].
@@ -159,6 +177,8 @@ The [verification file](Verify.lean) checks the statements and audits the axiom 
 [problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
 [jensen]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf
 [beta]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf
+[minima]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=7
+[dynamic]: https://page-one.springer.com/pdf/preview/10.1007/BFb0086112#page=2
 [survey]: https://arxiv.org/pdf/math/9609203#page=13
 [reductions]: https://arxiv.org/pdf/math/9609203#page=14
 [post]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf

@@ -81,6 +81,17 @@ theorem recCof_spec (h : IsSuccLimit β) (b : γ ≤ β) :
 theorem recCof_min (a : CofinalDomain β γ δ) : recCof β γ ≤ δ :=
   csInf_le (s := {δ | CofinalDomain β γ δ}) ⟨0, fun _ _ => zero_le⟩ a
 
+/-- Allowing cofinal maps from any δ ≤ β gives the same least domain as requiring δ ≤ γ. -/
+theorem recCof_isLeast (h : IsSuccLimit β) (b : γ ≤ β) :
+    IsLeast {δ | δ ≤ β ∧ ∃ f, NativeMap β δ γ f ∧ ∀ j < γ, ∃ i < δ, j ≤ f i}
+      (recCof β γ) := by
+  obtain ⟨le, map⟩ := recCof_spec h b
+  refine ⟨⟨le.trans b, map⟩, ?_⟩
+  intro δ witness
+  rcases le_total δ γ with a | a
+  · exact recCof_min ⟨a, witness.2⟩
+  · exact le.trans a
+
 theorem recCof_limit (h : IsSuccLimit β) (b : γ ≤ β) (l : IsSuccLimit γ) :
     IsSuccLimit (recCof β γ) := by
   obtain ⟨le, f, hf, cof⟩ := recCof_spec h b

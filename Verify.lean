@@ -37,6 +37,7 @@ open OrdinalRecursion
 open Lean Elab Command in
 run_cmd do
   for decl in #[
+      ``recCof_isLeast, ``OrderType.length_eq_orderType,
       ``exists_strongly_incomparable, ``exists_full_support_disagreement,
       ``exists_pair_for_universal_relation, ``exists_pair_for_all_evaluators,
       ``weak_incomparable_high, ``regularity_and_weak_incomparability,
@@ -49,22 +50,37 @@ run_cmd do
     unless (← getConstInfo decl).isTheorem do
       throwError "Expected a theorem at {decl}"
 
+#print axioms recCof_isLeast
+#print axioms OrderType.length_eq_orderType
 #print axioms exists_strongly_incomparable
 #print axioms exists_full_support_disagreement
 #print axioms exists_pair_for_all_evaluators
 #print axioms exists_level_with_full_support_disagreement
+#print axioms strong_iff_separate
+#print axioms Strong.weak
+#print axioms signed_iff_weak
+#print axioms codedTable_spec
 #print axioms weak_incomparable_high
+#print axioms recRegular_iff
 #print axioms regularity_and_weak_incomparability
 #print axioms packed_regular_iff
 #print axioms AlephOmega.minima
 #print axioms AlephOmegaOne.minima
 #print axioms AlephOmega.isAlephL
 #print axioms AlephOmegaOne.isAlephL
+#print axioms AlephOmega.disagreement_at_height
+#print axioms AlephOmegaOne.compare
 #print axioms AlephOmegaOne.weak_comparison_at_aleph
 #print axioms AlephOmegaOne.separation
 
 open Order Ordinal
 universe u
+
+example (β : Ordinal.{u}) (h : IsSuccLimit β) :
+    IsLeast {δ | δ ≤ β ∧ ∃ f, NativeMap β δ (projectum β) f ∧
+      ∀ j < projectum β, ∃ i < δ, j ≤ f i} (projectumCof β) :=
+  recCof_isLeast h (projectum_le h)
+
 example (β : Ordinal.{u}) (h : IsSuccLimit β) :
     ∃ A : Bool → Obj β → Prop, (∀ i, Native1 Mem (A i)) ∧
       ∀ i, ¬ ∃ T, Native4 Mem T ∧ ∀ P N : Obj β,
@@ -99,13 +115,13 @@ example (v : ∀ x : ZFSet.{u}, ∃ a : Ordinal.{u}, x ∈ J a) :
     let α := (Cardinal.aleph (ω₁ : Ordinal.{u})).ord
     let β := α * ω
     IsAlephL ω₁ α ∧ ∃ h : IsSuccLimit β,
-      (∀ X Y : Obj β → Prop, Native1 Mem X → Native1 Mem Y → Weak Mem X Y ∨ Weak Mem Y X) ∧
+      (∀ X Y : Obj β → Prop, Weak Mem X Y ∨ Weak Mem Y X) ∧
       projectum β = α ∧ sigmaOneCof β = ω ∧ projectumCof β = ω₁ ∧
       sigmaOneCof β < projectum β ∧ projectumCof β < projectum β ∧
       DisagreementAt h (codedTable h) := by
   have w := AlephOmegaOne.constructible_iff.mpr v
-  obtain ⟨comp, hc, hd⟩ := AlephOmegaOne.weak_comparison_and_cofinalities w
-  exact ⟨AlephOmegaOne.isAlephL w, AlephOmegaOne.limit, comp,
+  obtain ⟨hc, hd⟩ := (AlephOmegaOne.weak_comparison_and_cofinalities w).2
+  exact ⟨AlephOmegaOne.isAlephL w, AlephOmegaOne.limit, AlephOmegaOne.compare w,
     AlephOmegaOne.projectum_eq, AlephOmegaOne.sigmaOneCof_eq,
     AlephOmegaOne.projectumCof_eq w, hc, hd, AlephOmegaOne.disagreement_at_height w⟩
 
@@ -129,8 +145,14 @@ example (β : Ordinal.{u}) (h : IsSuccLimit β)
       (∀ i, Native1 Mem (A i) ∧ (∀ x, A i x → x.val ∈ (projectum β).toZFSet) ∧
         A i (zeroObj h) ∧ ¬ A i (oneObj h)) ∧
       ∀ (i : Bool) (T : Obj β → Obj β → Obj β → Obj β → Prop), Native4 Mem T →
-        ∃ P : Obj β, P.val ⊆ (projectum β).toZFSet ∧ OrderType.length P = projectum β ∧
+        ∃ P : Obj β, P.val ⊆ (projectum β).toZFSet ∧
+          typeLT {ξ : Ordinal.{u} // ξ.toZFSet ∈ P.val} = Ordinal.lift.{u + 1} (projectum β) ∧
           ¬ ((∀ x, Mem x P → A i x) ↔
             ∃ U V : Obj β, T P (ops h).empty U V ∧
-              (∀ x, Mem x U → A (!i) x) ∧ (∀ x, Mem x V → ¬ A (!i) x)) :=
-  exists_full_support_disagreement β h hc hd
+              (∀ x, Mem x U → A (!i) x) ∧ (∀ x, Mem x V → ¬ A (!i) x)) := by
+  obtain ⟨A, norm, bad⟩ := exists_full_support_disagreement β h hc hd
+  refine ⟨A, norm, ?_⟩
+  intro i T ht
+  obtain ⟨P, sub, len, fail⟩ := bad i T ht
+  refine ⟨P, sub, ?_, fail⟩
+  rw [OrderType.length_eq_orderType h ⟨hc, hd⟩ P sub, len]

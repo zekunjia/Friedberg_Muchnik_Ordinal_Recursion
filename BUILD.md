@@ -22,6 +22,8 @@ open OrdinalRecursion
 #check exists_strongly_incomparable
 #check exists_full_support_disagreement
 #check exists_pair_for_all_evaluators
+#check OrderType.length_eq_orderType
+#check recCof_isLeast
 #check weak_incomparable_high
 #check regularity_and_weak_incomparability
 #check AlephOmega.minima
@@ -29,6 +31,8 @@ open OrdinalRecursion
 #check AlephOmegaOne.compare
 #check AlephOmegaOne.separation
 ```
+
+For `γ ≤ β`, `recCof_isLeast` shows that the least domain of a cofinal Σ₁ map into `γ` is unchanged if domains up to `β` are allowed. Under the two strict cofinality inequalities, `OrderType.length_eq_orderType` identifies `OrderType.length P` with Mathlib’s `Ordinal.typeLT` for `P ∈ S_β` with `P ⊆ β∗`. The universe lift in the statement accounts for the type of ordinals in `P`.
 
 ## Source index
 
