@@ -141,7 +141,8 @@ theorem mem_limitCode {T : ZFSet.{u}} :
     x ∈ limitCode.{u}.run T ↔ ∃ i ∈ T.sep IsOrdinal, ∃ h ∈ T,
       h = replay h i ∧ x = ZFSet.pair i (row h i) := by
   simp only [RudExpr.run, limitCode, RudExpr.mem_eval_bUnion, RudExpr.eval_ordinals,
-    RudExpr.mem_ifEq, RudExpr.eval_sing, mem_singleton, RudExpr.eval_orderedPair, Auxiliary.binary_comp]
+    RudExpr.mem_ifEq, RudExpr.eval_sing, mem_singleton, RudExpr.eval_orderedPair,
+    Auxiliary.binary_comp]
   rfl
 
 theorem run_limitCode (hτ : IsSuccLimit τ)

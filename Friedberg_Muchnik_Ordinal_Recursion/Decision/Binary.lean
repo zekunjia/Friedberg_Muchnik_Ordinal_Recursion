@@ -13,19 +13,22 @@ universe u
 variable {β α : Ordinal.{u}} {D C H F x y z : Obj β}
   {A : Obj β → Obj β → Obj β → Prop}
 
-theorem _root_.OrdinalRecursion.RelationOn.subset (hc : RelationOn D C H) : H.val ⊆ ZFSet.prod D.val C.val := by
+theorem _root_.OrdinalRecursion.RelationOn.subset (hc : RelationOn D C H) :
+    H.val ⊆ ZFSet.prod D.val C.val := by
   intro z hz
   obtain ⟨x, hx, y, hy, e⟩ := hc (objOfMem (y := H) hz) hz
   have eq : z = ZFSet.pair x.val y.val := congrArg Subtype.val e
   rw [eq]
   exact pair_mem_prod.mpr ⟨hx, hy⟩
 
-theorem _root_.OrdinalRecursion.RelationOn.cut (hc : RelationOn D C H) (x : Obj β) : RelationOn x C (Decision.cut x H) := by
+theorem _root_.OrdinalRecursion.RelationOn.cut (hc : RelationOn D C H) (x : Obj β) :
+    RelationOn x C (Decision.cut x H) := by
   intro z hz
   obtain ⟨i, hi, y, ey, rfl⟩ := mem_cut.mp hz
   exact ⟨i, hi, y, (hc.row ey).2, rfl⟩
 
-theorem _root_.OrdinalRecursion.RelationOn.isFunc (hc : RelationOn D C H) (one : ∀ x, Mem x D → ∃! y, RowAt H x y) :
+theorem _root_.OrdinalRecursion.RelationOn.isFunc (hc : RelationOn D C H)
+    (one : ∀ x, Mem x D → ∃! y, RowAt H x y) :
     IsFunc D.val C.val H.val := by
   refine ⟨hc.subset, ?_⟩
   intro z hz

@@ -194,10 +194,14 @@ theorem Generated.reproduce (h : IsSuccLimit β) (c : OrdinalCodes β μ)
   obtain ⟨_, hy⟩ := sub y.property
   exact hy
 
-theorem small (h : IsSuccLimit β) (l : CofBelow β) (c : OrdinalCodes β μ)
-    (hm : μ < theta β) (b : Fin m → Obj β) :
-    ∃ H : Set (Obj β), Hull H ∧ OutsideClosed h H ∧ height H < β ∧
-      (∀ z, Cut μ z → z ∈ H) ∧ ∀ i, b i ∈ H := by
+/-- Generate a hull from the ordinals below μ, the parameters of the choice function
+and the supplied constants. The generating data allow separate bounds on its height. -/
+theorem Generated.exists_hull (h : IsSuccLimit β) (l : CofBelow β) (c : OrdinalCodes β μ)
+    (b : Fin m → Obj β) :
+    ∃ (H : Set (Obj β)) (k : ℕ) (e : RudExpr (k + 3)) (a : Fin k → H) (d : Fin (k + m) → H),
+      Hull H ∧ OutsideClosed h H ∧ (∀ i, b i ∈ H) ∧
+      Unary (Choice e (fun i => (a i).val)) ∧
+      Generated μ (Choice e (fun i => (a i).val)) (fun i => (d i).val) H := by
   have n : Native2 Mem (SectionOfCode h) := FixedPoint.native h (universalTable_spec h)
   obtain ⟨P, np, sub, uq, dom⟩ := n.choose_outside h l
   obtain ⟨k, e, a, rfl⟩ := represent_choice h np
@@ -215,10 +219,16 @@ theorem small (h : IsSuccLimit β) (l : CofBelow β) (c : OrdinalCodes β μ)
     simpa only [d, Fin.append_left] using gen.constants (Fin.castAdd m i)
   have hb (i : Fin m) : b i ∈ H := by
     simpa only [d, Fin.append_right] using gen.constants (Fin.natAdd k i)
+  exact ⟨H, k, e, (fun i => ⟨_, ha i⟩), (fun i => ⟨_, gen.constants i⟩), hd, s, hb, p, gen⟩
+
+theorem small (h : IsSuccLimit β) (l : CofBelow β) (c : OrdinalCodes β μ)
+    (hm : μ < theta β) (b : Fin m → Obj β) :
+    ∃ H : Set (Obj β), Hull H ∧ OutsideClosed h H ∧ height H < β ∧
+      (∀ z, Cut μ z → z ∈ H) ∧ ∀ i, b i ∈ H := by
+  obtain ⟨H, k, e, a, d, hd, s, hb, p, gen⟩ := Generated.exists_hull h l c b
   refine ⟨H, hd, s, (height_le H h).lt_of_ne ?_, gen.ordinals, hb⟩
   intro eq
-  exact hm.not_ge (theta_min (gen.reproduce h c hd s eq e
-    (fun i => ⟨_, ha i⟩) (fun i => ⟨_, gen.constants i⟩) p))
+  exact hm.not_ge (theta_min (gen.reproduce h c hd s eq e a d p))
 
 end StrictHull
 

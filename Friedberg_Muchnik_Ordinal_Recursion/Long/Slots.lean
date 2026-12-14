@@ -14,12 +14,14 @@ universe u
 variable {β : Ordinal.{u}} (h : IsSuccLimit β) (l : CofBelow β)
   {Γ : Type (u + 1)} {v : Scope Γ (Obj β)} {X : Γ → Obj β}
 
-noncomputable def sideIndex (i : Bool) : StrictCofinalityIndex β := if i then next h (start h) else start h
+noncomputable def sideIndex (i : Bool) : StrictCofinalityIndex β :=
+  if i then next h (start h) else start h
 
 theorem obj_side (i : Bool) : obj h (sideIndex h i) = boolObj h i := by
   cases i <;> rfl
 
-def Slots (i : Bool) (n m : StrictCofinalityIndex β) : Prop := (stageClock h l).Slots (sideIndex h i) n m
+def Slots (i : Bool) (n m : StrictCofinalityIndex β) : Prop :=
+  (stageClock h l).Slots (sideIndex h i) n m
 
 noncomputable def rawSide (x : Obj β) := Short.left h l (Short.left h l x)
 

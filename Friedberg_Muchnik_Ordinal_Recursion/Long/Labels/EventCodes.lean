@@ -106,12 +106,14 @@ end
 theorem inner_fits (e : Event β ρ) (cl : ClosedPairs δ) (le : δ ≤ projectum β)
     (low : OrdinalRecursion.kappa β ≤ δ) (m : e.label.val < δ) : Cut δ (t.innerCode e) := by
   have w := (omega0_le_of_isSuccLimit (kappa_limit h)).trans low
-  have o (n : StrictCofinalityIndex β) : Cut δ (obj h n) := (cut_point h _).mpr (n.property.trans_le low)
+  have o (n : StrictCofinalityIndex β) : Cut δ (obj h n) :=
+    (cut_point h _).mpr (n.property.trans_le low)
   exact packOrd_cut h l cl le (tag_cut h w _) (packOrd_cut h l cl le ((cut_point h _).mpr m)
     (packOrd_cut h l cl le (packOrd_cut h l cl le (o _) (o _))
       (packOrd_cut h l cl le (o _) (bit_cut h w _))))
 
-theorem bit_fits (n : StrictCofinalityIndex β) (b : Set.Iio ρ) (cl : ClosedPairs δ) (le : δ ≤ projectum β)
+theorem bit_fits (n : StrictCofinalityIndex β) (b : Set.Iio ρ)
+    (cl : ClosedPairs δ) (le : δ ≤ projectum β)
     (low : OrdinalRecursion.kappa β ≤ δ) (m : b.val < δ) : Cut δ (t.bitCode n b) :=
   packOrd_cut h l cl le (tag_cut h ((omega0_le_of_isSuccLimit (kappa_limit h)).trans low) _)
     (packOrd_cut h l cl le ((cut_point h _).mpr (n.property.trans_le low)) ((cut_point h _).mpr m))

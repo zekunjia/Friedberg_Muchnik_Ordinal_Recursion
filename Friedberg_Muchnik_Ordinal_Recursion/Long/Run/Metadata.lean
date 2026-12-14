@@ -49,7 +49,8 @@ theorem Execution.strict_steps (a : R.Execution E T L O P z A M J mat raw) (e : 
 
 namespace Layout
 
-theorem small (w : R.Layout G) (n : StrictCofinalityIndex β) : Cut (projectum β) (R.step n).bound := by
+theorem small (w : R.Layout G) (n : StrictCofinalityIndex β) :
+    Cut (projectum β) (R.step n).bound := by
   rw [w.bound]
   exact d.span_small l t.long n
 

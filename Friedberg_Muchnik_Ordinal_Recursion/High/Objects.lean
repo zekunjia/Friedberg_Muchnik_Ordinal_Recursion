@@ -40,6 +40,9 @@ theorem snd_pair (x y : Obj β) : snd (Eval.pair x y) = y := by
   simp [snd, sndCode, RudExpr.evalObj, RudExpr.mem_overPairs, RudExpr.eval, Eval.pair,
     ZFSet.pair_inj]
 
+/-- Read slot `n` of a right-nested pair by applying `snd` exactly `n` times, then `fst`.
+Slots start at zero. The final tail is accessed separately, as in `tripleTail`.
+The projections are rudimentary, so bounded formulas can inspect the code via `simple_field`. -/
 noncomputable def field : ℕ → Obj β → Obj β
   | 0, x => fst x
   | n + 1, x => field n (snd x)

@@ -36,7 +36,8 @@ theorem read_factors (t : StrictCofinalityIndex β) :
   rintro z _ ⟨_, _, e⟩
   exact (e.determines (read_factors h l t)).1
 
-@[simp] theorem right_at (t : StrictCofinalityIndex β) : right h l (obj h t) = obj h (second t) := by
+@[simp] theorem right_at (t : StrictCofinalityIndex β) :
+    right h l (obj h t) = obj h (second t) := by
   apply lookup_eq h (in_dom h l _) ⟨_, in_dom h l _, read_factors h l t⟩
   rintro z _ ⟨_, _, e⟩
   exact (e.determines (read_factors h l t)).2
@@ -85,10 +86,12 @@ end
 noncomputable abbrev who (n : StrictCofinalityIndex β) := first (first (first n))
 noncomputable abbrev query (n : StrictCofinalityIndex β) := second (first (first n))
 
-@[simp] theorem who_at (n : StrictCofinalityIndex β) : clockLabel h l (obj h n) = obj h (who n) := by
+@[simp] theorem who_at (n : StrictCofinalityIndex β) :
+    clockLabel h l (obj h n) = obj h (who n) := by
   simp only [clockLabel, who, left_at]
 
-@[simp] theorem query_at (n : StrictCofinalityIndex β) : clockQuery h l (obj h n) = obj h (query n) := by
+@[simp] theorem query_at (n : StrictCofinalityIndex β) :
+    clockQuery h l (obj h n) = obj h (query n) := by
   simp only [clockQuery, query, left_at, right_at]
 
 theorem slot_iff (a q n m : StrictCofinalityIndex β) :

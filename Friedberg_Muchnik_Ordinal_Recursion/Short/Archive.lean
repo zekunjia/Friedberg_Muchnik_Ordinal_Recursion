@@ -78,7 +78,8 @@ theorem Listed.legal (e : Presentation E) (live : Live h (kappa β) L)
     (ha : ThinKey h E a) (hi : Mem i (Decision.two h)) (w : Region h r W)
     (arch : ∀ x m, RowAt G x m → Archived h l E L z m) :
     Legal h (kappa β) E L z (Eval.quintuple data i W u B) := by
-  apply Legal.short h l (kappa_lt_projectum h l) e live ⟨hi, w.inside h, p.valid h l f hu (ha.cut h e)⟩ hu
+  apply Legal.short h l (kappa_lt_projectum h l) e live
+    ⟨hi, w.inside h, p.valid h l f hu (ha.cut h e)⟩ hu
   intro j b t U X _ slot v x
   rcases (p.read h l slot).2.2.2 with ⟨s, _, m, _, g, p'⟩ | ⟨_, rfl, rfl⟩
   · rcases p' with ⟨_, rfl, rfl⟩ | ⟨_, d, rfl, rfl⟩

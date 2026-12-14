@@ -88,7 +88,8 @@ theorem local_rules : D.run.Local B (fun i => D.A (boolObj h i)) where
 end Machine
 
 universe u
-theorem solution {β : Ordinal.{u}} (h : Order.IsSuccLimit β) (l : CofBelow β) (s : theta β ≤ kappa β) :
+theorem solution {β : Ordinal.{u}} (h : Order.IsSuccLimit β) (l : CofBelow β)
+    (s : theta β ≤ kappa β) :
     DisagreementAt h (codedTable h) := by
   obtain ⟨B⟩ := base h l s
   obtain ⟨D⟩ := machine B

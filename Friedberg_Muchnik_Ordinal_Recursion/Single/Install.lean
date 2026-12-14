@@ -81,7 +81,8 @@ theorem installed_names_bad (h : IsSuccLimit β) (e : Presentation E) (c : Certi
       exact .inr ⟨_, p, fun r => bad ⟨_, p, r⟩⟩
     · exact .inl m
 
-theorem reached_bad (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (c : Certificate P C) :
+theorem reached_bad (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (c : Certificate P C) :
     Native3 Mem (fun z n G => ¬Reached h l E C z n G) := by
   let : Nonempty (Obj β) := ⟨zeroObj h⟩
   let p := projectumObj h l

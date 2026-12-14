@@ -38,7 +38,8 @@ structure Programs (h : IsSuccLimit β) (Rq Rs : ObjRel5 β) (V : ObjRel3 β) : 
   restraints : ∀ B j r i U, Prepared B → Mem j (fst B) → Cut (projectumCof β) r → Rs B j r i U →
     Mem i (Decision.two h)
 
-def Size (h : IsSuccLimit β) (l : CofBelow β) (T : Ordinal.{u} → Ordinal.{u}) (r C : Obj β) : Prop :=
+def Size (h : IsSuccLimit β) (l : CofBelow β) (T : Ordinal.{u} → Ordinal.{u})
+    (r C : Obj β) : Prop :=
   if projectumCof β < theta β then Graph (projectumCof β) T r C else C = point h (l.proper h)
 
 def Large (h : IsSuccLimit β) (l : CofBelow β) (L : ObjRel4 β)

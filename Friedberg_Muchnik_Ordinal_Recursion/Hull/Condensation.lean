@@ -244,7 +244,8 @@ theorem collapsed_subset (h : Hull H) (hβ : IsSuccLimit β) : collapsed H ⊆ S
   have ho := (h.collapse_ordinal_iff (x := i)).mpr (by rw [hi]; exact isOrdinal_toZFSet _)
   have he := ho.toZFSet_rank_eq.symm
   obtain ⟨t, ht, hc⟩ := (h.collapse_stages hβ i hi he).2
-  have hν := (ordinal_mem_collapsed (H := H) (ν := (collapse i).rank)).mp (he ▸ collapse_mem_range i)
+  have hν := (ordinal_mem_collapsed (H := H) (ν := (collapse i).rank)).mp
+    (he ▸ collapse_mem_range i)
   have hm : Mem x.val t.val := by
     change x.val.val ∈ t.val.val
     rwa [ht]

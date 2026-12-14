@@ -11,6 +11,7 @@ open Ordinal Order AlephOmega
 universe u
 variable {ι ρ σ : Ordinal.{u}}
 
+/-- The ordinal ρ is the infinite cardinal of L at index ι, counting from zero. -/
 def IsAlephL (ι ρ : Ordinal.{u}) : Prop :=
   ω ≤ ρ ∧ LCardinal ρ ∧ ∃ f : Set.Iio ι → Ordinal.{u}, StrictMono f ∧
     ∀ μ, (∃ j, f j = μ) ↔ ω ≤ μ ∧ μ < ρ ∧ LCardinal μ

@@ -36,7 +36,8 @@ theorem stable_above (h : IsSuccLimit β) (a : Previous β μ) (ht : θ < projec
     ∃ (H : Set (Obj β)) (δ : Ordinal.{u}), Stable h a H δ ∧ θ < δ ∧ ∀ i, p i ∈ H := by
   let x := point h (ht.trans a.card.1)
   let r : Fin 4 → Obj β :=
-    ![point h a.previous.1, point h a.card.1, ⟨unpairGraph (projectum β), unpairGraph_mem_S h a.card.1⟩, x]
+    ![point h a.previous.1, point h a.card.1,
+      ⟨unpairGraph (projectum β), unpairGraph_mem_S h a.card.1⟩, x]
   let d := Fin.append r p
   have lim := a.previous.isSuccLimit h a.infinite
   have cl : ClosedPairs μ := fun _ _ => code_lt_cardinal h a.previous a.infinite

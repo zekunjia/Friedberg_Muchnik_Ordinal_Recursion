@@ -69,13 +69,15 @@ theorem stamp {i v j : Bool} {y : Obj β} (d : ThinKey h D.E k)
     (project_record h l).2 ⟨y, small, hy, rfl⟩, ?_⟩
   · rw [eq]
     exact D.packet_pool d ha hr hb hu
-  · simp only [Archived, eq, Eval.triple, packet, smallKey, visiting, sending, High.tripleTail, support,
+  · simp only [Archived, eq, Eval.triple, packet, smallKey, visiting, sending,
+      High.tripleTail, support,
       side, High.field, marker, fst_pair, snd_pair]
     exact ⟨d, fun x y z => ⟨(arch x y z).1, hs, (arch x y z).2⟩⟩
 
 theorem stamped_blank {i v : Bool} (d : ThinKey h D.E k) (ha : Mem a (pool h l))
     (hr : Mem r (pool h l)) (hb : Mem b (pool h l)) (hu : Mem u (pool h l)) :
-    ∃ m, D.Meta (Eval.pairTriple (blank h (packet k (boolObj h i) (boolObj h v) (zeroObj h) a r b u))
+    ∃ m, D.Meta (Eval.pairTriple
+      (blank h (packet k (boolObj h i) (boolObj h v) (zeroObj h) a r b u))
       (zeroObj h) (zeroObj h) w) m := by
   refine D.stamp (j := false) (v := v) (i := i) d ha hr hb hu
     ((cut_point h h.pos).2 (sigmaOneCof_limit h).pos) (.inl ⟨rfl, rfl⟩) (fst_pair _ _) ?_

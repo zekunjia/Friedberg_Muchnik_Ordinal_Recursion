@@ -10,7 +10,8 @@ open Order Ordinal ZFSet Priority
 
 universe u
 variable {β : Ordinal.{u}} (h : IsSuccLimit β) (l : CofBelow β)
-  {f : StrictCofinalityIndex β → StrictCofinalityIndex β → StrictCofinalityIndex β → Prop} (U : Histories h f)
+  {f : StrictCofinalityIndex β → StrictCofinalityIndex β → StrictCofinalityIndex β → Prop}
+  (U : Histories h f)
 
 def Window (j n u : StrictCofinalityIndex β) (x y : Obj β) : Prop :=
   (Mem x (obj h (next h u)) ∧ Mem y (domain h l) ∧ ¬Mem y (obj h n)) ∧

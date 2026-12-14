@@ -12,7 +12,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Run
 
@@ -30,7 +31,8 @@ theorem Sent.shut (p : R.Sent c y) (u : R.Metadata) : R.Shut y :=
   ⟨c.start, .inl ⟨_, u.block_mem (t.block_ok p.1.valid) _, _, p.1.label_mem u le_rfl,
     _, p.1.present u le_rfl, p.2⟩⟩
 
-theorem remains_open (u : R.Metadata) (v : t.Valid y b) (p : ¬R.Shut y) (n : StrictCofinalityIndex β) :
+theorem remains_open (u : R.Metadata) (v : t.Valid y b) (p : ¬R.Shut y)
+    (n : StrictCofinalityIndex β) :
     R.OpenAt y n := by
   have z := (u.opens n y).mpr ⟨u.block_mem (t.block_ok v) _, fun s _ m => p ⟨s, m⟩⟩
   exact ⟨t.block_ok v, z, fun _ e => p ⟨n, .inr ⟨z, e⟩⟩⟩

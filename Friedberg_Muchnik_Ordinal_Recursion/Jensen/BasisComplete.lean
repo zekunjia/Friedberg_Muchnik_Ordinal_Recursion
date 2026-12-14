@@ -188,7 +188,8 @@ theorem complete
   exact h 1 r r hr hr
 
 theorem rudClosed_iff {T : ZFSet.{u}} :
-    RudClosed T ↔ ∀ (i : Fin 7) (x y : ZFSet.{u}), x ∈ T → y ∈ T → (basisExpr i).eval ![x, y] ∈ T := by
+    RudClosed T ↔ ∀ (i : Fin 7) (x y : ZFSet.{u}),
+      x ∈ T → y ∈ T → (basisExpr i).eval ![x, y] ∈ T := by
   constructor
   · intro h i x y hx hy
     apply h

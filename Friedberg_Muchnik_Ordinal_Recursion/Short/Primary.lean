@@ -34,7 +34,8 @@ theorem key_iff (t : StrictCofinalityIndex β) (k : Obj β) :
     · exact .inl ⟨by assumption, e⟩
     · exact .inr ⟨by assumption, e⟩
 
-theorem Key.thin {t : StrictCofinalityIndex β} {k : Obj β} (p : Key B E (obj h t) k) : ThinKey h E k := by
+theorem Key.thin {t : StrictCofinalityIndex β} {k : Obj β} (p : Key B E (obj h t) k) :
+    ThinKey h E k := by
   obtain ⟨_, _, ⟨d, e⟩ | ⟨_, e⟩⟩ := p
   · exact ⟨_, e, d⟩
   · exact ⟨_, e, fun x m => (mem_not_zero h x m).elim, fun x m => (mem_not_zero h x m).elim⟩

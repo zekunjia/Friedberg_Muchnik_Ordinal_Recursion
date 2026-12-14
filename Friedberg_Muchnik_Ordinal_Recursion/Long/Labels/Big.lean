@@ -37,7 +37,8 @@ theorem fails_native (env : Batch.Environment h l L O) (scale : RegularScale β 
   have x := (@Term.coord (Obj β) 2 1).lift.simple
   have r := t.simple_region (simple_field 2 x) (simple_field 3 x) (simple_field 4 x)
     (simple_field 5 x) (simple_field 6 x) (simple_field 1 x)
-  have i := simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd x))))))
+  have i :=
+    simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd x))))))
   have m := (env.not_large h l scale).on_simple (simple_fst a) (simple_field 1 x) i
     (Term.last.simple.meet r)
   exact ((d.simple_readSupport l (simple_snd a) (simple_field 0 x) Term.last.simple).conj m).ex
@@ -62,7 +63,8 @@ theorem big_iff (tb : t.BigTable d L T z display s G)
     simp only [Box, bigKey, Eval.triple, pair_prod]
     exact ⟨hq, hi, hk, hy, hb, hm, hr, hj⟩
   rw [BigAt, tb.2, and_iff_right box]
-  simp only [SignedProp, Bool.false_eq_true, ↓reduceIte, Fails, field, lastIndex, bigKey, Eval.triple,
+  simp only [SignedProp, Bool.false_eq_true, ↓reduceIte, Fails, field,
+    lastIndex, bigKey, Eval.triple,
     fst_pair, snd_pair]
   exact ⟨fun no => Classical.byContradiction fun e => no ⟨U, p, e⟩, by
     rintro g ⟨V, a, r⟩

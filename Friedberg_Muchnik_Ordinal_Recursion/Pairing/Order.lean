@@ -122,7 +122,8 @@ theorem fst_le (i : Ordinal.{u}) : (unpair i).1 ≤ i := (le_max_left _ _).trans
 
 theorem snd_le (i : Ordinal.{u}) : (unpair i).2 ≤ i := (le_max_right _ _).trans (max_unpair_le i)
 
-theorem max_unpair_mono (h : i ≤ j) : max (unpair i).1 (unpair i).2 ≤ max (unpair j).1 (unpair j).2 :=
+theorem max_unpair_mono (h : i ≤ j) :
+    max (unpair i).1 (unpair i).2 ≤ max (unpair j).1 (unpair j).2 :=
   max_mono (by rwa [code_unpair, code_unpair])
 
 theorem code_lt_omega (ha : a < ω) (hb : b < ω) : code a b < ω := by

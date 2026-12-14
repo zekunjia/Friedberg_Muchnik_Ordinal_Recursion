@@ -21,7 +21,8 @@ variable (h : IsSuccLimit β) (l : CofBelow β)
 
 theorem prior (a : NameRule A) {j i : Ordinal.{u}} (hj : j < kappa β)
     (hi : i < j) {k : Obj β}
-    (v : At A (projectumObj h l) (point h (hj.trans_le ((kappa_spec h).1.trans (projectum_le h)))) k) :
+    (v : At A (projectumObj h l)
+      (point h (hj.trans_le ((kappa_spec h).1.trans (projectum_le h)))) k) :
     ∃ m, At A (projectumObj h l)
       (point h ((hi.trans hj).trans_le ((kappa_spec h).1.trans (projectum_le h)))) m := by
   obtain ⟨_, G, g, _⟩ := v

@@ -133,25 +133,8 @@ theorem small_at (h : IsSuccLimit β) (l : CofBelow β) (c : OrdinalCodes β μ)
     (hs : σ ≤ theta β) (card : MCardinal β σ) (hm : μ < σ) (b : Fin m → Obj β) :
     ∃ H : Set (Obj β), Hull H ∧ OutsideClosed h H ∧ height H < σ ∧
       (∀ z, Cut μ z → z ∈ H) ∧ ∀ i, b i ∈ H := by
-  have n : Native2 Mem (SectionOfCode h) := FixedPoint.native h (universalTable_spec h)
-  obtain ⟨P, np, sub, uq, dom⟩ := n.choose_outside h l
-  obtain ⟨k, e, a, rfl⟩ := represent_choice h np
-  have p : Unary (Choice e a) := ⟨np, uq⟩
-  let d := Fin.append a b
-  obtain ⟨E, _, _, _, gen⟩ := generate h c p d
-  let H := {z | ∃ i, E i z}
-  have ne : H.Nonempty := ⟨_, gen.ordinals _ (Language.tag_small h c 0)⟩
-  have s : OutsideClosed h H := by
-    intro x hx q
-    obtain ⟨y, hy⟩ := dom x q
-    exact ⟨y, gen.select x y hx hy, sub _ _ hy⟩
-  have hd := Hull.of_outside h ne gen.basis s
-  have ha (i : Fin k) : a i ∈ H := by
-    simpa only [d, Fin.append_left] using gen.constants (Fin.castAdd m i)
-  have hb (i : Fin m) : b i ∈ H := by
-    simpa only [d, Fin.append_right] using gen.constants (Fin.natAdd k i)
-  exact ⟨H, hd, s, gen.height_bound h l c hd s hs card hm e
-    (fun i => ⟨_, ha i⟩) (fun i => ⟨_, gen.constants i⟩) p, gen.ordinals, hb⟩
+  obtain ⟨H, k, e, a, d, hd, s, hb, p, gen⟩ := Generated.exists_hull h l c b
+  exact ⟨H, hd, s, gen.height_bound h l c hd s hs card hm e a d p, gen.ordinals, hb⟩
 
 end
 

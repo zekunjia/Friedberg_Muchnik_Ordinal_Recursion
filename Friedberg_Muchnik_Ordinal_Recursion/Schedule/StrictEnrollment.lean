@@ -20,7 +20,8 @@ theorem strict_enrollment (l : CofBelow β) (s : theta β < kappa β) :
   obtain ⟨B, D, c⟩ := n.value_certificate h l
   obtain ⟨f, m, inc, cof⟩ := increasing_cofinal h l
   let bound := fun t : StrictCofinalityIndex β => point h ((m.maps _ t.property).trans_le m.cod)
-  have atB (t : StrictCofinalityIndex β) (x : Obj β) : Graph (kappa β) f (obj h t) x ↔ x = bound t :=
+  have atB (t : StrictCofinalityIndex β) (x : Obj β) :
+      Graph (kappa β) f (obj h t) x ↔ x = bound t :=
     ⟨fun w => (m.total h _ (obj_cut h t)).unique w ⟨_, t.property, rfl, rfl⟩,
       fun w => w.symm ▸ (show Graph (kappa β) f (obj h t) (bound t) from
         ⟨_, t.property, rfl, rfl⟩)⟩

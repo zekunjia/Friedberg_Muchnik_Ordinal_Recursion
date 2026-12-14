@@ -30,7 +30,8 @@ theorem base (s : theta β ≤ kappa β) : Nonempty (Base h l) := by
   · intro x i
     unfold r
     rw [mem_slice]
-    exact and_iff_right_of_imp fun a => Addresses.within h l (kappa_lt_projectum h l).le (row_dom h a)
+    exact and_iff_right_of_imp fun a =>
+      Addresses.within h l (kappa_lt_projectum h l).le (row_dom h a)
   · refine b.subst (f := fun w : Fin 5 → Obj β => ![w 0, w 1, w 2, w 3, w 4]) ?_
     rintro _ ⟨i, rfl⟩
     fin_cases i
@@ -82,7 +83,8 @@ theorem thin_small (p : Thin h X) : ¬FullSupport (projectum β) X := by
     exact ⟨by rintro rfl; exact row_unique h l (kappa_lt_projectum h l).le u v,
       by rintro rfl; exact p.2 _ hx _ hy _ hr u v⟩
   intro full
-  obtain ⟨I, i⟩ := (full_injection h l (Single.below_domain h l (kappa_lt_projectum h l).le p.1)).1 full
+  obtain ⟨I, i⟩ :=
+    (full_injection h l (Single.below_domain h l (kappa_lt_projectum h l).le p.1)).1 full
   obtain ⟨G, g⟩ := i.compose table
   exact (l.infinite_mCardinals h (l.proper h)).1.2.2 _ (kappa_lt_projectum h l) (g.target h _ _)
 

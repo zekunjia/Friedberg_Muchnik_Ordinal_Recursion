@@ -15,7 +15,8 @@ universe u
 theorem projectum_eq : projectum height.{u} = top :=
   AlephHeight.projectum_eq (aleph0_le_aleph ω₁)
 
-theorem sigmaOneCof_eq : sigmaOneCof height.{u} = ω := AlephHeight.sigmaOneCof_eq (aleph0_le_aleph ω₁)
+theorem sigmaOneCof_eq : sigmaOneCof height.{u} = ω :=
+  AlephHeight.sigmaOneCof_eq (aleph0_le_aleph ω₁)
 
 variable {A B : Obj height.{u} → Prop} {F E L : Obj height.{u} → Obj height.{u} → Prop}
   {b : Ordinal.{u}} {M : Obj height.{u}}

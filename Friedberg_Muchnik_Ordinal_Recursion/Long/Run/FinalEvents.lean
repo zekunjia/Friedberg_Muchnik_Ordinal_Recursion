@@ -13,7 +13,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Run
 
@@ -65,7 +66,8 @@ theorem Actual.description (v : R.Actual e) (u : R.Metadata) (k : R.Dynamics) :
 
 theorem Description.in_block (v : R.Description e) {w : Obj β} (g : Mem w (t.eventArea e)) :
     R.data.blockSet e.block w := by
-  rcases v with ⟨_, _, _, eq⟩ | ⟨j, _, eq⟩ | ⟨r, _, _, _, _, _, _, eq⟩ | ⟨⟨_, _, _, _, _, p⟩, _, eq⟩ <;>
+  rcases v with ⟨_, _, _, eq⟩ | ⟨j, _, eq⟩ | ⟨r, _, _, _, _, _, _, eq⟩ |
+    ⟨⟨_, _, _, _, _, p⟩, _, eq⟩ <;>
     rw [eq] at g
   · exact g
   · obtain ⟨_, _, _, m⟩ := (R.tail_iff j).mp g
@@ -109,7 +111,8 @@ theorem Description.changing (v : R.Description e) (u : R.Metadata) (k : R.Dynam
 
 theorem Description.opened (v : R.Description e) (u : R.Metadata) (k : R.Dynamics) :
     R.OpenAt e.block e.time := by
-  rcases v with ⟨_, p, eq, _⟩ | ⟨_, ⟨_, _, _, _, _, p⟩, _⟩ | ⟨_, _, _, _, _, p, _⟩ | ⟨⟨_, _, _, _, _, p⟩, _⟩
+  rcases v with ⟨_, p, eq, _⟩ | ⟨_, ⟨_, _, _, _, _, p⟩, _⟩ | ⟨_, _, _, _, _, p, _⟩ |
+    ⟨⟨_, _, _, _, _, p⟩, _⟩
   · rw [eq]
     exact ⟨p.ok, p.2.2.2.1.2.1, fun _ => primary_unblocked u k (p.1.slot.stages h l).1⟩
   · exact ⟨t.block_ok p.valid, k.visited _ _ _ p.visit,
@@ -132,7 +135,8 @@ theorem Description.common_side (v : R.Description e) (u : R.Metadata)
     (j : ¬t.AboveKappa) (w : R.Commit c) (eq : c.stop = e.time) :
     e.side = t.source c.block c.label := by
   have p : Reserve h l (obj h e.time) := eq ▸ (w.1.slot.stages h l).2.2.1
-  rcases v with ⟨_, g, r, _⟩ | ⟨_, ⟨_, _, _, _, _, g⟩, _⟩ | ⟨_, _, _, _, _, g, i, _⟩ | ⟨⟨_, _, _, _, _, g⟩, _⟩
+  rcases v with ⟨_, g, r, _⟩ | ⟨_, ⟨_, _, _, _, _, g⟩, _⟩ | ⟨_, _, _, _, _, g, i, _⟩ |
+    ⟨⟨_, _, _, _, _, g⟩, _⟩
   · exact (disjoint_slots (g.1.slot.stages h l).1 (r ▸ p)).elim
   · exact (disjoint_slots (g.slot.stages h l).1 p).elim
   · have s := w.1.stop_src u

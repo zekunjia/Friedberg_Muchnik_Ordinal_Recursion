@@ -42,7 +42,9 @@ noncomputable def chooseTriples (h : IsSuccLimit β) (s : Obj β) (P : ObjRel3 �
   select h (Box 2 s) fun x => P (fst x) (fst (snd x)) (snd (snd x))
 
 noncomputable def fill (u : Input β) (G S M : Obj β) : Input β :=
-  {u with cand := chooseTriples h u.bound (t.Try u G S M), elig := chooseTriples h u.bound (t.Keep u G S)}
+  { u with
+    cand := chooseTriples h u.bound (t.Try u G S M)
+    elig := chooseTriples h u.bound (t.Keep u G S) }
 
 section
 variable {U : Γ → Input β} {N C D G W F S M Y B Q : Γ → Obj β}
@@ -81,7 +83,8 @@ theorem keep_test (u : Input.SimpleFields v U) (g : Simple v G) (s : Simple v S)
     ((simple_cut h t.card.1.le b).conj ((pr.candidate y b q).conj
       ((pr.assigned y b q).neg.conj ((q.mem s).conj (t.simple_clear u y b q))))))
 
-theorem simple_fill (u : Input.SimpleFields v U) (g : Simple v G) (s : Simple v S) (m : Simple v M) :
+theorem simple_fill (u : Input.SimpleFields v U) (g : Simple v G)
+    (s : Simple v S) (m : Simple v M) :
     Input.SimpleFields v (fun w => t.fill (U w) (G w) (S w) (M w)) := by
   have x := (Term.last (v := v)).simple
   have a := simple_fst x

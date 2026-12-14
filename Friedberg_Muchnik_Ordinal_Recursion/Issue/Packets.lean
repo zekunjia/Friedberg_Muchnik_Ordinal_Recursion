@@ -15,6 +15,8 @@ universe u
 variable {β κ : Ordinal.{u}} {Γ : Type (u + 1)} {v : Scope Γ (Obj β)}
   {x y t p a : Γ → Obj β} {d e g q r H s V : Obj β}
 
+/-- A request packet stores the key, requested count, cardinal bound, side and request
+set in slots 0–4. The token `Q` is the whole tail after those five projections. -/
 noncomputable def packet (k m C i W Q : Obj β) : Obj β :=
   Eval.pair k (Eval.pair m (Eval.pair C (Eval.pair i (Eval.pair W Q))))
 

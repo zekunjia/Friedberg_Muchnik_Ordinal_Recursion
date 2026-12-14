@@ -77,7 +77,8 @@ end
 theorem mem_passed :
     Mem q (passed h s g F P R) ↔ Mem q s ∧ Mem q F ∧ AllBelow g P R q :=
   mem_select h s (((Term.coord 0).simple.mem (Term.param F).simple).conj
-    (all_test (Term.param g).simple (Term.param P).simple (Term.param R).simple (Term.coord 0).simple))
+    (all_test (Term.param g).simple (Term.param P).simple
+      (Term.param R).simple (Term.coord 0).simple))
 
 theorem tab_pair {A : Obj β → Obj β → Prop}
     (p : Tabulate 1 true A a g P) (y : Mem q g) (z : Mem k g) :

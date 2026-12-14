@@ -103,7 +103,8 @@ theorem omega_le (h : IsSuccLimit β) : ω ≤ tau β := by
   let v : Set.Iio (tau β) → StrictCofinalityIndex β := fun i => ⟨g i.val, a.image _ i.property⟩
   obtain ⟨b, hb⟩ := (Set.finite_range v).bddAbove
   obtain ⟨i, hi, ge⟩ := u _ ((kappa_limit h).succ_lt b.property)
-  exact (lt_succ b.val).not_ge (ge.trans (hb (Set.mem_range_self (f := v) (⟨i, hi⟩ : Set.Iio (tau β)))))
+  exact (lt_succ b.val).not_ge
+    (ge.trans (hb (Set.mem_range_self (f := v) (⟨i, hi⟩ : Set.Iio (tau β)))))
 
 theorem cardinal (h : IsSuccLimit β) (l : CofBelow β) : MCardinal β (tau β) := by
   refine ⟨(bound h).trans_lt (kappa_mCardinal h l).1, ?_⟩

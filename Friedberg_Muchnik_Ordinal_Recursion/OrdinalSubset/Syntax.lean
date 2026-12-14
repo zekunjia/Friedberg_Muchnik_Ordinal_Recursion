@@ -62,7 +62,8 @@ theorem bounded_compute (hp : Checked p) (r : Simple v R) : Bounded Mem v
     (fun w => p ![High.field 1 (R w), High.field 3 (R w), High.field 4 (R w),
       High.field 5 (R w), High.field 6 (R w)]) := by
   apply hp.subst_simple (f := fun w =>
-    ![High.field 1 (R w), High.field 3 (R w), High.field 4 (R w), High.field 5 (R w), High.field 6 (R w)])
+    ![High.field 1 (R w), High.field 3 (R w), High.field 4 (R w),
+      High.field 5 (R w), High.field 6 (R w)])
   rintro _ ⟨i, rfl⟩
   fin_cases i
   · exact simple_field 1 r

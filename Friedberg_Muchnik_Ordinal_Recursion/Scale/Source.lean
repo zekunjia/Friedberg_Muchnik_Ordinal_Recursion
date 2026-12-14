@@ -18,7 +18,8 @@ def CofinalRows (H : Obj β) : Prop :=
 theorem cofinal_stage (h : IsSuccLimit β) (l : CofBelow β) (lt : sigmaOneCof β < projectumCof β)
     (hf : NativeMap β (projectumCof β) (projectum β) f)
     (cof : ∀ b < projectum β, ∃ j < projectumCof β, b ≤ f j) :
-    ∃ H : Obj β, CofinalRows H ∧ ∀ j < projectumCof β, ∀ b < projectum β, OrdinalEntry H j b → f j = b := by
+    ∃ H : Obj β, CofinalRows H ∧ ∀ j < projectumCof β, ∀ b < projectum β,
+      OrdinalEntry H j b → f j = b := by
   let E := fun (_ z : Obj β) => ∃ x y, Graph (projectumCof β) f x y ∧ z = Eval.pair x y
   have n : Native2 Mem E := by
     have z := @Term.coord (Obj β) 2 1

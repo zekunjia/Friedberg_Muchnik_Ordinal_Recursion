@@ -33,7 +33,8 @@ theorem action (p : Mem x (D.responseAt t)) (w : Mem x (B.row r)) :
   · exact (mem_not_zero h x (d ▸ p)).elim
   exact row_unique h l (kappa_lt_projectum h l).le (a x p) ((B.read _ _).1 w)
 
-theorem action_lt (p : t < n) (e : Mem x (D.responseAt t)) (w : Mem x (B.row r)) : r < D.mark n := by
+theorem action_lt (p : t < n) (e : Mem x (D.responseAt t)) (w : Mem x (B.row r)) :
+    r < D.mark n := by
   have g := ((D.bound_ok n).2.1 _ ((obj_mem h _ _).2 p)).2
   rw [D.cell_eq p, D.action e w, D.mark_eq] at g
   exact (obj_mem h _ _).1 (g (in_dom h l _))

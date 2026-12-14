@@ -43,7 +43,8 @@ theorem accounts (names : Presentation E) (sol : Runs t d E T L O P z A M J) :
     obtain ⟨m, rfl, rfl⟩ := (record_iff s names sol.rule _ _).mp recX
     exact no m a
 
-theorem previous (names : Presentation E) (sol : Runs t d E T L O P z A M J) (n : StrictCofinalityIndex β)
+theorem previous (names : Presentation E) (sol : Runs t d E T L O P z A M J)
+    (n : StrictCofinalityIndex β)
     (i : Bool) : O z (s n).H (boolObj h i) = (ledger s t d J).Prior i n := by
   funext x
   apply propext

@@ -60,7 +60,8 @@ theorem bounded_enabled (u : Input.SimpleFields v U) (j : Simple v J) (k : Simpl
     (i : Simple v I) (a : Simple v A) :
     Bounded Mem v (fun w =>
       t.Enabled (U w) (J w) (K w) (Y w) (B w) (Q w) (X w) (I w) (A w)) :=
-  ((u.archived i a).conj (bounded_bigAt u.big a i k x b u.time (t.simple_eventBirth u k y b) j)).disj
+  ((u.archived i a).conj
+    (bounded_bigAt u.big a i k x b u.time (t.simple_eventBirth u k y b) j)).disj
     ((t.bounded_finishes k).neg.conj (a.eq q))
 
 theorem simple_orderFor (u : Input.SimpleFields v U) (j : Simple v J) (k : Simple v K)

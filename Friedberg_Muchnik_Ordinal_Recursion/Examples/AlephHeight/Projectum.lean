@@ -17,7 +17,8 @@ variable {a : Cardinal.{u}} {α β i j : Ordinal.{u}}
 noncomputable def encode (α x : Ordinal.{u}) := code (x / α) (x % α)
 
 theorem encode_eq (lt : j < α) : encode α (α * i + j) = code i j := by
-  rw [encode, mul_add_div _ lt.ne_bot, div_eq_zero_of_lt lt, add_zero, mul_add_mod_self, mod_eq_of_lt lt]
+  rw [encode, mul_add_div _ lt.ne_bot, div_eq_zero_of_lt lt, add_zero,
+    mul_add_mod_self, mod_eq_of_lt lt]
 
 theorem encode_injective (α : Ordinal.{u}) : Function.Injective (encode α) := by
   intro x y e

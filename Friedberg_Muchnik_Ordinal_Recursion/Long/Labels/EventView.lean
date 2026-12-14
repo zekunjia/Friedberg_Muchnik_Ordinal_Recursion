@@ -48,7 +48,8 @@ def Occurs (actual : Event β ρ → Prop) (d : EventView β ρ) : Prop :=
 def AllOuter (actual : Event β ρ → Prop) (x : Obj β) : Prop :=
   ∃ e, x = t.outerCode e ∧ actual e
 
-def AllInner (actual : Event β ρ → Prop) (finish : Block β → Set.Iio ρ → StrictCofinalityIndex β → Prop)
+def AllInner (actual : Event β ρ → Prop)
+    (finish : Block β → Set.Iio ρ → StrictCofinalityIndex β → Prop)
     (y : Block β) (x : Obj β) : Prop :=
   (∃ e, x = t.innerCode e ∧ e.block = y ∧ actual e) ∨
     ∃ m b, x = t.bitCode m b ∧ finish y b m
@@ -101,8 +102,10 @@ theorem exact_event (o : t.OuterExact (t.AllOuter actual) P y (t.outer y b))
   rintro rfl
   change e.block < y ∨ (t.AboveKappa ∧ e.block = y ∧ e.label < b) at r
   rcases r with p | ⟨m, p, q⟩
-  · simp only [PredictsEvent, p, p.ne, true_and, false_and, and_false, or_false, t.exact_outer o e p]
-  · simp only [PredictsEvent, lt_self_iff_false, m, p, true_and, false_and, false_or, t.exact_inner z e m p q]
+  · simp only [PredictsEvent, p, p.ne, true_and, false_and, and_false, or_false,
+      t.exact_outer o e p]
+  · simp only [PredictsEvent, lt_self_iff_false, m, p, true_and, false_and, false_or,
+      t.exact_inner z e m p q]
 
 end Labels
 end

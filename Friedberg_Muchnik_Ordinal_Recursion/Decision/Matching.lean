@@ -156,7 +156,8 @@ theorem Matching.select (h : IsSuccLimit β) (l : CofBelow β) (v : Matching h l
     have er : CoordsOf d r z := rfl
     have rj := (er.rank h l (lt.trans hi)).mpr rfl
     exact no ⟨d, mr, _, (point_mem h _ _).mpr lt, rj,
-      (eq.shares_iff h l a (show Mem e A from t) (show Mem d A from v.subset h l mr) er).mpr conflict⟩
+      (eq.shares_iff h l a (show Mem e A from t)
+        (show Mem d A from v.subset h l mr) er).mpr conflict⟩
   · rintro ⟨t, rule⟩
     let e := objOfMem (y := A) t
     have eq : CoordsOf e q y := rfl

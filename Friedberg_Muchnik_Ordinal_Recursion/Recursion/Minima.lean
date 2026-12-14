@@ -17,9 +17,13 @@ def InjectionTarget (β δ : Ordinal.{u}) : Prop :=
 def CofinalDomain (β γ δ : Ordinal.{u}) : Prop :=
   δ ≤ γ ∧ ∃ f, NativeMap β δ γ f ∧ ∀ j < γ, ∃ i < δ, j ≤ f i
 
+/-- For a nonzero limit β, the projectum β∗ is the least δ admitting a total injection
+from β into δ whose graph is Σ₁-definable over `S_β` with parameters. -/
 noncomputable def projectum (β : Ordinal.{u}) : Ordinal.{u} :=
   sInf {δ | InjectionTarget β δ}
 
+/-- For a nonzero limit β and γ ≤ β, the least δ ≤ γ admitting a total cofinal map
+from δ into γ whose graph is Σ₁-definable over `S_β` with parameters. -/
 noncomputable def recCof (β γ : Ordinal.{u}) : Ordinal.{u} :=
   sInf {δ | CofinalDomain β γ δ}
 
@@ -102,7 +106,8 @@ theorem sigmaOneCof_le (h : IsSuccLimit β) : sigmaOneCof β ≤ β := (recCof_s
 theorem projectumCof_le (h : IsSuccLimit β) : projectumCof β ≤ projectum β :=
   (recCof_spec h (projectum_le h)).1
 
-theorem sigmaOneCof_limit (h : IsSuccLimit β) : IsSuccLimit (sigmaOneCof β) := recCof_limit h le_rfl h
+theorem sigmaOneCof_limit (h : IsSuccLimit β) : IsSuccLimit (sigmaOneCof β) :=
+  recCof_limit h le_rfl h
 
 theorem projectumCof_limit (h : IsSuccLimit β) : IsSuccLimit (projectumCof β) :=
   recCof_limit h (projectum_le h) (projectum_limit h)
@@ -111,7 +116,8 @@ def Collection (β : Ordinal.{u}) : Prop :=
   ∀ E, Native2 (@Mem β) E → ∀ a : Obj β, (∀ x, Mem x a → ∃ y, E x y) →
     ∃ b : Obj β, ∀ x, Mem x a → ∃ y, Mem y b ∧ E x y
 
-theorem sigmaOneCof_eq_of_collection (h : IsSuccLimit β) (hc : Collection β) : sigmaOneCof β = β := by
+theorem sigmaOneCof_eq_of_collection (h : IsSuccLimit β) (hc : Collection β) :
+    sigmaOneCof β = β := by
   refine (sigmaOneCof_le h).eq_or_lt.resolve_right ?_
   intro t
   obtain ⟨_, f, hf, cof⟩ := recCof_spec h (γ := β) le_rfl

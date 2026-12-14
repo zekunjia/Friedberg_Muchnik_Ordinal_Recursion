@@ -36,7 +36,8 @@ theorem short (h : IsSuccLimit β)
   have p : j < t := by
     rw [Mem, ← e, ← b, toZFSet_mem_toZFSet_iff] at m
     exact m
-  rwa [show code (unpair j).1 (unpair j).1 = j by exact (congrArg (code (unpair j).1) eq).trans (code_unpair j)]
+  rwa [show code (unpair j).1 (unpair j).1 =
+    j by exact (congrArg (code (unpair j).1) eq).trans (code_unpair j)]
 
 theorem finite_gap (h : IsSuccLimit β) (he : projectum β = ω)
     (single : ∀ k x y, R k x → R k y → x = y)

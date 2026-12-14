@@ -99,7 +99,8 @@ theorem bounded_located (h : IsSuccLimit β) (l : CofBelow β)
 theorem bounded_layer (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β)
     (hw : Term v w) (hb : Term v b) :
     Bounded Mem v (fun s => Layer h κ (w s) (b s)) :=
-  (Bounded.cut h (sigmaOneCof_le h) hb).conj ((Term.param (point h (hk.trans_lt (l.proper h)))).simple.bex
+  (Bounded.cut h (sigmaOneCof_le h) hb).conj
+    ((Term.param (point h (hk.trans_lt (l.proper h)))).simple.bex
     (bounded_located h l hb.lift .last hw.lift))
 
 theorem bounded_row (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β)
@@ -130,7 +131,8 @@ theorem layer_iff (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum 
     have eq : b = point h (ht.trans_le (sigmaOneCof_le h)) := Subtype.ext eb.symm
     subst b
     exact ⟨(cut_point h _).mpr ht, point h (hr.trans (hk.trans_lt hp)), (cut_point h _).mpr hr,
-      point h (hx.trans hp), (cut_point h _).mpr hx, (packed_iff h l ht (hr.trans_le hk) hx _).mpr he⟩
+      point h (hx.trans hp), (cut_point h _).mpr hx,
+        (packed_iff h l ht (hr.trans_le hk) hx _).mpr he⟩
 
 theorem row_iff (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β) :
     Row h κ w q ↔ ∃ r < κ, r.toZFSet = q.val ∧
@@ -146,10 +148,12 @@ theorem row_iff (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β
     have e : q = point h (hr.trans (hk.trans_lt hp)) := Subtype.ext eq.symm
     subst q
     exact ⟨(cut_point h _).mpr hr, point h (ht.trans_le (sigmaOneCof_le h)), (cut_point h _).mpr ht,
-      point h (hx.trans hp), (cut_point h _).mpr hx, (packed_iff h l ht (hr.trans_le hk) hx _).mpr he⟩
+      point h (hx.trans hp), (cut_point h _).mpr hx,
+        (packed_iff h l ht (hr.trans_le hk) hx _).mpr he⟩
 
 theorem domain_iff (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β) :
-    Domain h κ w ↔ ∃ t < sigmaOneCof β, ∃ r < κ, ∃ x < projectum β, (address t r x).toZFSet = w.val := by
+    Domain h κ w ↔ ∃ t < sigmaOneCof β, ∃ r < κ, ∃ x < projectum β,
+      (address t r x).toZFSet = w.val := by
   constructor
   · rintro ⟨b, _, e⟩
     obtain ⟨t, ht, _, g⟩ := (layer_iff h l hk).mp e

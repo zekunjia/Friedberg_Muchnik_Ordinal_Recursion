@@ -41,6 +41,8 @@ theorem exists_engine (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projec
 
 variable (D : Engine h l hk E U)
 
+/-- The stage result `V` is a triple of packets seen, live elements and the matching.
+Read them with `seen V`, `High.field 1 V` and `High.tripleTail V` respectively. -/
 def Next (z t H V : Obj β) : Prop :=
   ∃ P R B M, D.packets z t P ∧ D.releases z t R ∧
     Matching h l (edges h l hk z t H P (nextLive h l hk t H R)) B M ∧
@@ -65,7 +67,8 @@ theorem native : Native4 Mem D.Next := by
       (fun w => Matching h l
         (edges h l hk (w.1.1.1.1 0) (w.1.1.1.1 1) (w.1.1.1.1 2) w.1.1.1.2
           (nextLive h l hk (w.1.1.1.1 1) (w.1.1.1.1 2) w.1.1.2)) w.1.2 w.2) := by
-    refine matchBound.subst_simple (f := fun w : ((((Fin 4 → Obj β) × Obj β) × Obj β) × Obj β) × Obj β =>
+    refine matchBound.subst_simple
+      (f := fun w : ((((Fin 4 → Obj β) × Obj β) × Obj β) × Obj β) × Obj β =>
       ![edges h l hk (w.1.1.1.1 0) (w.1.1.1.1 1) (w.1.1.1.1 2) w.1.1.1.2
           (nextLive h l hk (w.1.1.1.1 1) (w.1.1.1.1 2) w.1.1.2), w.1.2, w.2]) ?_
     rintro _ ⟨i, rfl⟩

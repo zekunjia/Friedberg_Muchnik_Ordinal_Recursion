@@ -18,7 +18,8 @@ variable {β κ : Ordinal.{u}} {E : Obj β → Prop} {U : Obj β → Obj β → 
 noncomputable def clock (h : IsSuccLimit β) (i : CofinalityIndex β) : Obj β :=
   point h (i.property.trans_le (sigmaOneCof_le h))
 
-theorem clock_lt (h : IsSuccLimit β) {a b : CofinalityIndex β} : Mem (clock h a) (clock h b) ↔ a < b :=
+theorem clock_lt (h : IsSuccLimit β) {a b : CofinalityIndex β} :
+    Mem (clock h a) (clock h b) ↔ a < b :=
   point_mem h _ _
 
 theorem to_clock (h : IsSuccLimit β) (ht : Cut (sigmaOneCof β) t) :
@@ -101,7 +102,8 @@ theorem removed (all : D.AlwaysReleased z y) (d : Domain h κ y) :
   have : Nonempty (CofinalityIndex β) := ⟨i⟩
   let k := fun n : D.times z y => (D.cleared_after all n).choose
   obtain ⟨a, hk⟩ := (Set.finite_range k).bddAbove
-  let j : CofinalityIndex β := ⟨succ (max i a).val, (sigmaOneCof_limit h).succ_lt (max i a).property⟩
+  let j : CofinalityIndex β :=
+    ⟨succ (max i a).val, (sigmaOneCof_limit h).succ_lt (max i a).property⟩
   have lt : max i a < j := lt_succ (max i a).val
   obtain ⟨V, v, _⟩ := D.values z (clock h j) (clock_cut h j)
   refine ⟨_, _, v, ?_⟩

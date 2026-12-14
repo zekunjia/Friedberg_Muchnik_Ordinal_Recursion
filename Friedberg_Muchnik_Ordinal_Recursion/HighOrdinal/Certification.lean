@@ -18,7 +18,8 @@ theorem certified_exists (hp : Checked p) (n : CofinalityIndex β) : ∃ r, Cert
   obtain ⟨W, h, r, hr, e⟩ := covers_total hp n
   exact ⟨r, e, W, h, hr⟩
 
-theorem Certified.check (a : Certified p n r) : Update p (level n) (High.field 3 r) (High.field 4 r) := by
+theorem Certified.check (a : Certified p n r) :
+    Update p (level n) (High.field 3 r) (High.field 4 r) := by
   obtain ⟨e, W, h, hr⟩ := a
   obtain ⟨b, _, f⟩ := h r hr
   rw [e] at b

@@ -107,7 +107,8 @@ theorem least_iff (a : Fits B D (point h (hd.trans_le g.dom)) (point h (l.proper
     obtain ⟨i, hi, rfl⟩ := (cut_iff h (hr.trans_le g.cod).le x).1 hx
     exact hi.not_ge (upper_min ((bound_iff h l g c hd a (hi.trans hr)).1 b))
 
-theorem upper_strict (h : IsSuccLimit β) (l : CofBelow β) (g : StrictMap β (kappa β) (projectum β) f) :
+theorem upper_strict (h : IsSuccLimit β) (l : CofBelow β)
+    (g : StrictMap β (kappa β) (projectum β) f) :
     StrictMap β (kappa β) (projectum β) (upper f) := by
   let : Nonempty (Obj β) := ⟨(ops h).empty⟩
   obtain ⟨B, D, c⟩ := g.strict.value_certificate h l

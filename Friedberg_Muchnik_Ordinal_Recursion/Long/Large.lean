@@ -38,7 +38,8 @@ theorem meet_live {t X : Obj β} (h : IsSuccLimit β) (l : CofBelow β)
     (env : Single.Live h (projectum β) L) (m : L z i t X) (W : Obj β) : Below (meet W X) := by
   intro a ha
   let x := objOfMem (y := meet W X) ha
-  exact Addresses.within h l le_rfl (env.domain _ _ _ _ m x (mem_meet.mp (show Mem x (meet W X) from ha)).2)
+  exact Addresses.within h l le_rfl
+    (env.domain _ _ _ _ m x (mem_meet.mp (show Mem x (meet W X) from ha)).2)
 
 theorem row_full (h : IsSuccLimit β) (l : CofBelow β) (env : Single.Live h (projectum β) L)
     {k : Ordinal.{u}} (hk : k < projectum β)
@@ -107,7 +108,8 @@ theorem large_tail (h : IsSuccLimit β) (l : CofBelow β) (env : Single.Live h (
   have p : Cut (projectum β) (obj h (next h m)) :=
     toZFSet_subset_toZFSet_iff.mpr (kappa_spec h).1 t
   exact large_of_column h l env s cy w p w (fun _ q => (mem_tail h l).mpr
-    ⟨_, (cut_point h _).mpr (kappa_limit h).pos, _, t, (obj_mem h _ _).mpr (next_gt h m), _, w, q⟩) z i a
+    ⟨_, (cut_point h _).mpr (kappa_limit h).pos, _, t,
+      (obj_mem h _ _).mpr (next_gt h m), _, w, q⟩) z i a
 
 end
 end OrdinalRecursion.Long

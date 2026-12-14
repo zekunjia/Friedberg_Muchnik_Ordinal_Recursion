@@ -62,7 +62,8 @@ structure Solution (h : IsSuccLimit β) (l : CofBelow β) (κ : Ordinal.{u})
   below : ∀ i y, A i y → Cut (projectum β) y
   account : ∀ i y, Cut (projectum β) y →
     (¬A i y ↔ y = oneObj h ∨ ∃ n data W ν B s Y w,
-      RecordRule.Record (projectumObj h l) E M n (Eval.pairTriple (Eval.quintuple data i W ν B) s Y w) ∧
+      RecordRule.Record (projectumObj h l) E M n
+        (Eval.pairTriple (Eval.quintuple data i W ν B) s Y w) ∧
         Mem y Y)
 
 theorem Legal.blank (h : IsSuccLimit β) (κ : Ordinal.{u}) (E : Obj β → Obj β → Prop)

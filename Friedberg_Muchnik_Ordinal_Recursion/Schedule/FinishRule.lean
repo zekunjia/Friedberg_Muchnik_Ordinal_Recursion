@@ -14,7 +14,8 @@ variable {β : Ordinal.{u}} (h : IsSuccLimit β) (l : CofBelow β)
 
 noncomputable def domain : Obj β := point h (kappa_mCardinal h l).1
 
-theorem in_domain {x : Obj β} : Mem x (domain h l) ↔ ∃ i : StrictCofinalityIndex β, x = obj h i := by
+theorem in_domain {x : Obj β} :
+    Mem x (domain h l) ↔ ∃ i : StrictCofinalityIndex β, x = obj h i := by
   exact ⟨of_cut h, by rintro ⟨i, rfl⟩; exact obj_cut h i⟩
 
 theorem in_dom (i : StrictCofinalityIndex β) : Mem (obj h i) (domain h l) := obj_cut h i

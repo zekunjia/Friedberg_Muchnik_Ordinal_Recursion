@@ -34,7 +34,8 @@ theorem Visit.earlier (v : B.Visit a q n m) (lt : t < m) : t ≤ n :=
 theorem Seen.unique (e : B.Seen a t) (f : B.Seen b t) : a = b := by
   obtain ⟨q, m, _, _, _, eq, _⟩ := e
   obtain ⟨r, n, _, _, _, eq', _⟩ := f
-  have z := congrArg (fun i : StrictCofinalityIndex β => first (first (first i))) (eq.symm.trans eq')
+  have z := congrArg (fun i : StrictCofinalityIndex β => first (first (first i)))
+    (eq.symm.trans eq')
   simpa only [stageClock, first_pair] using z
 
 theorem Seen.owner (e : B.Seen a t) : B.owner t = a := by

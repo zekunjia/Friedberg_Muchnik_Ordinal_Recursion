@@ -70,7 +70,8 @@ theorem global_bound {δ : Ordinal.{u}} (hδ : δ < projectum β) :
     obtain ⟨t, h, f⟩ := s.at_iff.mpr ⟨_, lt_later n, g⟩
     exact ⟨_, t, h, r, f, j, l⟩)
   obtain ⟨a, ha, h⟩ := s.local_bound N hδ
-  obtain ⟨n, hn, t, y, r, g, j, l⟩ := w (point limit (ha.trans s.projectum_lt)) ((cut_point limit _).mpr ha)
+  obtain ⟨n, hn, t, y, r, g, j, l⟩ := w
+    (point limit (ha.trans s.projectum_lt)) ((cut_point limit _).mpr ha)
   obtain ⟨m, mn, f⟩ := s.at_iff.mp ⟨t, y, g⟩
   exact l (h m (mn.trans hn) r f j)
 

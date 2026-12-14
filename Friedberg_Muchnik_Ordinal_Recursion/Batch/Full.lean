@@ -41,7 +41,8 @@ theorem full_strict :
   have S := (Term.last (v := (Bind (Bind (Bind (Bind (coords (α := Obj β) 4)))))))
   have pass := (SigmaTwo.rejection (p.proposal.rejection.apply z n G Y u)).congr
     (fun _ => not_not)
-  have H := Eval.simple_pair n.simple (Eval.simple_pair G.simple (Eval.simple_pair Y.simple u.simple))
+  have H := Eval.simple_pair n.simple
+    (Eval.simple_pair G.simple (Eval.simple_pair Y.simple u.simple))
   have sz := (sized_native h l p.names p.scale).on_simple H r.simple χ.simple
   have select := select_strict D p.names p.scale p.programs z H χ S
   have eq := X.simple.eq (Eval.simple_pair (simple_fst Y.simple) (Eval.simple_pair r.simple
@@ -102,7 +103,8 @@ theorem step (z : Obj β) (v : Names h l n G) :
     exact ⟨_, i⟩
 
 theorem decode (v : Single.Installed A z n G (record B r χ H S w)) :
-    ∃ a b g u, H = Eval.quadruple n G (Eval.quadruple B a b g) u ∧ C z n G (Eval.quadruple B a b g) u ∧
+    ∃ a b g u, H = Eval.quadruple n G (Eval.quadruple B a b g) u ∧
+      C z n G (Eval.quadruple B a b g) u ∧
       Sized h E T H r χ ∧ Select D Rs V z H χ S := by
   obtain ⟨Y, u, _, _, _, m, sz, t, eq⟩ := p.validate.sound _ _ _ _ _ (Single.installed_pair.mp v)
   obtain ⟨B', a, b, g, rfl, _⟩ := p.proposal.sound _ _ _ _ _ m
@@ -126,7 +128,8 @@ theorem shape (v : Single.Installed A z n G X) :
 theorem increasing {B' r' χ' H' S' w' : Obj β}
     (v : Single.Installed A z n G (record B r χ H S w))
     (prior : Single.Prior E G j (record B' r' χ' H' S' w'))
-    (hr' : Cut (projectumCof β) r') (f : theta β ≤ projectumCof β → r' = zeroObj h) : Mem r' r ∨ r' = r := by
+    (hr' : Cut (projectumCof β) r')
+    (f : theta β ≤ projectumCof β → r' = zeroObj h) : Mem r' r ∨ r' = r := by
   obtain ⟨_, _, _, _, rfl, c, sz, _⟩ := p.decode v
   exact p.above c sz prior record_fields.1 hr' f
 

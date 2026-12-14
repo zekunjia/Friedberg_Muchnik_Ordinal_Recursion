@@ -68,7 +68,8 @@ theorem first_exists (h : IsSuccLimit β) (q : Any h x G) :
 theorem First.unique {h : IsSuccLimit β} {j b Y E : Obj β}
     (p : First h x G i a X D) (q : First h x G j b Y E) :
     (i = j ∧ a = b ∧ X = Y) ∧ D = E :=
-  Eval.pairTriple_eq.mp (Subtype.ext ((graph_ordered β).antisymm (p.2 _ _ _ _ q.1) (q.2 _ _ _ _ p.1)))
+  Eval.pairTriple_eq.mp
+    (Subtype.ext ((graph_ordered β).antisymm (p.2 _ _ _ _ q.1) (q.2 _ _ _ _ p.1)))
 
 theorem first_cut (h : IsSuccLimit β) :
     First h x (Decision.cut x G) i a X D ↔ First h x G i a X D := by

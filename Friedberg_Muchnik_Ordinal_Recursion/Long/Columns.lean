@@ -18,7 +18,8 @@ def ColumnValue (n G w r z : Obj β) : Prop :=
   (Mem r n ∧ z = (prior h l G r).column) ∨ (r = n ∧ z = w)
 
 noncomputable def columns (n G w : Obj β) : Obj β :=
-  select h (productObj (domain h l) (projectumObj h l)) fun x => ColumnValue h l n G w (fst x) (snd x)
+  select h (productObj (domain h l) (projectumObj h l)) fun x =>
+    ColumnValue h l n G w (fst x) (snd x)
 
 theorem column_test (hn : Simple v N) (hg : Simple v G) (hw : Simple v W) (x : Simple v X) :
     Bounded Mem v (fun a => ColumnValue h l (N a) (G a) (W a) (fst (X a)) (snd (X a))) := by

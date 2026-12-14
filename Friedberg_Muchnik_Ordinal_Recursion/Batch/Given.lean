@@ -19,7 +19,8 @@ variable {D : Machine h l E T Rq U} {p p' m B' : Obj β}
 
 theorem token_info (s : RegularScale β T) (u : Events h E T Rq p)
     (eq : token p = Eval.pair H j) :
-    ∃ r χ, Sized h E T H r χ ∧ Mem j (fst (prep H)) ∧ Rq (prep H) j r (High.field 3 p) (High.field 4 p) ∧
+    ∃ r χ, Sized h E T H r χ ∧ Mem j (fst (prep H)) ∧
+      Rq (prep H) j r (High.field 3 p) (High.field 4 p) ∧
       High.field 1 p = χ ∧ High.field 2 p = χ ∧ Cut (projectumCof β) r := by
   obtain ⟨H', j', k, r, χ, i, W, x, f, hj, a, _, rfl⟩ := u
   rw [(fields _ _ _ _ _ _).2.2.2.2.2] at eq

@@ -65,7 +65,8 @@ theorem kappa_closed (h : IsSuccLimit β) (l : CofBelow β) : ClosedPairs (kappa
   fun _ _ => code_lt_cardinal h (kappa_mCardinal h l)
     (omega0_le_of_isSuccLimit (kappa_limit h))
 
-noncomputable abbrev stageClock (h : IsSuccLimit β) (l : CofBelow β) : Clock (StrictCofinalityIndex β) :=
+noncomputable abbrev stageClock (h : IsSuccLimit β) (l : CofBelow β) :
+    Clock (StrictCofinalityIndex β) :=
   clock (kappa_limit h) (kappa_closed h l)
 
 end Schedule

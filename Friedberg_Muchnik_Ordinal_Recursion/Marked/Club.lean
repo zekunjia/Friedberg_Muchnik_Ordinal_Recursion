@@ -56,7 +56,8 @@ theorem club_set (h : IsSuccLimit β) (l : CofBelow β) (a : SuccessorData β σ
     rw [m, and_iff_right ((point_mem h _ _).mpr hb)]
     unfold p e Q'
     rw [point_mem, pairClosed_iff h a.card.1 hb]
-    exact and_congr_right fun lt => and_congr (no_last_iff h (hb.trans a.card.1) (zero_le.trans_lt lt)) .rfl
+    exact and_congr_right fun lt =>
+      and_congr (no_last_iff h (hb.trans a.card.1) (zero_le.trans_lt lt)) .rfl
   refine ⟨D, ⟨fun z hz => ((m z).mp hz).1, ?_, ?_⟩, fun hb => (eq hb).mp⟩
   · intro u hu
     obtain ⟨i, hi, rfl⟩ := (cut_iff h a.card.1.le u).mp hu
@@ -86,7 +87,8 @@ theorem Prediction.unbounded (p : Prediction h l F) (a : SuccessorData β σ μ)
     {i j X : Obj β} (hi : Mem i (Eval.tag h 2)) (hj : Cut σ j)
     (s : ∀ x, Mem x X → Cut σ x) (d : δ < σ) :
     ∃ b, ∃ hb : b < σ, δ < b ∧ IsSuccLimit b ∧ ClosedPairs b ∧
-      RowAt F (point h (hb.trans a.card.1)) (Eval.triple i j (meet X (point h (hb.trans a.card.1)))) := by
+      RowAt F (point h (hb.trans a.card.1))
+        (Eval.triple i j (meet X (point h (hb.trans a.card.1)))) := by
   obtain ⟨D, c, spec⟩ := club_set h l a d
   obtain ⟨u, m, r⟩ := p.club_hit a hi hj s c
   obtain ⟨b, hb, rfl⟩ := (cut_iff h a.card.1.le u).mp (c.1 u m)

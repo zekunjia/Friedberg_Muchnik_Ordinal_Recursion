@@ -38,7 +38,8 @@ theorem exceeds_native (ng : NativeMap β (projectumCof β) (projectum β) g)
 
 theorem exceeds_iff (h : IsSuccLimit β) (ng : NativeMap β (projectumCof β) (projectum β) g)
     {a : Ordinal.{u}} (ha : a < β) (v : Obj β) :
-    Exceeds g (point h ha) v ↔ ∃ j, ∃ t : j < projectumCof β, v = point h (t.trans_le ng.dom) ∧ a < g j := by
+    Exceeds g (point h ha) v ↔ ∃ j, ∃ t : j < projectumCof β,
+      v = point h (t.trans_le ng.dom) ∧ a < g j := by
   constructor
   · rintro ⟨y, ⟨j, t, e, u⟩, r⟩
     refine ⟨j, t, Subtype.ext e.symm, toZFSet_mem_toZFSet_iff.mp ?_⟩

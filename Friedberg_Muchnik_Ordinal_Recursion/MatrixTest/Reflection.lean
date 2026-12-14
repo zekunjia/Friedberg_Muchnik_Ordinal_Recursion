@@ -83,7 +83,8 @@ theorem Hull.of_outside (h : IsSuccLimit β) (ne : H.Nonempty) (b : BasisClosed 
       rw [RudExpr.evalObj, RudExpr.eval_ifEmpty_ne, and_iff_left (RudExpr.eval_sing_ne _ _)]
       have he : (fun i => (Fin.cons (α := fun _ => RudExpr (n + 3)) (RudExpr.var 2)
           (fun i : Fin n => RudExpr.var i.succ.succ.succ) i).eval
-            (fun j => (args z x y a j).val)) = fun i => (Fin.cons (α := fun _ => Obj β) y a i).val := by
+            (fun j => (args z x y a j).val)) =
+            fun i => (Fin.cons (α := fun _ => Obj β) y a i).val := by
         funext i
         exact Fin.cases rfl (fun _ => rfl) i
       change e.eval _ = ∅ ↔ e.eval _ = ∅

@@ -153,7 +153,8 @@ theorem smaller_cardinal (h : IsSuccLimit β) (hl : IsSuccLimit ρ) (hr : ρ ≤
   have hd : δ < ρ := max_lt hw (hl.succ_lt hm)
   have hd' := hd.trans_le hr
   exact ⟨δ, internalCardinality β δ, fits_of_max ((lt_succ _).trans_le (le_max_right _ _)),
-    (internalCardinality_le h hd').trans_lt hd, omega_le_internalCardinality h hd' (le_max_left _ _),
+    (internalCardinality_le h hd').trans_lt hd,
+    omega_le_internalCardinality h hd' (le_max_left _ _),
     internalCardinality_mCardinal h hd', internalCardinality_spec h hd'⟩
 
 theorem squareClosed_cardinal (h : IsSuccLimit β) (hr : MCardinal β ρ) (hw : ω ≤ ρ) :

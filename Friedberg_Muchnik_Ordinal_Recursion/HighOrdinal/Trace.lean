@@ -14,12 +14,17 @@ open Eval (pair)
 variable {β : Ordinal.{u}} {Γ : Type (u + 1)} {v : Scope Γ (Obj β)} {p : Predicate β}
   {W U r t X d : Γ → Obj β}
 
+local notation "rowStage" => High.field 0
+local notation "rowPool" => High.field 1
+local notation "rowPast" => High.field 3
+local notation "rowWinners" => High.field 4
+
 def Prior (W t d : Obj β) : Prop :=
-  ∃ r, Mem r W ∧ Mem (High.field 0 r) t ∧ Mem d (High.field 4 r)
+  ∃ r, Mem r W ∧ Mem (rowStage r) t ∧ Mem d (rowWinners r)
 
 def Past (W t X : Obj β) : Prop :=
   (∀ d, Mem d X → Prior W t d) ∧
-    ∀ i, Mem i t → ∃ r, Mem r W ∧ High.field 0 r = i ∧ ∀ d, Mem d (High.field 4 r) → Mem d X
+    ∀ i, Mem i t → ∃ r, Mem r W ∧ rowStage r = i ∧ ∀ d, Mem d (rowWinners r) → Mem d X
 
 theorem bounded_prior (a : Simple v W) (b : Simple v t) (c : Simple v d) :
     Bounded Mem v (fun w => Prior (W w) (t w) (d w)) :=
@@ -46,14 +51,16 @@ theorem Past.grow {W U t X : Obj β} (h : Past W t X) (m : Eval.Extends W U) :
 
 variable [Balanced β]
 
+/-- A trace row stores its stage, available pool and pool certificate in slots 0–2.
+Slot 3 collects the earlier winners and slot 4 records the winners at this stage. -/
 def Row (p : Predicate β) (W r : Obj β) : Prop :=
-  PoolCheck (High.field 0 r) (High.field 1 r) (High.field 2 r) ∧ Past W (High.field 0 r) (High.field 3 r) ∧
-    Update p (High.field 1 r) (High.field 3 r) (High.field 4 r)
+  PoolCheck (rowStage r) (rowPool r) (High.field 2 r) ∧ Past W (rowStage r) (rowPast r) ∧
+    Update p (rowPool r) (rowPast r) (rowWinners r)
 
 def Good (p : Predicate β) (W : Obj β) : Prop := ∀ r, Mem r W → Row p W r
 
 def Covers (p : Predicate β) (t W : Obj β) : Prop :=
-  Good p W ∧ ∃ r, Mem r W ∧ High.field 0 r = t
+  Good p W ∧ ∃ r, Mem r W ∧ rowStage r = t
 
 theorem bounded_row (hp : Checked p) (a : Simple v W) (b : Simple v r) :
     Bounded Mem v (fun w => Row p (W w) (r w)) :=

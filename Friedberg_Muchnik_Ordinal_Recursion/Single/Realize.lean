@@ -75,7 +75,8 @@ theorem answer (fix : Fixed h l E U C A z)
     rw [not_full_iff h l b]
     constructor
     · intro empty long
-      have eligible : Eligible h l (κ := κ) (meet (High.field 4 d) (High.field 1 V)) (High.field 2 d) := by
+      have eligible : Eligible h l (κ := κ)
+          (meet (High.field 4 d) (High.field 1 V)) (High.field 2 d) := by
         rw [Eligible, ite_eq_left hk, req]
         exact long
       obtain ⟨x, m, free⟩ := free_value p.names fix gen list ok r req cnt size lim

@@ -201,15 +201,18 @@ theorem recCof_mCardinal (h : IsSuccLimit β) (b : γ ≤ β) (l : IsSuccLimit �
   rw [Function.comp_apply, InternalMap.inverse_left ginj hi]
   exact hji
 
-theorem sigmaOneCof_mCardinal (h : IsSuccLimit β) (hc : sigmaOneCof β < β) : MCardinal β (sigmaOneCof β) :=
+theorem sigmaOneCof_mCardinal (h : IsSuccLimit β) (hc : sigmaOneCof β < β) :
+    MCardinal β (sigmaOneCof β) :=
   recCof_mCardinal h le_rfl h hc
 
-theorem projectumCof_mCardinal (h : IsSuccLimit β) (hd : projectumCof β < β) : MCardinal β (projectumCof β) :=
+theorem projectumCof_mCardinal (h : IsSuccLimit β) (hd : projectumCof β < β) :
+    MCardinal β (projectumCof β) :=
   recCof_mCardinal h (projectum_le h) (projectum_limit h) hd
 
 theorem CofBelow.infinite_mCardinals (h : IsSuccLimit β) (lo : CofBelow β) (hp : projectum β < β) :
     (ω ≤ projectum β ∧ MCardinal β (projectum β)) ∧
-    (ω ≤ sigmaOneCof β ∧ MCardinal β (sigmaOneCof β)) ∧ (ω ≤ projectumCof β ∧ MCardinal β (projectumCof β)) :=
+    (ω ≤ sigmaOneCof β ∧ MCardinal β (sigmaOneCof β)) ∧
+    (ω ≤ projectumCof β ∧ MCardinal β (projectumCof β)) :=
   ⟨⟨omega0_le_of_isSuccLimit (projectum_limit h), projectum_mCardinal h hp⟩,
    ⟨omega0_le_of_isSuccLimit (sigmaOneCof_limit h), sigmaOneCof_mCardinal h (lo.1.trans hp)⟩,
    ⟨omega0_le_of_isSuccLimit (projectumCof_limit h), projectumCof_mCardinal h (lo.2.trans hp)⟩⟩

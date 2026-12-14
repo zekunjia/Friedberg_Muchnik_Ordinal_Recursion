@@ -58,7 +58,8 @@ theorem no_opportunity (h : ProgramCheck (number n) (Eval.triple (tag i) T e) w)
   have vC : ∀ y, Mem y V → Cut (projectum β) y → Mem y C :=
     fun y hy t => toZFSet_subset_toZFSet_iff.mpr (le_max_right _ _) (m y hy t)
   let r := ticket n i e x U V p w a T C z
-  obtain ⟨kr, er, ir, _, ur, vr, pr, wr, ar, tr, cr, zr, sr⟩ := ticket_fields n i e x U V p w a T C z
+  obtain ⟨kr, er, ir, _, ur, vr, pr, wr, ar, tr, cr, zr, sr⟩ :=
+    ticket_fields n i e x U V p w a T C z
   have xr : High.field 3 r = x := by simp only [r, ticket, field, snd_pair, fst_pair]
   have recd : Record r := by
     dsimp only [Record, r]

@@ -50,7 +50,8 @@ theorem ban_native (D : Machine h l E T Rq U) (e : Presentation E)
   have y := (Term.last (v := (Bind (coords (α := Obj β) 3)))).lift
   have t := (Term.last (v := (Bind (Bind (coords (α := Obj β) 3)))))
   have a := Single.native5_simple (gives_native D)
-    (Eval.simple_pair i.simple (simple_fst x.simple)) (simple_snd x.simple) j.simple u.simple y.simple
+    (Eval.simple_pair i.simple (simple_fst x.simple))
+    (simple_snd x.simple) j.simple u.simple y.simple
   have b := Single.native5_simple (cause_native D e s pg)
     (simple_fst x.simple) (simple_snd x.simple) j.simple y.simple t.simple
   exact (a.conj ((SigmaOne.matrix (Bounded.cut h (sigmaOneCof_le h) t)).conj b)).ex.ex.ex
@@ -83,7 +84,8 @@ theorem select_total (D : Machine h l E T Rq U) (e : Presentation E)
 theorem Select.unpack (b : Select D Rs V z H χ S) :
     RowAt S j u ↔ (Mem j (fst (prep H)) ∧ Mem u χ ∧ ∃ i y, Gives D (Eval.pair i z) H j u y) ∧
       Mem j (fst (prep H)) ∧ Mem u χ ∧
-      ¬∃ i y t, Gives D (Eval.pair i z) H j u y ∧ Cut (sigmaOneCof β) t ∧ Cause D Rs V z H j y t := by
+      ¬∃ i y t, Gives D (Eval.pair i z) H j u y ∧ Cut (sigmaOneCof β) t ∧
+        Cause D Rs V z H j y t := by
   obtain ⟨M, N, m, n, rfl⟩ := b
   rw [RowAt, mem_meet]
   change RowAt M j u ∧ RowAt N j u ↔ _

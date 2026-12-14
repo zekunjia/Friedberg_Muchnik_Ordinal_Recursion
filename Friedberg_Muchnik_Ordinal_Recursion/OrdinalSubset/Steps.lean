@@ -17,40 +17,50 @@ open Balanced renaming isLimit → limit
 variable {β : Ordinal.{u}} [Balanced β] {p : Predicate β} {hp : Checked p}
   {d r q H L Y k a x z : Obj β} {i : Bool} {n m t : CofinalityIndex β}
 
+local notation "priorityKey" => High.field 0
+local notation "programData" => High.field 1
+local notation "ordinalInput" => High.field 3
+local notation "positiveSupport" => High.field 4
+local notation "negativeSupport" => High.field 5
+
+/-- Check the name of a ticket using the layout of `HighOrdinal.ticket`.
+Here slot 3 is itself the ordinal to enter. The side, task and parameter are named
+together by the priority number in slot 0. -/
 def Record (r : Obj β) : Prop :=
-  ProgramCheck (High.field 0 r) (Eval.triple (field 2 r) (task r) (High.field 1 r)) (High.field 7 r)
+  ProgramCheck (priorityKey r) (Eval.triple (field 2 r) (task r) (programData r)) (High.field 7 r)
 
 def Sparse (a x : Obj β) : Prop :=
   Cut (projectum β) a ∧ Cut (projectum β) x ∧
     ∃ j, Mem j x ∧ ∃ v, Mem v x ∧ Pairing.Reads (projectum β) j a a ∧ Mem j v
 
 def Small (r : Obj β) : Prop :=
-  Cut (projectum β) (block r) ∧ Mem (High.field 3 r) (block r) ∧
-    ∀ y, Mem y (High.field 5 r) → Cut (projectum β) y → Mem y (block r)
+  Cut (projectum β) (block r) ∧ Mem (ordinalInput r) (block r) ∧
+    ∀ y, Mem y (negativeSupport r) → Cut (projectum β) y → Mem y (block r)
 
 def Tag (r : Obj β) : Prop :=
-  Pairing.Reads (projectum β) (address r) (High.field 0 r) (splitProof r) ∧
-    Sparse (address r) (High.field 3 r)
+  Pairing.Reads (projectum β) (address r) (priorityKey r) (splitProof r) ∧
+    Sparse (address r) (ordinalInput r)
 
 def At (H r : Obj β) : Prop := ∃ u, Mem u H ∧ Mem r (snd u)
 
 def Entered (H : Obj β) (i : Bool) (x : Obj β) : Prop :=
-  ∃ u, Mem u H ∧ ∃ d, Mem d (snd u) ∧ side d = i ∧ High.field 3 d = x
+  ∃ u, Mem u H ∧ ∃ d, Mem d (snd u) ∧ side d = i ∧ ordinalInput d = x
 
-def Clear (H r : Obj β) : Prop := ∀ y, Mem y (High.field 5 r) → ¬Entered H (!side r) y
+def Clear (H r : Obj β) : Prop := ∀ y, Mem y (negativeSupport r) → ¬Entered H (!side r) y
 
 def Respects (H d r : Obj β) : Prop :=
-  address r ≠ address d ∧ (Higher d r → ¬Mem (High.field 3 r) (High.field 5 d)) ∧
-    (High.field 0 d = High.field 0 r → ¬Clear H d)
+  address r ≠ address d ∧ (Higher d r → ¬Mem (ordinalInput r) (negativeSupport d)) ∧
+    (priorityKey d = priorityKey r → ¬Clear H d)
 
 def Free (H r : Obj β) : Prop :=
-  ¬Entered H (side r) (High.field 3 r) ∧ Clear H r ∧
+  ¬Entered H (side r) (ordinalInput r) ∧ Clear H r ∧
     ∀ u, Mem u H → ∀ d, Mem d (snd u) → Respects H d r
 
 def Cause (p : Predicate β) (H r : Obj β) : Prop :=
-  (IsTest r ∧ p ![High.field 1 r, High.field 3 r, High.field 4 r, High.field 5 r, High.field 6 r] ∧
-    ∀ x, Mem x (High.field 4 r) → Entered H (!side r) x) ∨
-  (¬IsTest r ∧ Mem (High.field 3 r) (High.field 1 r) ∧ High.field 5 r = HighOrdinal.zero)
+  (IsTest r ∧
+    p ![programData r, ordinalInput r, positiveSupport r, negativeSupport r, High.field 6 r] ∧
+    ∀ x, Mem x (positiveSupport r) → Entered H (!side r) x) ∨
+  (¬IsTest r ∧ Mem (ordinalInput r) (programData r) ∧ negativeSupport r = HighOrdinal.zero)
 
 def Admitted (p : Predicate β) (H r : Obj β) : Prop :=
   Record r ∧ Small r ∧ Tag r ∧ Free H r ∧ Cause p H r
@@ -59,7 +69,7 @@ def Visible (L k r : Obj β) : Prop :=
   Mem k L ∧ Mem r L ∧ ∃ u, Mem u L ∧ ProgramCheck k r u
 
 def Before (k r a d : Obj β) : Prop :=
-  Higher r d ∨ (High.field 0 r = High.field 0 d ∧ Mem k a)
+  Higher r d ∨ (priorityKey r = priorityKey d ∧ Mem k a)
 
 def Selected (p : Predicate β) (L H r : Obj β) : Prop :=
   Admitted p H r ∧ ∃ k, Mem k L ∧ Visible L k r ∧
@@ -119,7 +129,8 @@ theorem Selected.unique (e : Selected p L H r) (g : Selected p L H d) : r = d :=
 theorem select (v : Visible L k r) (e : Admitted p H r) :
     ∃ d, Selected p L H d ∧ ¬Higher r d := by
   let W := {q : Obj β | ∃ k, Visible L k q ∧ Admitted p H q}
-  obtain ⟨d, ⟨a, w, g⟩, z⟩ := (InvImage.wf (fun r : Obj β => (High.field 0 r).val) ZFSet.mem_wf).has_min
+  obtain ⟨d, ⟨a, w, g⟩, z⟩ :=
+    (InvImage.wf (fun r : Obj β => (High.field 0 r).val) ZFSet.mem_wf).has_min
     W ⟨r, k, v, e⟩
   let T := {b : Obj β | ∃ s, Visible L b s ∧ Admitted p H s ∧ High.field 0 s = High.field 0 d}
   obtain ⟨b, ⟨s, m, u, eq⟩, l⟩ := (InvImage.wf (fun x : Obj β => x.val) ZFSet.mem_wf).has_min

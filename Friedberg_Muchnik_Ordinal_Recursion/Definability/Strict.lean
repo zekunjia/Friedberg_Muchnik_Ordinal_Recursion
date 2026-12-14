@@ -41,6 +41,8 @@ theorem SigmaOne.disj [Nonempty α] (hp : SigmaOne R v p) (hq : SigmaOne R v q) 
       · exact ⟨a, .inl g⟩
       · exact ⟨Classical.arbitrary _, .inr h⟩
 
+/-- Prenex Σ₂ definability with parameters. An existential block, possibly empty,
+precedes the negation of a Σ₁ formula. This includes Σ₁ predicates by `SigmaOne.strict`. -/
 inductive SigmaTwo (R : α → α → Prop) :
     {Γ : Type u} → Scope Γ α → (Γ → Prop) → Prop where
   | rejection {Γ : Type u} {v : Scope Γ α} {p : Γ → Prop}
@@ -88,9 +90,12 @@ theorem SigmaTwo.conj [Nonempty α] (hp : SigmaTwo R v p) (hq : SigmaTwo R v q) 
       · rintro ⟨a, h, g⟩; exact ⟨⟨a, h⟩, g⟩
       · rintro ⟨⟨a, h⟩, g⟩; exact ⟨a, h, g⟩
 
+/-- A unary predicate with a prenex Σ₂ definition over `(α, R)` with parameters. -/
 def StrictPredicate (R : α → α → Prop) (X : α → Prop) : Prop :=
   SigmaTwo R (coords 1) (fun w => X (w 0))
 
+/-- A binary relation with a prenex Σ₂ definition over `(α, R)` with parameters.
+Here “strict” refers to the quantifier form. No order condition is imposed on `E`. -/
 def StrictGraph (R : α → α → Prop) (E : α → α → Prop) : Prop :=
   SigmaTwo R (coords 2) (fun w => E (w 0) (w 1))
 

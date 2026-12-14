@@ -58,7 +58,8 @@ namespace Execution
 variable (p : Execution R E T L O P z A M J mat raw)
 include p
 
-theorem event_ledger (u : R.Metadata) (f : R.Dynamics) (i : Bool) (n : StrictCofinalityIndex β) (x : Obj β) :
+theorem event_ledger (u : R.Metadata) (f : R.Dynamics) (i : Bool)
+    (n : StrictCofinalityIndex β) (x : Obj β) :
     R.ledger.response i n x ↔ ∃ e, R.Actual e ∧ e.side = i ∧ e.time = n ∧ R.respond e x := by
   rw [p.response_iff]
   constructor

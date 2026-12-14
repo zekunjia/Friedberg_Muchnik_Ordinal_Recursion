@@ -32,7 +32,8 @@ structure Execution (R : Run t d) (E : Obj β → Obj β → Prop)
     (T : Ordinal.{u} → Ordinal.{u}) (L : ObjRel4 β) (O : ObjRel4 β)
     (P : ObjRel4 β) (z : Obj β) (A : Obj β → Obj β → Prop)
     (M : ObjRel3 β) (J : ObjRel3 β)
-    (mat : Obj β → Obj β → Obj β → Obj β → Obj β → Prop) (raw : StrictCofinalityIndex β → Obj β) : Prop where
+    (mat : Obj β → Obj β → Obj β → Obj β → Obj β → Prop)
+    (raw : StrictCofinalityIndex β → Obj β) : Prop where
   solution : Batch.Solution h l E T (t.Request d) (t.Restrain d) (d.Display l) L O P z A M J
   column : ∀ n, R.column n = t.col (R.step n) (obj h n)
   matrix : R.mat = mat

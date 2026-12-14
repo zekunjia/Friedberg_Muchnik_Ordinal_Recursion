@@ -53,7 +53,8 @@ theorem rule_native : Native4 Mem s.Rule := by
   have t := @Term.coord (Obj β) 4
   have L := Term.last (v := coords (α := Obj β) 4)
   have Z := (t 3).lift.simple
-  have b := bounded_selected s.projectum_lt s.bounded L.lift.simple (t 2).lift.lift.simple Term.last.simple
+  have b := bounded_selected s.projectum_lt s.bounded L.lift.simple
+    (t 2).lift.lift.simple Term.last.simple
   have a := (Z.ball ((Term.last.simple.mem L.lift.simple).conj b)).conj
     (L.simple.ball (b.implies (Term.last.simple.mem Z.lift)))
   exact ((pool_spec.native.apply (t 1).lift L).conj (.matrix a)).ex

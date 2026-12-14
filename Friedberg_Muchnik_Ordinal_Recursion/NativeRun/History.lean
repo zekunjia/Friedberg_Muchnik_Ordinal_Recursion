@@ -21,7 +21,8 @@ theorem SigmaOne.forall_below_sigmaOneCof (h : IsSuccLimit β)
       (fun w => q ((w.1.1.1, w.1.2), w.2)) :=
     b.subst (Subst.bind (Subst.bind (s := Bind v) (f := Prod.fst) (fun ht => .var (.prev ht))))
   have test := Bounded.ball hd.lift ((Term.last (v := v)).lift.simple.bex b')
-  apply ((SigmaOne.matrix (Bounded.cut h (sigmaOneCof_le h) hd)).conj (SigmaOne.matrix test).ex).congr
+  apply ((SigmaOne.matrix (Bounded.cut h (sigmaOneCof_le h) hd)).conj
+    (SigmaOne.matrix test).ex).congr
   intro w
   refine and_congr_right fun hw => ?_
   constructor

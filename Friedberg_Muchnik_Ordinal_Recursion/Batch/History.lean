@@ -54,7 +54,8 @@ def Bounds (E : Obj β → Obj β → Prop) (T : Ordinal.{u} → Ordinal.{u}) (n
     (Cut (projectum β) (capacity X) → Mem (capacity X) a) ∧
       ∀ χ, Graph (projectumCof β) T (rawIndex X) χ → Mem χ a
 
-theorem bounds_bad (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (s : RegularScale β T) :
+theorem bounds_bad (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (s : RegularScale β T) :
     Native3 Mem (fun n G a => ¬ Bounds E T n G a) := by
   let : Nonempty (Obj β) := ⟨zeroObj h⟩
   have args := @Term.coord (Obj β) 3

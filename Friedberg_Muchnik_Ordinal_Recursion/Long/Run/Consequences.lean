@@ -14,7 +14,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Laws
 
@@ -97,7 +98,8 @@ theorem priority (w : Laws R A) :
     ((Run.eligible_iff w.toMetadata).mp p)
   default_request := fun c p => (w.default_request c p).request
   archive_request := fun _ p _ => w.toPayments.archived ((Run.candidate_iff w.toMetadata).mp p)
-  primary_request := fun c p a => (w.primary_request c ((Run.candidate_iff w.toMetadata).mp p) a).request
+  primary_request := fun c p a =>
+    (w.primary_request c ((Run.candidate_iff w.toMetadata).mp p) a).request
   hit_request := fun c p => (w.hit_request c p).request
 
 theorem result (w : Laws R A) : DisagreementAt h (codedTable h) :=

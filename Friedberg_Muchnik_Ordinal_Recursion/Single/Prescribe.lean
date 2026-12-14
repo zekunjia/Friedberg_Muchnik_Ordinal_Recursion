@@ -36,7 +36,8 @@ theorem bounded_list (h : IsSuccLimit β) (l : CofBelow β) (hn : Term v r) (hb 
     ((Term.param P).simple.bex ((Term.param T).simple.bex eq)))
   have present := Bounded.ball hn ((Term.param P).simple.bex ((Term.param T).simple.bex
     (bounded_tripleAt hb.lift.lift.lift j.lift.lift b.lift t)))
-  have left := bounded_tripleAt hb.lift.lift.lift.lift.lift j.lift.lift.lift.lift b.lift.lift.lift t.lift.lift
+  have left := bounded_tripleAt hb.lift.lift.lift.lift.lift
+    j.lift.lift.lift.lift b.lift.lift.lift t.lift.lift
   have right := bounded_tripleAt hb.lift.lift.lift.lift.lift j.lift.lift.lift.lift a.lift u
   have same := (Bounded.eq (R := Mem) b.lift.lift.lift a.lift).conj (.eq t.lift.lift u)
   exact (Bounded.cut h (projectum_le h) hn).conj (clean.conj (present.conj

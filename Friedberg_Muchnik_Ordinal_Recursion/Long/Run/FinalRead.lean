@@ -13,7 +13,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 theorem disjoint_slots {x : Obj β} (u : Primary h l x) (v : Reserve h l x) : False :=
   zero_ne_one h (u.2.symm.trans v.2)
@@ -125,7 +126,8 @@ theorem Candidate.unique (u : R.Dynamics) {U V W X : Obj β}
     r = s ∧ U = W ∧ V = X := by
   obtain ⟨w, f, _⟩ := p.1.2.2.2.2.2.2.2
   obtain ⟨x, g, _⟩ := e.1.2.2.2.2.2.2.2
-  obtain ⟨a, v, _⟩ := Eval.triple_eq.mp (d.listing.single _ _ _ (d.show_sound _ _ _ f) (d.show_sound _ _ _ g))
+  obtain ⟨a, v, _⟩ := Eval.triple_eq.mp
+    (d.listing.single _ _ _ (d.show_sound _ _ _ f) (d.show_sound _ _ _ g))
   exact ⟨u.birth_unique p.visit p.birth e.birth, a, v⟩
 
 theorem Chosen.eligible (v : R.Chosen y b m q) (u : R.Metadata) (k : R.Dynamics) :

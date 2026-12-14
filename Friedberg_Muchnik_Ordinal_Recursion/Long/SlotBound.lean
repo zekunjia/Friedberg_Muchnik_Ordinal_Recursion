@@ -20,7 +20,8 @@ theorem slots_closed (h : IsSuccLimit β) (l : CofBelow β) : ClosedPairs (Batch
   unfold Batch.width
   split
   · exact fun _ _ => code_lt_projectum h
-  · exact fun _ _ => code_lt_cardinal h (projectumCof_mCardinal h ((projectumCof_le h).trans_lt (l.proper h)))
+  · exact fun _ _ => code_lt_cardinal h
+      (projectumCof_mCardinal h ((projectumCof_le h).trans_lt (l.proper h)))
       (omega0_le_of_isSuccLimit (projectumCof_limit h))
 
 theorem slots_small (h : IsSuccLimit β) (c : Cut (Batch.width β) s) : Cut (projectum β) s :=

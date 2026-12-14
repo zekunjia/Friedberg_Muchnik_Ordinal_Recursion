@@ -152,7 +152,8 @@ theorem rule_bounded {input : Γ → Input β} {W D r : Γ → Obj β}
     have D' := d.lift.lift.lift.lift.simple
     have j' := simple_pair (Term.param (tag h (6 + j.val))).simple (simple_pair k l)
     exact .conj ((simple_pair k m).mem D') <| .conj ((simple_pair l n).mem D')
-      (t.lift.lift.lift.lift.simple.eq (simple_pair j' (simple_binary (FamilyBasis.basisExpr j) m n)))
+      (t.lift.lift.lift.lift.simple.eq
+        (simple_pair j' (simple_binary (FamilyBasis.basisExpr j) m n)))
 
 theorem evaluates_native {input : Γ → Input β} {e y : Γ → Obj β}
     (a : ∀ i, Term v (fun u => input u i)) (k : Term v e) (t : Term v y) :

@@ -14,6 +14,8 @@ variable {β δ γ ρ : Ordinal.{u}} {f g : Ordinal.{u} → Ordinal.{u}}
 def Graph (δ : Ordinal.{u}) (f : Ordinal.{u} → Ordinal.{u}) (x y : Obj β) : Prop :=
   ∃ i < δ, i.toZFSet = x.val ∧ (f i).toZFSet = y.val
 
+/-- The restriction of `f` to δ maps δ into γ and has a Σ₁-definable graph over `S_β`.
+Values of `f` at ordinals ≥ δ are unrestricted. -/
 structure NativeMap (β δ γ : Ordinal.{u}) (f : Ordinal.{u} → Ordinal.{u}) : Prop where
   dom : δ ≤ β
   cod : γ ≤ β

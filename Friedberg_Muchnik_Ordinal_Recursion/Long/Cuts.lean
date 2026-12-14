@@ -75,7 +75,8 @@ theorem bounds (h : IsSuccLimit β) (l : CofBelow β) (s : kappa β < theta β) 
   by_cases e : theta β = projectum β
   · have t := c.upper
     refine ⟨f, f, t, t.graph, fun i hi => (t.graph.maps i hi).le.trans_eq e.symm, t.mono, ?_,
-      fun a => ((successor_ne_projectum h l a) e).elim, fun q => (l.2.not_ge (e.symm.le.trans q)).elim⟩
+      fun a => ((successor_ne_projectum h l a) e).elim,
+      fun q => (l.2.not_ge (e.symm.le.trans q)).elim⟩
     intro j hj
     obtain ⟨i, hi, r⟩ := t.cof _ ((projectum_limit h).succ_lt (hj.trans_eq e))
     exact ⟨i, hi, succ_le_iff.mp r⟩

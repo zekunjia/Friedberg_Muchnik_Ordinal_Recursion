@@ -33,7 +33,8 @@ theorem high_collection (h : IsSuccLimit β) (hc : projectum β ≤ sigmaOneCof 
 
 theorem high_partial_bound (h : IsSuccLimit β) (hc : projectum β ≤ sigmaOneCof β)
     (hd : δ < projectum β) (n : Native2 Mem E)
-    (single : ∀ x y z, Cut δ x → Cut (sigmaOneCof β) y → Cut (sigmaOneCof β) z → E x y → E x z → y = z) :
+    (single : ∀ x y z, Cut δ x → Cut (sigmaOneCof β) y → Cut (sigmaOneCof β) z →
+      E x y → E x z → y = z) :
     ∃ a < sigmaOneCof β, ∀ x y, Cut δ x → Cut (sigmaOneCof β) y → E x y → Cut a y := by
   obtain ⟨V, v⟩ := native_exhaustion h
   let F := fun x L => ∃ t, E x t ∧ V t L

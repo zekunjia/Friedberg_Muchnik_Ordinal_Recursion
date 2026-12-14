@@ -75,7 +75,8 @@ theorem candidate_test (s : R.Screening G S) (a : R.Metadata)
     rw [a.time]
     exact (p.slot.stages h l).2.2.1
   simp only [and_iff_right r, and_iff_right (t.labelObj_cut _), and_iff_right my,
-    and_iff_right mb, and_iff_right mq, and_iff_right (s.present p), Eligible, and_iff_right p, Assigned]
+    and_iff_right mb, and_iff_right mq, and_iff_right (s.present p),
+    Eligible, and_iff_right p, Assigned]
 
 theorem from_reserve (s : R.Screening G S) {y : Block β} {b : Set.Iio ρ} {q : Block β}
     (v : (R.step m).Eligible (blockObj h y) (t.labelObj b) (blockObj h q)) :

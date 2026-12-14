@@ -39,7 +39,8 @@ theorem tags (hk : k.val < theta β) (large : ω < theta β) (b : theta β ≤ k
     have p := a.maps j.val (lt_of_lt_of_le hj (show k.val ≤ r from le_max_right _ _))
     exact ⟨⟨_, p.trans (small.trans_le b)⟩, p, (eq j _ hj).2 rfl⟩
   · intro i j hi hj x y u v
-    rw [← Subtype.val_inj, ← Subtype.val_inj (a := x) (b := y), ← (eq i x hi).1 u, ← (eq j y hj).1 v]
+    rw [← Subtype.val_inj, ← Subtype.val_inj (a := x) (b := y),
+      ← (eq i x hi).1 u, ← (eq j y hj).1 v]
     exact ⟨congrArg f, fun e => d (lt_of_lt_of_le (show i.val < k.val from hi) (le_max_right _ _))
       (lt_of_lt_of_le (show j.val < k.val from hj) (le_max_right _ _)) e⟩
 

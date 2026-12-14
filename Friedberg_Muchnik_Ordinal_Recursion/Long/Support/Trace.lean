@@ -62,7 +62,8 @@ theorem removed_native (env : Batch.Environment h l L O) :
   have c := simple_snd a
   have e := env.native.on_simple (simple_fst c) (simple_fst (simple_snd c))
     (simple_snd (simple_snd c)) Term.last.simple
-  exact (g.conj ((SigmaOne.matrix (Simple.index h l s Term.last.simple (simple_snd u))).conj e)).ex.ex
+  exact (g.conj ((SigmaOne.matrix
+    (Simple.index h l s Term.last.simple (simple_snd u))).conj e)).ex.ex
 
 theorem conflict_iff (p : d.ReadTriple l D q U V w) :
     ¬Conflict d l O (args D z H i) q ↔ ∀ x, Mem x U → Cut (projectum β) x ∧ ¬O z H i x := by
@@ -70,7 +71,8 @@ theorem conflict_iff (p : d.ReadTriple l D q U V w) :
   constructor
   · intro no x m
     have a : Mem x (fst (Eval.triple U V w)) := by rwa [Eval.triple, fst_pair]
-    exact ⟨Classical.byContradiction fun e => no ⟨_, _, p, a, .inl e⟩, fun e => no ⟨_, _, p, a, .inr e⟩⟩
+    exact ⟨Classical.byContradiction fun e => no ⟨_, _, p, a, .inl e⟩,
+      fun e => no ⟨_, _, p, a, .inr e⟩⟩
   · rintro g ⟨X, x, e, m, f⟩
     have eq : X = Eval.triple U V w := d.read_unique l e p
     rw [eq, Eval.triple, fst_pair] at m

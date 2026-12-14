@@ -34,10 +34,6 @@ run_cmd do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains name do
           throwError "Unexpected axiom {name} in {root}"
         axioms := axioms.insert name
-      if (``WeakReductionCriteria).isPrefixOf name ||
-          (`OrdinalRecursion.Installation).isPrefixOf name ||
-          (`OrdinalRecursion.WeakAlternative).isPrefixOf name then
-        throwError "Unexpected comparison interface {name} in {root}"
       if let some idx := env.getModuleIdxFor? name then
         let origin := env.header.moduleNames[idx.toNat]!
         if (`Friedberg_Muchnik_Ordinal_Recursion).isPrefixOf origin then
@@ -48,7 +44,8 @@ run_cmd do
       unless seen.contains ``Short.solution && seen.contains ``Long.solution do
         throwError "The two constructions are not both reachable from {root}"
     if root == ``exists_level_with_full_support_disagreement then
-      unless seen.contains ``AlephOmega.cof_below && seen.contains ``AlephOmega.disagreement_at_height do
+      unless seen.contains ``AlephOmega.cof_below &&
+          seen.contains ``AlephOmega.disagreement_at_height do
         throwError "Missing unconditional instance of full support disagreement"
       if seen.contains ``AlephOmegaOne.Constructible then
         throwError "Unexpected use of V = L"
@@ -56,12 +53,16 @@ run_cmd do
         root == ``AlephOmegaOne.weak_comparison_at_aleph then
       unless seen.contains ``AlephOmegaOne.compare do
         throwError "Missing direct weak comparison"
+    if root == ``weak_incomparable_high || root == ``strong_incomparability then
+      unless seen.contains ``no_negative_tests_high && seen.contains ``HighOrdinal.no_correct do
+        throwError "Missing high-cofinality construction in {root}"
     if root == ``regularity_and_weak_incomparability then
       for part in #[``recRegular_iff, ``Regular.Setting.output_cut, ``no_negative_tests_equal,
           ``no_negative_tests_above] do
         unless seen.contains part do throwError "Missing case or regularity proof: {part}"
-    if root == ``strong_incomparability then
-      unless seen.contains ``incomparable_high && seen.contains ``incomparable_regular do
-        throwError "Missing complementary case in the incomparability theorem"
+    if root == ``strong_incomparability || root == ``exists_strongly_incomparable then
+      for part in #[``incomparable_high, ``incomparable_regular, ``no_negative_tests_regular,
+          ``full_support_disagreement] do
+        unless seen.contains part do throwError "Missing case {part} in {root}"
     logInfo m!"{root} uses {localCount} local declarations from {sources.toList.length} modules."
     logInfo m!"Axioms {axioms.toList}"

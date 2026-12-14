@@ -105,7 +105,8 @@ theorem native_rules : Native3 Mem (L.Rules h c) := by
   have a := ((c.native.apply k.lift .last (.param (Eval.tag h 0))).conj
     (L.native_load.apply .last z.lift)).ex
   have g := SigmaOne.finite_or (R := Mem) k
-    (p := fun i (w : Fin 3 → Obj β) => L.Invokes h c i (w 0) (w 1) (w 2)) (fun i => L.native_invokes h c i)
+    (p := fun i (w : Fin 3 → Obj β) => L.Invokes h c i (w 0) (w 1) (w 2))
+    (fun i => L.native_invokes h c i)
   exact (SigmaOne.matrix (Bounded.cut h c.bound k)).conj (a.disj g)
 
 structure Listing (c : OrdinalCodes β μ) (L : Language β n)

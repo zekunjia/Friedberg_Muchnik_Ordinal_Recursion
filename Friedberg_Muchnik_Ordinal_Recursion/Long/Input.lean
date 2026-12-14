@@ -35,7 +35,8 @@ structure Input (β : Ordinal.{u}) where
   rest : Obj β
 
 noncomputable def bigKey (q i kind y b time birth index : Obj β) :=
-  Eval.pair q (Eval.pair i (Eval.pair kind (Eval.pair y (Eval.pair b (Eval.triple time birth index)))))
+  Eval.pair q (Eval.pair i (Eval.pair kind
+    (Eval.pair y (Eval.pair b (Eval.triple time birth index)))))
 
 def BigAt (M q i kind y b time birth index : Obj β) : Prop :=
   Mem (bigKey q i kind y b time birth index) M

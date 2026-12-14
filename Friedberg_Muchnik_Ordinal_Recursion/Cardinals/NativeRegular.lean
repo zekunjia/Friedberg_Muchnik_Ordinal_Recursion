@@ -57,7 +57,8 @@ theorem OrdinalTrace.bounded_binary (h : IsSuccLimit β) (tr : OrdinalTrace β)
 theorem NativeMap.internal_of_trace (h : IsSuccLimit β) (tr : OrdinalTrace β)
     (hd : δ < projectum β) (hg : γ < projectum β) (hf : NativeMap β δ γ f) :
     InternalMap β δ γ f := by
-  apply InternalMap.of_bounded h (hd.trans_le (projectum_le h)) (hg.trans_le (projectum_le h)) hf.maps
+  apply InternalMap.of_bounded h (hd.trans_le (projectum_le h))
+    (hg.trans_le (projectum_le h)) hf.maps
   intro Γ v x y hx hy
   apply (tr.bounded_binary h hd hg hf.native hx hy).congr
   intro w

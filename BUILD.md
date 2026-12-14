@@ -71,6 +71,6 @@ lake env lean scripts/Replay.lean
 lake shake --add-public
 ```
 
-[Dependencies.lean](scripts/Dependencies.lean) follows the types and bodies of the main proofs. It rejects unexpected axioms and unsafe or partial dependencies. The second command replays the library and its dependencies in a fresh kernel environment. [Replay.lean](scripts/Replay.lean) separately replays the modules in import order and checks that the main declarations are theorems.
+[Dependencies.lean](scripts/Dependencies.lean) follows the types and bodies of the main proofs. It rejects unexpected axioms and unsafe or partial dependencies. It also checks that the proofs use the constructions for the relevant cofinality cases and that the unconditional example is independent of `AlephOmegaOne.Constructible`. The second command replays the library and its dependencies in a fresh kernel environment. [Replay.lean](scripts/Replay.lean) separately replays the modules in import order and checks that the main declarations are theorems.
 
-The import check uses `--add-public` to preserve the library’s public exports. The main file explicitly re-exports [Examples/Separation](Friedberg_Muchnik_Ordinal_Recursion/Examples/Separation.lean) so that a single import includes both examples.
+When `lake shake` suggests adding a direct import, `--add-public` makes that import public if the module was already reachable through public imports. The separate `--keep-public` option preserves all existing public imports. The main file explicitly re-exports [Examples/Separation](Friedberg_Muchnik_Ordinal_Recursion/Examples/Separation.lean) so that a single import includes both examples.

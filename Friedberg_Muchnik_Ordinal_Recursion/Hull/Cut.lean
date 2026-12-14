@@ -153,7 +153,8 @@ structure BoundedHull (h : IsSuccLimit β) (a : SuccessorData β σ μ)
 theorem BoundedHull.mk_of_cut (h : IsSuccLimit β) (a : SuccessorData β σ μ)
     (hd : Hull H) (s : OutsideClosed h H) (hh : height H < σ)
     (prev : point h a.previous.1 ∈ H) (seed : ∀ z, Cut μ z → z ∈ H)
-    (top : point h a.card.1 ∈ H) (pairing : (⟨unpairGraph σ, unpairGraph_mem_S h a.card.1⟩ : Obj β) ∈ H) :
+    (top : point h a.card.1 ∈ H)
+    (pairing : (⟨unpairGraph σ, unpairGraph_mem_S h a.card.1⟩ : Obj β) ∈ H) :
     ∃ b, BoundedHull h a H b := by
   obtain ⟨b, hb, eq, cut⟩ := hd.initial_cut h a.card.1 top
     (hd.downward h a.card.1 a.smaller a.infinite a.greatest prev seed)

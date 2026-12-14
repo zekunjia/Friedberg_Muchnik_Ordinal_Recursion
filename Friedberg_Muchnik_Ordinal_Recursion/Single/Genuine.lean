@@ -34,7 +34,8 @@ noncomputable def job (i W m n G w data ν B a : Obj β) : Obj β :=
 noncomputable def listField (Q : Obj β) := tail 4 (field 6 Q)
 
 theorem list_job : listField (job i W m n G w data ν B a) = B := by
-  simp only [listField, job, Eval.quadruple, Eval.quintuple, Eval.quintuple, tail, field, fst_pair, snd_pair]
+  simp only [listField, job, Eval.quadruple, Eval.quintuple, Eval.quintuple,
+    tail, field, fst_pair, snd_pair]
 
 noncomputable def assemble (Q : Obj β) : Obj β :=
   job (field 0 Q) (field 1 Q) (field 2 Q) (field 3 Q) (field 4 Q) (field 5 Q)
@@ -52,7 +53,8 @@ def Genuine (h : IsSuccLimit β) (l : CofBelow β) (E : Obj β → Obj β → Pr
   C z (field 3 Q) (field 4 Q) (Eval.pair (field 6 Q) (tail 7 Q)) (field 5 Q)
 
 theorem genuine_job : Genuine h l E C A z (job i W m n G w data ν B a) ↔
-    Boost ν a m ∧ Reached h l E A z n G ∧ C z n G (Eval.pair (Eval.quintuple data i W ν B) a) w := by
+    Boost ν a m ∧ Reached h l E A z n G ∧
+      C z n G (Eval.pair (Eval.quintuple data i W ν B) a) w := by
   rw [Genuine, assemble_job, and_iff_right rfl]
   simp only [job, Eval.quadruple, Eval.quintuple, Eval.quintuple, tail, field, fst_pair, snd_pair]
 
@@ -136,7 +138,8 @@ theorem Fixed.at_notice (f : Fixed h l E U C A z) {y : Obj β} (ht : Cut (sigmaO
 
 theorem Fixed.never (f : Fixed h l E U C A z) {y : Obj β}
     (ok : ListOK ν B) (eq : listField Q = B) :
-    (∀ t, Cut (sigmaOneCof β) t → ¬U z (Eval.triple Q y t)) ↔ Genuine h l E C A z Q ∧ ¬Stops E B y := by
+    (∀ t, Cut (sigmaOneCof β) t → ¬U z (Eval.triple Q y t)) ↔
+      Genuine h l E C A z Q ∧ ¬Stops E B y := by
   constructor
   · intro no
     constructor

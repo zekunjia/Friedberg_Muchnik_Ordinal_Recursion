@@ -24,7 +24,8 @@ theorem reviewed_iff (v : t.Valid c.block c.label) (e : Event β ρ) :
       (obj h e.time) (obj h e.birth) (obj h e.index) ↔
     Run.Reviews (t := t) c (t.event e) ∧ t.PredictsEvent c.block c.label e := by
   simp only [Reviewed, t.innerReport_eq v, t.outerReport_eq v, blockObj_mem, blockObj_eq,
-    t.labelObj_mem, obj_mem, obj_eq, Run.Reviews, event, PredictsEvent, le_iff_lt_or_eq, outerCode, innerCode]
+    t.labelObj_mem, obj_mem, obj_eq, Run.Reviews, event, PredictsEvent,
+    le_iff_lt_or_eq, outerCode, innerCode]
 
 theorem excludes_iff (v : t.Valid c.block c.label) (w : Obj β) :
     t.Excludes (blockObj h c.block) (t.labelObj c.label) (blockObj h c.q)
@@ -43,7 +44,8 @@ theorem excludes_iff (v : t.Valid c.block c.label) (w : Obj β) :
     exact ⟨⟨k, x, a, n, r, j, !t.source c.block c.label⟩, rfl, key, (t.reviewed_iff v _).mp g⟩
   · rintro ⟨e, s, rfl, g⟩
     rw [← s]
-    simp only [Excludes, reviewKey, field, lastIndex, bigKey, Eval.triple, fst_pair, snd_pair, true_and]
+    simp only [Excludes, reviewKey, field, lastIndex, bigKey, Eval.triple,
+      fst_pair, snd_pair, true_and]
     exact ⟨⟨t.tag_iff.mpr ⟨_, rfl⟩, blockObj_cut h _, t.labelObj_cut _, obj_cut h _, obj_cut h _,
       obj_cut h _⟩, (t.reviewed_iff v e).mpr g⟩
 

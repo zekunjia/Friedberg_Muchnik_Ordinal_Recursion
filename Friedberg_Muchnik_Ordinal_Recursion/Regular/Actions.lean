@@ -58,6 +58,9 @@ theorem setting_exists (h : IsSuccLimit β) (hc : sigmaOneCof β < projectum β)
 def add (r : Obj β) (i : Bool) := field (if i then 3 else 4) r
 def keep (r : Obj β) (i : Bool) := field (if i then 5 else 6) r
 
+/-- An action has lower bound `D`, key `K` and upper bound `t` in slots 0–2.
+Slots 3–4 list the elements to add on the true and false sides respectively.
+Slots 5–6 list the elements to keep out in the same order. -/
 def record (D K t : Obj β) (A B : Bool → Obj β) :=
   pair D (pair K (pair t (pair (A true) (pair (A false) (pair (B true) (pair (B false) t))))))
 
@@ -78,22 +81,26 @@ theorem key_eq (h : IsSuccLimit β) {b i b' i' : Bool} {k z k' z' : Obj β} :
     cases a <;> cases c <;> simp [boolObj, zero_ne_one h, (zero_ne_one h).symm]
   simp only [key, Eval.pair_eq, eq, and_assoc]
 
+local notation "lowerBound" => High.field 0
+local notation "actionKey" => High.field 1
+local notation "upperBound" => High.field 2
+
 def Good (r : Obj β) : Prop :=
-  Cut (projectum β) (High.field 0 r) ∧ Cut (projectum β) (High.field 2 r) ∧ ∀ i : Bool,
-    (∀ x, Mem x (add r i) → Mem (High.field 0 r) x ∧ Mem x (High.field 2 r) ∧ ¬ Mem x (keep r i)) ∧
-    (∀ x, Mem x (keep r i) → Mem (High.field 0 r) x ∧ Mem x (High.field 2 r))
+  Cut (projectum β) (lowerBound r) ∧ Cut (projectum β) (upperBound r) ∧ ∀ i : Bool,
+    (∀ x, Mem x (add r i) → Mem (lowerBound r) x ∧ Mem x (upperBound r) ∧ ¬ Mem x (keep r i)) ∧
+    (∀ x, Mem x (keep r i) → Mem (lowerBound r) x ∧ Mem x (upperBound r))
 
 def Harm (r t : Obj β) : Prop :=
   ∃ i, ∃ x, Mem x (add r i) ∧ Mem x (keep t i)
 
 def Conflict (r t : Obj β) : Prop :=
-  High.field 0 r = High.field 0 t ∧ (High.field 1 r = High.field 1 t ∨ Harm r t ∨ Harm t r)
+  lowerBound r = lowerBound t ∧ (actionKey r = actionKey t ∨ Harm r t ∨ Harm t r)
 
 theorem conflict_symm (r t : Obj β) : Conflict r t → Conflict t r :=
   fun c => ⟨c.1.symm, c.2.imp Eq.symm Or.symm⟩
 
 def Acts (M r : Obj β) : Prop :=
-  Mem r M ∧ ∀ t, Mem t M → Mem (High.field 0 t) (High.field 0 r) → Mem (High.field 2 t) (High.field 0 r)
+  Mem r M ∧ ∀ t, Mem t M → Mem (lowerBound t) (lowerBound r) → Mem (upperBound t) (lowerBound r)
 
 def Already (H : Obj β) (i : Bool) (x : Obj β) : Prop :=
   ∃ a, Mem a H ∧ ∃ r, Mem r (snd a) ∧ Acts (snd a) r ∧ Mem x (add r i)
@@ -101,14 +108,18 @@ def Already (H : Obj β) (i : Bool) (x : Obj β) : Prop :=
 def Fresh (H r : Obj β) : Prop :=
   (∀ i, ∀ x, Mem x (keep r i) → ¬ Already H i x) ∧
   ∀ a, Mem a H → ∀ t, Mem t (snd a) →
-    (Mem (High.field 0 t) (High.field 0 r) → Mem (High.field 2 t) (High.field 0 r)) ∧ ¬ Conflict r t
+    (Mem (lowerBound t) (lowerBound r) → Mem (upperBound t) (lowerBound r)) ∧ ¬ Conflict r t
 
+/-- Evidence for an action. Slots 0–2 give a name `k`, its value `e` and a naming witness.
+For a diagonal action, slots 3–7 give the prediction, input, positive and negative
+supports and test witness. Auxiliary actions use only the naming data. -/
 def ticket (k e n z x U V w : Obj β) :=
   pair k (pair e (pair n (pair z (pair x (pair U (pair V (pair w k)))))))
 
 theorem ticket_fields (k e n z x U V w : Obj β) :
     let a := ticket k e n z x U V w
-    High.field 0 a = k ∧ High.field 1 a = e ∧ High.field 2 a = n ∧ High.field 3 a = z ∧ High.field 4 a = x ∧
+    High.field 0 a = k ∧ High.field 1 a = e ∧ High.field 2 a = n ∧
+    High.field 3 a = z ∧ High.field 4 a = x ∧
       High.field 5 a = U ∧ High.field 6 a = V ∧ High.field 7 a = w := by
   dsimp only [ticket]
   simp only [field, fst_pair, snd_pair, and_self]
@@ -117,22 +128,27 @@ namespace Setting
 
 variable (s : Setting β)
 
+local notation "prediction" => High.field 3
+local notation "testInput" => High.field 4
+local notation "positiveSupport" => High.field 5
+local notation "negativeSupport" => High.field 6
+
 def Auxiliary (r a : Obj β) (i : Bool) : Prop :=
-  High.field 1 r = key s.h false i (High.field 0 a) (zeroObj s.h) ∧
+  actionKey r = key s.h false i (High.field 0 a) (zeroObj s.h) ∧
     (∃ x, Mem x (add r i) ∧ Mem x (High.field 1 a)) ∧ ∃ y, Mem y (keep r i) ∧ Mem y (High.field 1 a)
 
 def Diagonal (H r a : Obj β) (i : Bool) : Prop :=
-  High.field 1 r = key s.h true i (High.field 0 a) (High.field 3 a) ∧ s.G (High.field 0 r) (High.field 3 a) ∧
-  s.test ![High.field 1 a, High.field 4 a, High.field 5 a, High.field 6 a, High.field 7 a] ∧
-  Mem (High.field 4 a) (add r i) ∧
-  (∀ x, Mem x (High.field 5 a) → (Mem x (High.field 0 r) ∧ Mem x (High.field 3 a)) ∨
+  actionKey r = key s.h true i (High.field 0 a) (prediction a) ∧ s.G (lowerBound r) (prediction a) ∧
+  s.test ![High.field 1 a, testInput a, positiveSupport a, negativeSupport a, High.field 7 a] ∧
+  Mem (testInput a) (add r i) ∧
+  (∀ x, Mem x (positiveSupport a) → (Mem x (lowerBound r) ∧ Mem x (prediction a)) ∨
     Already H (!i) x ∨ Mem x (add r (!i))) ∧
-  (∀ x, Mem x (High.field 6 a) → (Mem x (High.field 0 r) ∧ ¬ Mem x (High.field 3 a)) ∨
-    x = High.field 0 r ∨ ¬ Cut (projectum β) x ∨ Mem x (keep r (!i)))
+  (∀ x, Mem x (negativeSupport a) → (Mem x (lowerBound r) ∧ ¬ Mem x (prediction a)) ∨
+    x = lowerBound r ∨ ¬ Cut (projectum β) x ∨ Mem x (keep r (!i)))
 
 def Purpose (L H r : Obj β) : Prop :=
   ∃ a, Mem a L ∧ s.nameTest (High.field 0 a) (High.field 1 a) (High.field 2 a) ∧
-    Mem (High.field 0 a) (High.field 0 r) ∧ ∃ i, s.Auxiliary r a i ∨ s.Diagonal H r a i
+    Mem (High.field 0 a) (lowerBound r) ∧ ∃ i, s.Auxiliary r a i ∨ s.Diagonal H r a i
 
 def Ready (L H r : Obj β) : Prop :=
   Good r ∧ Fresh H r ∧ s.Purpose L H r

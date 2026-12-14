@@ -25,7 +25,8 @@ variable (s : Construction β)
 theorem bounded_disjoint (i : Bool) (V : Obj β) (absent : ∀ x, Mem x V → ¬ s.Oracle i x) :
     ∃ b < projectum β, ∀ x, Mem x V → Cut (projectum β) x → Cut b x := by
   obtain ⟨k, w, h⟩ := program_cover (Eval.triple (tag i) (tag false) V)
-  have aux : tag (β := β) false ≠ HighOrdinal.zero := fun e => Bool.false_ne_true ((tag_zero _).mp e)
+  have aux : tag (β := β) false ≠ HighOrdinal.zero :=
+    fun e => Bool.false_ne_true ((tag_zero _).mp e)
   have lost : s.Lost (number k) := by
     intro n d f eq
     obtain ⟨g, t, e⟩ := identifies f eq h

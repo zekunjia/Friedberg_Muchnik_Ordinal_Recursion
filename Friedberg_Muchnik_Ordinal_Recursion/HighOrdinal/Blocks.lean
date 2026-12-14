@@ -132,7 +132,8 @@ theorem first_stable (i : CofinalityIndex β) (hi : i.val < kappa β) :
   obtain ⟨s, ms⟩ := level_cover (point limit (hr.trans_le (projectum_le (limit (β := β)))))
   obtain ⟨u, yu⟩ := level_cover y
   obtain ⟨t, wt⟩ := level_cover w
-  refine ⟨max l (max s (max u t)), point limit (hr.trans_le (projectum_le limit)), y, eq, fun n hn => ?_⟩
+  refine ⟨max l (max s (max u t)), point limit (hr.trans_le (projectum_le limit)),
+    y, eq, fun n hn => ?_⟩
   obtain ⟨al, as, au, at'⟩ := (show l ≤ n ∧ s ≤ n ∧ u ≤ n ∧ t ≤ n by
     simpa only [max_le_iff] using hn)
   refine ⟨level_mono as ms, level_mono au yu, ⟨⟨w, level_mono at' wt, hw⟩,

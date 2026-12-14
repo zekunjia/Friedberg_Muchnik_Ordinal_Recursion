@@ -68,8 +68,10 @@ theorem win_one (v : Constructible.{u}) (s : Stages E L) (f : Selection F)
   have l : Graph ω₁ cut J (segment hg) := ⟨γ, hg, rfl, rfl⟩
   refine ⟨i, p, ?_⟩
   rcases z with z | z
-  · exact .inr ⟨M, N, J, I, rfl, rfl, rfl, q.symm, segment hg, H, G, Y, X, T, l, k, g, t, y, x, b, a, hi, z⟩
-  · exact .inl ⟨N, M, J, I, rfl, rfl, rfl, q.symm, segment hg, G, H, X, Y, T, l, g, k, t, x, y, a, b, hi, z⟩
+  · exact .inr ⟨M, N, J, I, rfl, rfl, rfl, q.symm, segment hg,
+      H, G, Y, X, T, l, k, g, t, y, x, b, a, hi, z⟩
+  · exact .inl ⟨N, M, J, I, rfl, rfl, rfl, q.symm, segment hg,
+      G, H, X, Y, T, l, g, k, t, x, y, a, b, hi, z⟩
 
 end
 end OrdinalRecursion.AlephOmegaOne

@@ -58,7 +58,8 @@ theorem rectangle_table (h : IsSuccLimit β) (hd : δ < projectum β) (he : η <
     obtain ⟨n, hn, rfl⟩ := (cut_iff h e.le v).mp hv
     obtain ⟨k, hk, rfl⟩ := (cut_iff h r.le z).mp hz
     obtain ⟨l, hl, rfl⟩ := (cut_iff h r.le w).mp hw
-    rw [Eval.pair_eq, point_eq, point_eq, point_eq, ← ((t _ _ _).mp p).2, ← ((t _ _ _).mp q).2, code_inj]
+    rw [Eval.pair_eq, point_eq, point_eq, point_eq, ← ((t _ _ _).mp p).2,
+      ← ((t _ _ _).mp q).2, code_inj]
 
 def Packed (P : Obj β → Obj β → Prop) (_ z : Obj β) : Prop :=
   ∃ a k, z = Eval.pair a k ∧ P a k

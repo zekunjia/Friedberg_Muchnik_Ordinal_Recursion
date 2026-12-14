@@ -53,7 +53,8 @@ def Keyed (h : IsSuccLimit β) (E : Obj β → Obj β → Prop) (T : Ordinal.{u}
 def Sized (h : IsSuccLimit β) (E : Obj β → Obj β → Prop) (T : Ordinal.{u} → Ordinal.{u})
     (H r χ : Obj β) : Prop := ∃ k, Keyed h E T H k r χ
 
-theorem keyed_native (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (s : RegularScale β T) :
+theorem keyed_native (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (s : RegularScale β T) :
     Native4 Mem (Keyed h E T) := by
   have t := @Term.coord (Obj β) 4
   have B := simple_prep (t 0).simple
@@ -63,7 +64,8 @@ theorem keyed_native (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E)
   exact (e.native.apply (t 1) (t 0)).conj ((SigmaOne.matrix (bounded_prepared h l B)).conj
     ((SigmaOne.matrix (cut_simple h (l.proper h) g)).conj ind))
 
-theorem sized_native (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (s : RegularScale β T) :
+theorem sized_native (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (s : RegularScale β T) :
     Native3 Mem (Sized h E T) := by
   have t := @Term.coord (Obj β) 3
   exact ((keyed_native h l e s).apply (t 0).lift .last (t 1).lift (t 2).lift).ex
@@ -84,8 +86,10 @@ theorem Sized.unique (e : Presentation E) (s : RegularScale β T) {r' χ' : Obj 
 
 theorem Sized.facts (s : RegularScale β T) (p : Sized h E T H r χ) :
     Cut (projectumCof β) r ∧ (theta β ≤ projectumCof β → r = zeroObj h) ∧
-      (projectumCof β < theta β → Graph (projectumCof β) T r χ) ∧ Mem (fst (prep H)) χ ∧ Mem (protect H) χ ∧
-      ∃ i, ∃ hi : i < projectumCof β, χ = point h ((s.native.maps i hi).trans_le (projectum_le h)) := by
+      (projectumCof β < theta β → Graph (projectumCof β) T r χ) ∧
+      Mem (fst (prep H)) χ ∧ Mem (protect H) χ ∧
+      ∃ i, ∃ hi : i < projectumCof β,
+        χ = point h ((s.native.maps i hi).trans_le (projectum_le h)) := by
   obtain ⟨_, _, _, _, v⟩ := p
   obtain ⟨a, b, c, g, d⟩ := v.facts s
   exact ⟨a, b, c, g.2.1, g.2.2, d⟩
@@ -107,8 +111,10 @@ theorem events_native (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E
   have r := (Term.last (v := (Bind (Bind (Bind (coords (α := Obj β) 1)))))).lift.lift.lift.lift
   have χ := (Term.last (v := (Bind (Bind (Bind (Bind (coords (α := Obj β) 1))))))).lift.lift.lift
   have i := (Term.last (v := (Bind (Bind (Bind (Bind (Bind (coords (α := Obj β) 1)))))))).lift.lift
-  have W := (Term.last (v := (Bind (Bind (Bind (Bind (Bind (Bind (coords (α := Obj β) 1))))))))).lift
-  have x := (Term.last (v := (Bind (Bind (Bind (Bind (Bind (Bind (Bind (coords (α := Obj β) 1))))))))))
+  have W :=
+    (Term.last (v := (Bind (Bind (Bind (Bind (Bind (Bind (coords (α := Obj β) 1))))))))).lift
+  have x :=
+    (Term.last (v := (Bind (Bind (Bind (Bind (Bind (Bind (Bind (coords (α := Obj β) 1))))))))))
   have B := simple_prep H.simple
   have rq := Single.native5_simple pg.request B j.simple r.simple i.simple W.simple
   have pos := (simple_fst B).mem_term j

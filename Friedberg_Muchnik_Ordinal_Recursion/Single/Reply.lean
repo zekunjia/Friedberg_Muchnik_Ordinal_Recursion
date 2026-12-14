@@ -46,7 +46,8 @@ theorem reply_strict (f : Filter h l E R) {Γ : Type (u + 1)} {v : Scope Γ (Obj
   have shape := X.simple.eq (Eval.simple_quintuple d.lift.lift.lift.lift.lift.lift.simple i.simple
     W.simple ν.simple B.simple)
   have size := Issue.bounded_boost h l ν ha.lift.lift.lift.lift.lift.lift.lift m
-  have token := Eval.simple_quadruple i.simple W.simple m.simple hq.lift.lift.lift.lift.lift.lift.lift
+  have token := Eval.simple_quadruple i.simple W.simple m.simple
+    hq.lift.lift.lift.lift.lift.lift.lift
   have fetch := native5_simple (fetch_native D) Z.simple i.simple token S.simple F.simple
   have select : SigmaTwo Mem (Bind (Bind (Bind (Bind (Bind (Bind (Bind v)))))))
       (fun w => R w.1.1.2 w.2 (y w.1.1.1.1.1.1.1)) := by
@@ -99,11 +100,13 @@ theorem full_strict (f : Filter h l E R) (c : Certificate (Prescribe h κ E D.Li
   have z := (v 0).lift.lift.lift.lift.lift
   have n := (v 1).lift.lift.lift.lift.lift
   have G := (v 2).lift.lift.lift.lift.lift
-  have eq := (v 3).lift.lift.lift.lift.lift.simple.eq (Eval.simple_triple X.simple s.simple Y.simple)
+  have eq := (v 3).lift.lift.lift.lift.lift.simple.eq
+    (Eval.simple_triple X.simple s.simple Y.simple)
   have proposal := Eval.simple_pair X.simple a.simple
   have check := (SigmaTwo.rejection (native5_simple c.rejection z.simple n.simple G.simple
     proposal w.simple)).congr (fun _ => not_not)
-  have Q := Eval.simple_pair n.simple (Eval.simple_pair G.simple (Eval.simple_pair w.simple proposal))
+  have Q := Eval.simple_pair n.simple
+    (Eval.simple_pair G.simple (Eval.simple_pair w.simple proposal))
   exact ((SigmaOne.matrix eq).strict.conj (check.conj
     (reply_strict D f z Q X a s Y))).ex.ex.ex.ex.ex
 

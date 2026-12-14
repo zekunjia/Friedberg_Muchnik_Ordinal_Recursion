@@ -52,9 +52,11 @@ theorem free_interval (hk : Cut (projectum β) k) :
   let D := point limit (hd.trans s.projectum_lt)
   let V := point limit (hv.trans s.projectum_lt)
   have ra : Pairing.Reads (projectum β) A (point limit (hi.trans s.projectum_lt)) Z :=
-    ⟨a, ha, rfl, by simp only [a, Pairing.unpair_code]; rfl, by simp only [a, Pairing.unpair_code]; rfl⟩
+    ⟨a, ha, rfl, by simp only [a, Pairing.unpair_code]; rfl,
+      by simp only [a, Pairing.unpair_code]; rfl⟩
   have rd : Pairing.Reads (projectum β) D A A :=
-    ⟨d, hd, rfl, by simp only [d, Pairing.unpair_code]; rfl, by simp only [d, Pairing.unpair_code]; rfl⟩
+    ⟨d, hd, rfl, by simp only [d, Pairing.unpair_code]; rfl,
+      by simp only [d, Pairing.unpair_code]; rfl⟩
   refine ⟨_, hb, ?_⟩
   intro x hx ex
   obtain ⟨l, hl, rfl⟩ := (cut_iff limit (projectum_le limit) x).mp hx

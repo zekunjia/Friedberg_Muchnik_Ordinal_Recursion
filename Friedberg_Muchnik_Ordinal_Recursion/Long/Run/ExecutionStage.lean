@@ -32,7 +32,8 @@ theorem pass_names (a : NameRule (RecordRule.ByName E M)) (hx : Cut (kappa β) x
   ⟨hx, g.1.1, g.1.2, fun j s t u v => a.single _ _ _ _ (g.2 j s u) (g.2 j t v)⟩
 
 theorem pass_total (names : Presentation E) (sol : Runs t d E T L O P z A M J)
-    (total : ∀ z n G, Batch.Names h l n G → ∃ B, P z n G B ∧ Batch.Prepared B) (n : StrictCofinalityIndex β) :
+    (total : ∀ z n G, Batch.Names h l n G → ∃ B, P z n G B ∧ Batch.Prepared B)
+    (n : StrictCofinalityIndex β) :
     ∃ G, NameRule.Pass (RecordRule.ByName E M) (projectumObj h l) (obj h n) G := by
   have eq := sol.rule.never_stops h l (by
     intro x hx G g
@@ -96,7 +97,8 @@ theorem record_iff (names : Presentation E) (a : NameRule (RecordRule.ByName E M
   · rintro ⟨m, rfl, rfl⟩
     exact (s m).record names
 
-theorem prior (names : Presentation E) (a : NameRule (RecordRule.ByName E M)) (n : StrictCofinalityIndex β)
+theorem prior (names : Presentation E) (a : NameRule (RecordRule.ByName E M))
+    (n : StrictCofinalityIndex β)
     (x X : Obj β) :
     Single.Prior E (s n).H x X ↔ ∃ m, m < n ∧ x = obj h m ∧ X = (s m).value := by
   rw [Single.prior_iff h l a n.property (s n).pass, record_iff s names a]

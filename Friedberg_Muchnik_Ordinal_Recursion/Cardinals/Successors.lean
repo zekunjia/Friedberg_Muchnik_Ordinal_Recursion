@@ -169,7 +169,8 @@ theorem CofBelow.nextCardinalBound_internal (h : IsSuccLimit β) (l : CofBelow �
     InternalMap β (projectum β) (projectum β) (nextCardinalBound β) :=
   (l.nextM_internal h).comp h (l.cardinalBound_internal h)
 
-theorem CofBelow.cardinalBound_mono (h : IsSuccLimit β) (l : CofBelow β) (le : i ≤ j) (hj : j < projectum β) :
+theorem CofBelow.cardinalBound_mono (h : IsSuccLimit β) (l : CofBelow β)
+    (le : i ≤ j) (hj : j < projectum β) :
     cardinalBound β i ≤ cardinalBound β j :=
   l.nextM_mono h (max_le_max le le_rfl) (max_lt hj l.1)
 
@@ -185,12 +186,14 @@ theorem CofBelow.cardinalBound_spec (h : IsSuccLimit β) (l : CofBelow β) (hi :
   rw [max_eq_left hw]
   exact l.nextM_spec h (max_lt hi l.1)
 
-theorem CofBelow.nextCardinalBound_spec (h : IsSuccLimit β) (l : CofBelow β) (hi : i < projectum β) :
+theorem CofBelow.nextCardinalBound_spec (h : IsSuccLimit β) (l : CofBelow β)
+    (hi : i < projectum β) :
     cardinalBound β i < nextCardinalBound β i ∧ nextCardinalBound β i < projectum β ∧
       ω ≤ nextCardinalBound β i ∧ MCardinal β (nextCardinalBound β i) :=
   l.nextM_spec h ((l.cardinalBound_internal h).maps _ hi)
 
-theorem CofBelow.nextCardinalBound_regular (h : IsSuccLimit β) (l : CofBelow β) (hi : i < projectum β) :
+theorem CofBelow.nextCardinalBound_regular (h : IsSuccLimit β) (l : CofBelow β)
+    (hi : i < projectum β) :
     NativeRegular β (nextCardinalBound β i) := by
   obtain ⟨_, _, hw, mc⟩ := l.cardinalBound_spec h hi
   obtain ⟨lt, hp, _, mc'⟩ := l.nextCardinalBound_spec h hi

@@ -54,7 +54,8 @@ theorem hit_rank (m : D.Hit z t q y) :
   exact ⟨d, a, i, g⟩
 
 theorem hit_in_pool (a : D.Starts z t d) (k : Rank d q) (v : Value D.Next z t V)
-    (m : D.Hit z t q y) : Pool h l hk (meet (High.field 4 d) (High.field 1 V)) (High.field 2 d) y := by
+    (m : D.Hit z t q y) :
+    Pool h l hk (meet (High.field 4 d) (High.field 1 V)) (High.field 2 d) y := by
   obtain ⟨e, b, _, g, p⟩ := D.hit_owner v m
   obtain rfl := D.family.same (D.starts_info a).2 (D.starts_info b).2 k g
   exact p

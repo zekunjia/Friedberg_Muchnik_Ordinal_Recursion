@@ -65,6 +65,7 @@ theorem pending_iff (n : StrictCofinalityIndex β) (G t : Obj β) :
 section
 variable {Γ : Type (u + 1)} {v : Scope Γ (Obj β)} {n g a b : Γ → Obj β}
 
+/-- Apply the rules of `fm_bound` together with the rules for `cell` and `left`. -/
 macro (name := fmCells) "fm_cells" : tactic => `(tactic|
   repeat' (first | with_reducible apply simple_cell | with_reducible apply simple_left | fm_atom))
 

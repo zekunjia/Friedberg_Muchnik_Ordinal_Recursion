@@ -38,7 +38,8 @@ theorem size_mono (s : RegularScale β T) (le : n ≤ m)
   by_cases t : projectumCof β < theta β
   · have cn := n.property.trans_le (kappa_le h)
     have cm := m.property.trans_le (kappa_le h)
-    have a : Graph (projectumCof β) T (obj h n) C := by simpa only [Batch.Size, t, ↓reduceIte] using e
+    have a : Graph (projectumCof β) T (obj h n) C :=
+      by simpa only [Batch.Size, t, ↓reduceIte] using e
     have g : C = point h ((s.native.maps _ cn).trans_le (projectum_le h)) :=
       a.right_unique ⟨_, cn, rfl, rfl⟩
     subst C

@@ -46,7 +46,8 @@ theorem mem_small (h : IsSuccLimit β) (hc : sigmaOneCof β < projectum β)
     (pp : projectum β < β) (lt : δ < projectum β) (X : Obj β)
     (sub : ∀ x, Mem x X → Cut δ x) : X.val ∈ S (projectum β) := by
   have cl : ClosedPairs (projectum β) := fun _ _ => code_lt_projectum h
-  obtain ⟨η, lt', l, d⟩ := cl.above ((omega0_le_of_isSuccLimit (sigmaOneCof_limit h)).trans_lt hc) lt
+  obtain ⟨η, lt', l, d⟩ := cl.above
+    ((omega0_le_of_isSuccLimit (sigmaOneCof_limit h)).trans_lt hc) lt
   apply reflect_subset_of_le_projectum h (uniformization h) (projectum_mCardinal h pp)
     le_rfl l lt' X.property
   intro x hx

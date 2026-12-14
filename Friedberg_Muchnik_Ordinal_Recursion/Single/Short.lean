@@ -22,7 +22,8 @@ theorem _root_.OrdinalRecursion.TripleAt.cuts (ok : ListOK ν B) (m : TripleAt B
   obtain ⟨rfl, rfl⟩ := Eval.pair_eq.mp g
   exact ⟨hr, hx, hu⟩
 
-theorem _root_.OrdinalRecursion.TripleAt.unique (ok : ListOK ν B) (m : TripleAt B j b t) (n : TripleAt B j a s) :
+theorem _root_.OrdinalRecursion.TripleAt.unique (ok : ListOK ν B)
+    (m : TripleAt B j b t) (n : TripleAt B j a s) :
     b = a ∧ t = s := by
   obtain ⟨hj, hb, ht⟩ := m.cuts ok
   obtain ⟨_, ha, hs⟩ := n.cuts ok
@@ -83,7 +84,8 @@ theorem Legal.short (h : IsSuccLimit β) (l : CofBelow β) (hk : κ < projectum 
     have stage := live.native.apply (.param z) (.param i) t.lift.lift Term.last
     have g := (SigmaOne.matrix slot).conj ((e.native.apply b.lift.lift.lift u.lift).conj
       (stage.conj (SigmaOne.matrix large.neg)))
-    exact (SigmaOne.matrix (Bounded.cut h (hd.le.trans ((projectumCof_le h).trans hp.le)) (c 0))).conj
+    exact (SigmaOne.matrix
+        (Bounded.cut h (hd.le.trans ((projectumCof_le h).trans hp.le)) (c 0))).conj
       ((SigmaOne.matrix (Bounded.cut h hp.le (c 1))).conj g.ex.ex.ex.ex)
   have total : ∀ j, Cut δ j → ∃ a, A j a := by
     intro j hj

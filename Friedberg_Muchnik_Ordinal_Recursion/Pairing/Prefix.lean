@@ -24,7 +24,8 @@ theorem mem_unpairGraph {z : ZFSet.{u}} : z ∈ unpairGraph τ ↔ ∃ i < τ, z
   exact ⟨fun ⟨i, he⟩ => ⟨i.val, i.property, he.symm⟩,
     fun ⟨i, hi, he⟩ => ⟨⟨i, hi⟩, he.symm⟩⟩
 
-theorem mem_unpairGraph_pair : ZFSet.pair i.toZFSet (ZFSet.pair a.toZFSet b.toZFSet) ∈ unpairGraph τ ↔
+theorem mem_unpairGraph_pair :
+    ZFSet.pair i.toZFSet (ZFSet.pair a.toZFSet b.toZFSet) ∈ unpairGraph τ ↔
     i < τ ∧ code a b = i := by
   rw [mem_unpairGraph]
   constructor
@@ -36,7 +37,8 @@ theorem mem_unpairGraph_pair : ZFSet.pair i.toZFSet (ZFSet.pair a.toZFSet b.toZF
   · rintro ⟨hi, rfl⟩
     exact ⟨_, hi, by rw [row, unpair_code]⟩
 
-theorem unpairGraph_succ (τ : Ordinal.{u}) : unpairGraph (succ τ) = insert (row τ) (unpairGraph τ) := by
+theorem unpairGraph_succ (τ : Ordinal.{u}) :
+    unpairGraph (succ τ) = insert (row τ) (unpairGraph τ) := by
   ext z
   rw [mem_unpairGraph, mem_insert_iff, mem_unpairGraph]
   constructor
@@ -227,7 +229,8 @@ theorem graph_iff : H.val = unpairGraph τ ↔ Clean (point h ht) H ∧ CorrectR
       exact mem_unpairGraph_pair.mpr ⟨hi, hc⟩
     · intro hz
       obtain ⟨i, hi, rfl⟩ := mem_unpairGraph.mp hz
-      have he := (rows i hi _ ((fst_le i).trans_lt hi) _ ((snd_le i).trans_lt hi)).mpr (code_unpair i)
+      have he :=
+        (rows i hi _ ((fst_le i).trans_lt hi) _ ((snd_le i).trans_lt hi)).mpr (code_unpair i)
       exact he
 
 theorem check_point : Check (point h ht) H ↔ H.val = unpairGraph τ := by

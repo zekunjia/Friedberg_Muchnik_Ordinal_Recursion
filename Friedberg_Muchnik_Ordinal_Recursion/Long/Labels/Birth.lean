@@ -44,7 +44,8 @@ theorem attend_test (hn : Simple v N) (hc : Simple v C) (ha : Simple v A)
 theorem simple_attendance (hs : Simple v S) (hn : Simple v N) (hc : Simple v C)
     (ha : Simple v A) : Simple v (fun w => t.attendance (S w) (N w) (C w) (A w)) :=
   simple_select h (simple_product hs hs)
-    (t.attend_test hn.lift hc.lift ha.lift (simple_fst Term.last.simple) (simple_snd Term.last.simple))
+    (t.attend_test hn.lift hc.lift ha.lift
+      (simple_fst Term.last.simple) (simple_snd Term.last.simple))
 
 theorem remains_test (h : IsSuccLimit β) (l : CofBelow β) (hs : Simple v S)
     (hg : Simple v G) (hn : Simple v N) (hy : Simple v Y) (hb : Simple v B) (hr : Simple v R) :

@@ -40,7 +40,8 @@ theorem keep_small (h : IsSuccLimit β) (l : CofBelow β) (x : Obj β) :
     Mem (keep h l x) (pool h l) := in_pool h l (lookup_cut h l _)
 
 noncomputable def profile (t : Labels h l ρ) (s : Obj β) (u : Input β) (j : Obj β) : Snapshot β :=
-  ⟨keep h l u.src, keep h l u.dst, keep h l u.primary, keep h l u.reserve, keep h l j, t.col u u.time,
+  ⟨keep h l u.src, keep h l u.dst, keep h l u.primary, keep h l u.reserve,
+    keep h l j, t.col u u.time,
    cube h s (fun y b _ => u.Visited y b),
    cube h s (fun y b r => RowAt u.births (Eval.pair y b) r),
    cube h s u.Candidate, cube h s (t.Chosen u j), cube h s (t.Assigned u j),

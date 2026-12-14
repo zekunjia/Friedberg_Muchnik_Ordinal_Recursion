@@ -7,6 +7,8 @@ namespace OrdinalRecursion
 universe u
 variable {α : Type u}
 
+/-- The pair `(P, N)` is correct for `X` when every `R`-member of `P` belongs to `X`
+and every `R`-member of `N` lies outside `X`. -/
 def H (R : α → α → Prop) (X : α → Prop) (P N : α) : Prop :=
   (∀ x, R x P → X x) ∧ (∀ x, R x N → ¬ X x)
 

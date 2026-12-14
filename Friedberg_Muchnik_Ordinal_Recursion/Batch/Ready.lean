@@ -24,7 +24,8 @@ def Ready (h : IsSuccLimit β) (l : CofBelow β) (E : Obj β → Obj β → Prop
   ∃ B a b g, Y = Eval.quadruple B a b g ∧ Names h l n G ∧ P z n G B ∧ Prepared B ∧
     Bounds E T n G a ∧ Sufficient h l L Rq Rs z B a ∧ Raise a b ∧ Raise b g
 
-theorem ready_strict (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (s : RegularScale β T)
+theorem ready_strict (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (s : RegularScale β T)
     (pg : Programs h Rq Rs V) (live : Single.Live h (projectum β) L) (p : Single.Strict P) :
     SigmaTwo Mem (coords 4)
       (fun w => Ready h l E T Rq Rs L P (w 0) (w 1) (w 2) (w 3)) := by
@@ -54,12 +55,14 @@ theorem ready_strict (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E)
   have prep := bounded_prepared h l B.simple
   have bd := (SigmaTwo.rejection ((bounds_bad h l e s).apply n G a)).congr (fun _ => not_not)
   have tests := sufficient_strict h l pg live z B a
-  have sizes := ((l.cardinalBound_internal h).bounded a b).conj ((l.cardinalBound_internal h).bounded b g)
+  have sizes := ((l.cardinalBound_internal h).bounded a b).conj
+    ((l.cardinalBound_internal h).bounded b g)
   exact ((SigmaOne.matrix eq).strict.conj ((SigmaOne.matrix names).strict.conj (inst.conj
     ((SigmaOne.matrix prep).strict.conj (bd.conj
       (tests.conj (SigmaOne.matrix sizes).strict)))))).ex.ex.ex.ex
 
-theorem ready_exists (h : IsSuccLimit β) (l : CofBelow β) (e : Presentation E) (s : RegularScale β T)
+theorem ready_exists (h : IsSuccLimit β) (l : CofBelow β)
+    (e : Presentation E) (s : RegularScale β T)
     (pg : Programs h Rq Rs V) (live : Single.Live h (projectum β) L)
     (v : Names h l n G) (p : P z n G B) (ok : Prepared B) :
     ∃ Y, Ready h l E T Rq Rs L P z n G Y := by
@@ -103,7 +106,8 @@ theorem size (u : C z n G (Eval.quadruple B a b g) w) :
 theorem above {j I : Obj β} (u : C z n G (Eval.quadruple B a b g) w)
     (sz : Sized h E T (Eval.quadruple n G (Eval.quadruple B a b g) w) r χ)
     (pr : Single.Prior E G j X) (eq : rawIndex X = I)
-    (hi : Cut (projectumCof β) I) (static : theta β ≤ projectumCof β → I = zeroObj h) : Mem I r ∨ I = r := by
+    (hi : Cut (projectumCof β) I)
+    (static : theta β ≤ projectumCof β → I = zeroObj h) : Mem I r ∨ I = r := by
   obtain ⟨_, _, _, bd, _, b₁, b₂⟩ := p.valid u
   obtain ⟨hr, f, t, _, gm, _, _, q⟩ := sz.facts p.scale
   by_cases le : theta β ≤ projectumCof β
@@ -112,7 +116,8 @@ theorem above {j I : Obj β} (u : C z n G (Eval.quadruple B a b g) w)
   obtain ⟨o, ho, eo, χo⟩ := atχ
   obtain ⟨k, hk, ek⟩ := mem_toZFSet_iff.mp hi
   let y := point h ((p.scale.native.maps k hk).trans_le (projectum_le h))
-  have gk : Graph (projectumCof β) T (rawIndex X) y := ⟨k, hk, ek.trans (congrArg Subtype.val eq.symm), rfl⟩
+  have gk : Graph (projectumCof β) T (rawIndex X) y :=
+    ⟨k, hk, ek.trans (congrArg Subtype.val eq.symm), rfl⟩
   have ma := (bd.2.2 _ _ pr).2 _ gk
   rw [protect_key] at gm
   have ord := (isOrdinal_toZFSet (T o)).isTransitive

@@ -93,7 +93,8 @@ theorem CofBelow.scale (h : IsSuccLimit β) (l : CofBelow β) : ∃ T, RegularSc
   obtain ⟨f, v⟩ := Scale.envelope h l
   let T := nextCardinalBound β ∘ f
   have lower (i) (hi : i < projectumCof β) : max (max (f i) (sigmaOneCof β)) ω < T i :=
-    (l.cardinalBound_spec h (v.native.maps i hi)).1.trans (l.nextCardinalBound_spec h (v.native.maps i hi)).1
+    (l.cardinalBound_spec h (v.native.maps i hi)).1.trans
+      (l.nextCardinalBound_spec h (v.native.maps i hi)).1
   have nt : NativeMap β (projectumCof β) (projectum β) T :=
     (l.nextCardinalBound_internal h).native.comp h v.native
   have alt : projectumCof β ≤ sigmaOneCof β ∨ InternalMap β (projectumCof β) (projectum β) T :=

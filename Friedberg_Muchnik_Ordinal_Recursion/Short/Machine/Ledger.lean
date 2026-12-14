@@ -65,7 +65,8 @@ theorem accounts : D.run.ledger.Accounts (fun i => D.A (boolObj h i)) := by
     have f : D.cmd t = Eval.quintuple a (boolObj h i) W ν J := by
       simp only [cmd, eq, Eval.pairTriple, Eval.triple, fst_pair]
     have v : Mem x (D.responseAt t) := by
-      simpa only [Machine.responseAt, response, eq, Eval.pairTriple, Eval.triple, fst_pair, snd_pair] using y
+      simpa only [Machine.responseAt, response, eq, Eval.pairTriple, Eval.triple,
+        fst_pair, snd_pair] using y
     exact no t ⟨D.cmd_side f v, v⟩
 
 theorem exclusions (q : Thin h U) (e : B.cat.value n = U) (lt : n ≤ t)

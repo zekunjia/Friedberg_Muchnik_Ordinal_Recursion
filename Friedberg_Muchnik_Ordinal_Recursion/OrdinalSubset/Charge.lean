@@ -20,7 +20,8 @@ variable {β : Ordinal.{u}} [Balanced β] {p : Predicate β} {hp : Checked p}
 
 def Last (H k x z : Obj β) : Prop :=
   ∃ u, Mem u H ∧ ∃ r, Mem r (snd u) ∧ High.field 0 r = k ∧ Mem x (High.field 5 r) ∧ block r = z ∧
-    ∀ v, Mem v H → ∀ d, Mem d (snd v) → High.field 0 d = k → Mem x (High.field 5 d) → ¬Mem (fst u) (fst v)
+    ∀ v, Mem v H → ∀ d, Mem d (snd v) → High.field 0 d = k →
+      Mem x (High.field 5 d) → ¬Mem (fst u) (fst v)
 
 omit [Balanced β] in
 theorem last_native (H k : Obj β) : Native2 Mem (Last H k) := by
@@ -69,7 +70,8 @@ theorem last_unique (a : Last (s.history n) k x Y) (b : Last (s.history n) k x z
   obtain rfl := le_antisymm (le_of_not_gt (w _ mn _ g h v)) (le_of_not_gt (l _ tn _ p q u))
   exact congrArg block (g.unique p)
 
-theorem Acts.injury (a : s.Acts m r) (b : s.Acts n d) (mn : m < n) (eq : High.field 0 r = High.field 0 d) :
+theorem Acts.injury (a : s.Acts m r) (b : s.Acts n d) (mn : m < n)
+    (eq : High.field 0 r = High.field 0 d) :
     ∃ t, m < t ∧ t < n ∧ ∃ q, s.Acts t q ∧ Higher q r ∧
       side q = (!side r) ∧ Mem (High.field 3 q) (High.field 5 r) := by
   have u := (b.respects a mn).2.2 eq

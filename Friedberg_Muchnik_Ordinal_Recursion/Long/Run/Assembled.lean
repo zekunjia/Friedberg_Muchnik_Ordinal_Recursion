@@ -15,7 +15,8 @@ variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
 
 variable {t : Labels h l ρ} {d : Displays h} {e : Evaluator h} {R : Run t d}
   {E A : Obj β → Obj β → Prop} {z : Obj β} {M : ObjRel3 β} {J : ObjRel3 β}
-  {raw : StrictCofinalityIndex β → Obj β} {n : StrictCofinalityIndex β} {u : Input β} {G S w : Obj β}
+  {raw : StrictCofinalityIndex β → Obj β} {n : StrictCofinalityIndex β}
+  {u : Input β} {G S w : Obj β}
 
 def Completed (t : Labels h l ρ) (d : Displays h) (e : Evaluator h) (n : StrictCofinalityIndex β)
     (w G S : Obj β) (u : Input β) :=
@@ -42,7 +43,8 @@ theorem Completed.tried (c : Completed t d e n w G S u) (y b q : Obj β) :
   rw [Labels.Try, t.computed_iff d e m hy hb hq]
   rfl
 
-structure Assembled (R : Run t d) (e : Evaluator h) (n : StrictCofinalityIndex β) (G S : Obj β) : Prop where
+structure Assembled (R : Run t d) (e : Evaluator h)
+    (n : StrictCofinalityIndex β) (G S : Obj β) : Prop where
   completed : Completed t d e n (R.column n) G S (R.step n)
   history : ∀ m, m < n → prior h l G (obj h m) =
     profile t (d.span l n) (R.step m) (obj h (R.index m))

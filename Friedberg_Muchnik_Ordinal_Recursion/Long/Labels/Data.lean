@@ -44,7 +44,8 @@ noncomputable def code (d : Displays h) (y : Block β) (b : Set.Iio ρ) : Obj β
 def Ready (d : Displays h) (y : Block β) (b : Set.Iio ρ) (n : StrictCofinalityIndex β) : Prop :=
   b.val < d.u n.val ∧ d.Shown n (t.arg y b) (t.code d y b)
 
-variable {y : Block β} {b : Set.Iio ρ} {d : Displays h} {n : StrictCofinalityIndex β} {i a U V x : Obj β}
+variable {y : Block β} {b : Set.Iio ρ} {d : Displays h}
+  {n : StrictCofinalityIndex β} {i a U V x : Obj β}
 
 theorem spec (p : t.Valid y b) :
     t.Spec (blockObj h y) (t.labelObj b) (boolObj h (t.source y b))

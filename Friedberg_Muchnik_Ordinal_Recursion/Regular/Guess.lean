@@ -141,7 +141,8 @@ theorem successor_predictor (h : IsSuccLimit β) (a : Previous β μ) : ∃ G, P
       rw [id]
       exact ⟨_, z, rfl, ⟨T, u, R, v, B, r', f, show z.val ∈ T.val by rw [ht]; exact hz⟩, val⟩
 
-theorem predictor (h : IsSuccLimit β) (hc : sigmaOneCof β < projectum β) (hd : projectumCof β = projectum β) :
+theorem predictor (h : IsSuccLimit β) (hc : sigmaOneCof β < projectum β)
+    (hd : projectumCof β = projectum β) :
     ∃ G, Predictor h G := by
   by_cases b : ∃ μ, Previous β μ
   · obtain ⟨μ, a⟩ := b

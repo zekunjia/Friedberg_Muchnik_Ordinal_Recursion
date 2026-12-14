@@ -20,6 +20,8 @@ namespace Ledger
 
 variable (L : Ledger α κ)
 
+/-- Each `A i` consists of the elements in `L.inside` other than `L.one` that receive
+no response on side `i`. A response at any stage excludes the element permanently. -/
 def Accounts (A : Bool → α → Prop) : Prop :=
   ∀ i x, A i x ↔ L.inside x ∧ x ≠ L.one ∧ ∀ t, ¬ L.response i t x
 

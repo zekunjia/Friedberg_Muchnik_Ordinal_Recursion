@@ -17,14 +17,16 @@ structure Pattern (h : IsSuccLimit β) (F : Obj β) (k : StrictCofinalityIndex �
   separated : ∀ j, j < k → ∀ s t, s < t → Event h F j s → Event h F j t →
     ∃ v, v < t ∧ Later h F j s v
 
-structure Tags (h : IsSuccLimit β) (I : Obj β) (k : StrictCofinalityIndex β) (μ : Ordinal.{u}) : Prop where
+structure Tags (h : IsSuccLimit β) (I : Obj β)
+    (k : StrictCofinalityIndex β) (μ : Ordinal.{u}) : Prop where
   total : ∀ j, j < k → ∃ a, a.val < μ ∧ RowAt I (obj h j) (obj h a)
   inj : ∀ i j, i < k → j < k → ∀ a b,
     RowAt I (obj h i) (obj h a) → RowAt I (obj h j) (obj h b) → (i = j ↔ a = b)
   closed : ClosedPairs μ
   limit : IsSuccLimit μ
 
-theorem NextAt.single {j t v u : StrictCofinalityIndex β} (a : NextAt h F j t v) (b : NextAt h F j t u) :
+theorem NextAt.single {j t v u : StrictCofinalityIndex β}
+    (a : NextAt h F j t v) (b : NextAt h F j t u) :
     v = u := by
   exact le_antisymm (le_of_not_gt fun lt => a.2 ⟨u, lt, b.1⟩)
     (le_of_not_gt fun lt => b.2 ⟨v, lt, a.1⟩)
@@ -67,7 +69,8 @@ theorem Equations.single (e : Equations h l F I H) (g : Tags h I k μ)
     exact congrArg (next h) (ih i hi (hi.trans hj) _ _ _ xv yw)
 
 theorem Equations.injective (e : Equations h l F I H) (g : Tags h I k μ)
-    (p : Pattern h F k) (j : StrictCofinalityIndex β) (hj : j < k) (i : StrictCofinalityIndex β) (hi : i < k)
+    (p : Pattern h F k) (j : StrictCofinalityIndex β) (hj : j < k)
+    (i : StrictCofinalityIndex β) (hi : i < k)
     (s t y : StrictCofinalityIndex β) (a : Value h l H j s y) (b : Value h l H i t y) : s = t := by
   induction j using WellFoundedLT.induction generalizing i s t y with
   | ind j ih =>

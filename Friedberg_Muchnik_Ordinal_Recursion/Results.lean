@@ -25,7 +25,8 @@ theorem Long.solution (h : IsSuccLimit β) (l : CofBelow β) (s : kappa β < the
   obtain ⟨R, A, r⟩ := Long.Run.exists_run t D
   exact r.result
 
-theorem incomparable_of_not_cof_below (h : IsSuccLimit β) (l : ¬ CofBelow β) : IncomparableAt β := by
+theorem incomparable_of_not_cof_below (h : IsSuccLimit β) (l : ¬ CofBelow β) :
+    IncomparableAt β := by
   rcases le_or_gt (projectum β) (sigmaOneCof β) with t | t
   · exact incomparable_high h t
   · exact incomparable_regular h t ((projectumCof_le h).eq_or_lt.resolve_right fun u => l ⟨t, u⟩)

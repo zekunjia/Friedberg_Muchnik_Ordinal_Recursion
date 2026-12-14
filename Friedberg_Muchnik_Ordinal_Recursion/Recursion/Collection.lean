@@ -96,7 +96,8 @@ theorem first_iff (h : IsSuccLimit β) (x j : Obj β) :
       exact prev i bi
 
 theorem least_stage_map (h : IsSuccLimit β) (hd : δ ≤ β) (b : Matrix Q)
-    (tot : ∀ i (hi : i < δ), ∃ (j : Ordinal) (bj : j < β), Q (point h (hi.trans_le hd)) (fine h bj)) :
+    (tot : ∀ i (hi : i < δ), ∃ (j : Ordinal) (bj : j < β),
+      Q (point h (hi.trans_le hd)) (fine h bj)) :
     ∃ f, NativeMap β δ β f ∧ ∀ i (hi : i < δ),
       ∃ bj : f i < β, Q (point h (hi.trans_le hd)) (fine h bj) := by
   let hits := fun i : Ordinal.{u} => {j : Ordinal.{u} | ∃ (hi : i < δ) (bj : j < β),

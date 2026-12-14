@@ -58,7 +58,8 @@ variable {D : Machine h l hk E U} {d m y : Obj β} {A : ObjRel5 β}
 theorem clash_unique (e : Presentation E) (ok : ListOK ν B)
     (r : D.Result (Eval.pair i z) s d F) :
     ∀ k u v, Clash E D.Lives z i W B F k u → Clash E D.Lives z i W B F k v → u = v := by
-  rintro _ _ _ ⟨j, a, t, b, U, X, y, c, p, eu, v, g, u⟩ ⟨_, _, _, _, _, _, _, c', p', eu', v', g', u'⟩
+  rintro _ _ _ ⟨j, a, t, b, U, X, y, c, p, eu, v, g, u⟩
+    ⟨_, _, _, _, _, _, _, c', p', eu', v', g', u'⟩
   obtain ⟨rfl, rfl⟩ := c.determines c'
   obtain ⟨rfl, rfl⟩ := p.unique ok p'
   obtain rfl := e.list.single _ _ _ eu eu'
@@ -96,7 +97,8 @@ theorem free_value (e : Presentation E) (fix : Fixed h l E U C A z)
     (clash_unique e ok.2.2 r)
   intro u hu
   obtain ⟨y, mem, row⟩ := inj.1 u (by rw [cnt, em]; exact hu)
-  obtain ⟨i', b, t, V, X, hi', slot, ev, live, my, mx⟩ := least_block fix g list ok.2.2 r mem (blocked _ mem)
+  obtain ⟨i', b, t, V, X, hi', slot, ev, live, my, mx⟩ :=
+    least_block fix g list ok.2.2 r mem (blocked _ mem)
   obtain ⟨Z, v, _⟩ := D.values (Eval.pair i z) s (D.starts_info r.1).1
   have mw := (mem_meet.mp (D.batch_pool r v mem).2.1).1
   rw [req] at mw

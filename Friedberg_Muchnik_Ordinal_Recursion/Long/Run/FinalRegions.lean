@@ -12,7 +12,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Run
 

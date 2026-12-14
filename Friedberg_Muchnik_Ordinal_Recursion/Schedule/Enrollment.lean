@@ -55,7 +55,8 @@ theorem next_gt (i : StrictCofinalityIndex β) : i < next h i := lt_succ i.val
 theorem next_le (i j : StrictCofinalityIndex β) : next h i ≤ j ↔ i < j :=
   (show succ i.val ≤ j.val ↔ i.val < j.val from succ_le_iff)
 
-theorem eq_zero (i : StrictCofinalityIndex β) : obj h i = zeroObj h ↔ i = start h := obj_eq h i (start h)
+theorem eq_zero (i : StrictCofinalityIndex β) : obj h i = zeroObj h ↔ i = start h :=
+  obj_eq h i (start h)
 
 structure Catalog where
   entry : Obj β → Obj β → Prop

@@ -24,7 +24,8 @@ theorem bounded_times (h : IsSuccLimit β) (l : CofBelow β) (s : OrdinalRecursi
     (p : StrictGraph Mem P) {Γ : Type (u + 1)} {v : Scope Γ (Obj β)} {x y : Γ → Obj β}
     (hx : Term v x) (hy : Term v y) :
     Bounded Mem v (fun w => BoundsTimes β P (x w) (y w)) :=
-  .ball (.param (domain h l)) ((p.bounded_binary h l s s hx.lift .last).implies (.mem .last hy.lift))
+  .ball (.param (domain h l))
+    ((p.bounded_binary h l s s hx.lift .last).implies (.mem .last hy.lift))
 
 theorem Labels.collect (t : Labels h l ρ) (m : ¬t.AboveKappa) (p : StrictGraph Mem P)
     {finish : Set.Iio ρ → StrictCofinalityIndex β → Prop}
@@ -46,7 +47,8 @@ theorem Labels.collect (t : Labels h l ρ) (m : ¬t.AboveKappa) (p : StrictGraph
     (fun _ _ z => z.1) (fun _ _ z => z.2.1) (fun _ _ _ u v => u.2.unique h k v.2)
   refine ⟨n, fun a ha j nj e => ?_⟩
   obtain ⟨u, z⟩ := row a ha
-  have ax : Cut (OrdinalRecursion.kappa β) (t.labelObj a) := (cut_point h _).mpr (a.property.trans_le le)
+  have ax : Cut (OrdinalRecursion.kappa β) (t.labelObj a) :=
+    (cut_point h _).mpr (a.property.trans_le le)
   have ex : BoundsTimes β P (t.labelObj a) (obj h u) := by
     intro x hx f
     obtain ⟨w, rfl⟩ := of_cut h hx

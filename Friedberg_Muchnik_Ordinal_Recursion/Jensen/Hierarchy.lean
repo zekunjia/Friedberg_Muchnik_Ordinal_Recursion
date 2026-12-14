@@ -15,6 +15,8 @@ open scoped Ordinal
 
 variable {α β γ : Ordinal.{u}} {x y : ZFSet.{u}}
 
+/-- Jensen's hierarchy starts at ∅, closes `J α ∪ {J α}` under rudimentary functions
+at successor stages and takes unions at limits. -/
 noncomputable def J (α : Ordinal.{u}) : ZFSet.{u} :=
   ⋃ a : Set.Iio α, rudClosure (J a ∪ {J a})
 termination_by α
@@ -109,6 +111,7 @@ theorem union_mem_J (hx : x ∈ J α) (hy : y ∈ J α) : x ∪ y ∈ J α :=
 theorem pair_mem_J (hx : x ∈ J α) (hy : y ∈ J α) : ZFSet.pair x y ∈ J α :=
   (J_rudClosed α).pair hx hy
 
+/-- For a nonzero limit β, `S β` is the Jensen level `J α` with `ω * α = β`. -/
 noncomputable def S (β : Ordinal.{u}) : ZFSet.{u} := J (β / ω)
 
 theorem omega0_mul_div_of_limit (h : IsSuccLimit β) : ω * (β / ω) = β :=

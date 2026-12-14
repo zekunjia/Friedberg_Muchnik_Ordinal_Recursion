@@ -80,7 +80,8 @@ theorem placement (h : IsSuccLimit β) (e : Presentation E) : Placement F := by
   refine ⟨q.native, q.total, q.domain, fun _ _ g => (q.facts g).2.2.2, ?_, ?_, ?_, ?_, ?_⟩
   · intro i r g m
     obtain ⟨a, b, d, c⟩ := q.facts g
-    exact irreflexive _ (trans c (trans (Cut.of_mem c d) (trans (Cut.of_mem (Cut.of_mem c d) b) m a) b) d)
+    exact irreflexive _
+      (trans c (trans (Cut.of_mem c d) (trans (Cut.of_mem (Cut.of_mem c d) b) m a) b) d)
   · rintro _ ⟨i, r, g, _, rfl⟩
     obtain ⟨_, a, b, c⟩ := q.facts g
     exact Cut.of_mem (Cut.of_mem c b) a
@@ -135,7 +136,8 @@ theorem identity_placement (h : IsSuccLimit β) (eq : projectum β = β) :
     obtain ⟨k, hk, rfl⟩ := (cut_iff h (projectum_le h) x).mp c
     exact ((bound k u).not_ge ((point_mem h _ _).mp m).le).elim
 
-theorem placement_exists (h : IsSuccLimit β) (eq : sigmaOneCof β = projectum β) (e : Presentation E) :
+theorem placement_exists (h : IsSuccLimit β) (eq : sigmaOneCof β = projectum β)
+    (e : Presentation E) :
     ∃ F : Obj β → Obj β → Prop, Placement F := by
   rcases (projectum_le h).eq_or_lt with full | lt
   · exact identity_placement h full

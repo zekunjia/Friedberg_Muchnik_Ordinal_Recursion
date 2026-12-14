@@ -81,7 +81,8 @@ noncomputable def level (n : CofinalityIndex β) : Obj β :=
 theorem has_level (n : CofinalityIndex β) : PoolGraph (number n) (level (β := β) n) :=
   Classical.choose_spec (pool_spec.total _ (number_cut n)).exists
 
-theorem pool_eq {n : CofinalityIndex β} {L w : Obj β} (h : PoolCheck (number n) L w) : L = level n :=
+theorem pool_eq {n : CofinalityIndex β} {L w : Obj β}
+    (h : PoolCheck (number n) L w) : L = level n :=
   (pool_spec.total _ (number_cut n)).unique ((pool_iff _ _).2 ⟨w, h⟩) (has_level n)
 
 theorem level_trans (n : CofinalityIndex β) : (level (β := β) n).val.IsTransitive :=

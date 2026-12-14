@@ -94,7 +94,8 @@ theorem already_mono (le : t ≤ u) (e : Already (s.history t) i x) :
   exact s.already_iff.mpr ⟨v, lt.trans_le le, m⟩
 
 theorem prior (lt : t < u) (m : Mem r (s.marks t)) (n : Mem a (s.marks u)) :
-    (Mem (High.field 0 r) (High.field 0 a) → Mem (High.field 2 r) (High.field 0 a)) ∧ ¬ Conflict a r := by
+    (Mem (High.field 0 r) (High.field 0 a) → Mem (High.field 2 r) (High.field 0 a)) ∧
+      ¬ Conflict a r := by
   have e := (s.ready n).2.1.2 _ (s.past.mpr ⟨t, lt, rfl⟩)
   rw [snd_pair] at e
   exact e r m

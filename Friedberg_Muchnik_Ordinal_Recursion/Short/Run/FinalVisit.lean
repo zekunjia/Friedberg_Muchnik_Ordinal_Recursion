@@ -16,7 +16,8 @@ variable {β : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β} {B : Base h l
   {R : Run β} {A : Bool → Obj β → Prop} {a b c t u n m q : StrictCofinalityIndex β}
   {U V W Z : Obj β}
 
-noncomputable def data (B : Base h l) (R : Run β) : ShortData (Obj β) (StrictCofinalityIndex β) where
+noncomputable def data (B : Base h l) (R : Run β) :
+    ShortData (Obj β) (StrictCofinalityIndex β) where
   ledger := R.ledger
   address := Domain h (kappa β)
   row := B.row

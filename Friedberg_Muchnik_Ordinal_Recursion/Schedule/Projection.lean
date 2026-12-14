@@ -43,7 +43,8 @@ theorem view_strict (e : Presentation E) (p : Projection P) :
   have b := (bounded_relationOn (c 0) (.param (pool h l)) (c 2)).conj
     (covered_bounded (c 0) (.param (pool h l)) (c 2))
   have err := ((prior_native e).apply (c 1).lift.lift.lift i.lift.lift x.lift).conj
-    (.matrix ((Bounded.rowAt (c 2).lift.lift.lift i.lift.lift .last).conj (p.apply x.lift .last).neg))
+    (.matrix ((Bounded.rowAt (c 2).lift.lift.lift i.lift.lift .last).conj
+      (p.apply x.lift .last).neg))
   exact (SigmaOne.strict (.matrix a)).conj ((SigmaOne.strict (.matrix b)).conj
     (.rejection err.ex.ex.ex))
 

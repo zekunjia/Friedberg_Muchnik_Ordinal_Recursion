@@ -144,7 +144,8 @@ theorem account (fix : Fixed h l E U C A z) (i : Obj β) (hy : Cut (projectum β
     obtain ⟨_, reached, g⟩ := (occurs_iff h l p.names).mp atStep
     obtain ⟨_, _, _, d, F, _, ok, _, r, eq, gen, pick⟩ := p.request_info g reached
     obtain ⟨v, free⟩ := (pick _).mp m
-    exact ⟨_, d, F, r, v, (fix.never ok.2.2 ((congrArg listField eq).trans list_job)).mpr ⟨gen, free⟩⟩
+    exact ⟨_, d, F, r, v,
+      (fix.never ok.2.2 ((congrArg listField eq).trans list_job)).mpr ⟨gen, free⟩⟩
 
 end Program
 

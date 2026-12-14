@@ -10,6 +10,8 @@ namespace OrdinalRecursion
 universe u
 variable {α Γ Δ : Type u}
 
+/-- A scope specifies which functions of an assignment `Γ` may occur as variables.
+A binder extends the assignment by one element of `α`. -/
 abbrev Scope (Γ α : Type u) := (Γ → α) → Prop
 
 inductive Term (v : Scope Γ α) : (Γ → α) → Prop where
@@ -23,6 +25,9 @@ inductive Bind (v : Scope Γ α) : Scope (Γ × α) α where
 def coords (n : Nat) : Scope (Fin n → α) α :=
   fun t => ∃ i : Fin n, t = fun w => w i
 
+/-- Predicates defined by bounded formulas with parameters from `α`.
+The atomic formulas use equality and `R`. In `ball`, the bound is a variable or parameter
+in the outer scope, and the quantified variable is available in the extended scope. -/
 inductive Bounded (R : α → α → Prop) :
     {Γ : Type u} → Scope Γ α → (Γ → Prop) → Prop where
   | eq {Γ : Type u} {v : Scope Γ α} {x y : Γ → α} (hx : Term v x) (hy : Term v y) :
@@ -37,6 +42,8 @@ inductive Bounded (R : α → α → Prop) :
       (hx : Term v x) (hp : Bounded R (Bind v) p) :
       Bounded R v (fun w => ∀ a, R a (x w) → p (w, a))
 
+/-- A Σ₁ definition consists of zero or more unbounded existential quantifiers
+followed by a bounded formula with parameters. -/
 inductive SigmaOne (R : α → α → Prop) :
     {Γ : Type u} → Scope Γ α → (Γ → Prop) → Prop where
   | matrix {Γ : Type u} {v : Scope Γ α} {p : Γ → Prop}
@@ -125,6 +132,7 @@ theorem SigmaOne.conj (hp : SigmaOne R v p) (hq : SigmaOne R v q) :
       · rintro ⟨a, h, g⟩; exact ⟨⟨a, h⟩, g⟩
       · rintro ⟨⟨a, h⟩, g⟩; exact ⟨a, h, g⟩
 
+/-- Σ₁ definability over `(α, R)` with parameters from `α` and `n` free coordinates. -/
 def Native {n : Nat} (R : α → α → Prop) (p : (Fin n → α) → Prop) : Prop :=
   SigmaOne R (coords n) p
 

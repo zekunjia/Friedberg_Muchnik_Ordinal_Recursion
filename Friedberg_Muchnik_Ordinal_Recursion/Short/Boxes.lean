@@ -17,7 +17,8 @@ def Included (n G i r a u z : Obj β) : Prop :=
   ∃ j, Mem j u ∧ ∃ b, Mem b (projectumObj h l) ∧ ∃ t, Mem t (timeSet h l) ∧
     z = Eval.pair j (Eval.pair b t) ∧ Entry h l n G i r a j b t
 
-noncomputable def box (u : Obj β) : Obj β := productObj u (productObj (projectumObj h l) (timeSet h l))
+noncomputable def box (u : Obj β) : Obj β :=
+  productObj u (productObj (projectumObj h l) (timeSet h l))
 
 def Listed (n G i r a u B : Obj β) : Prop :=
   (∀ z, Mem z B → Included h l n G i r a u z) ∧

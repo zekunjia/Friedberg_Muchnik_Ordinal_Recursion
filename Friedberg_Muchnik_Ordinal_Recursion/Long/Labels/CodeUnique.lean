@@ -33,7 +33,8 @@ variable (t : Labels h l ρ)
 theorem label_small (i : Set.Iio ρ) : Cut (projectum β) (t.labelObj i) :=
   (cut_point h _).mpr (i.property.trans_le t.bound)
 
-theorem tick_small (h : IsSuccLimit β) (n : StrictCofinalityIndex β) : Cut (projectum β) (obj h n) :=
+theorem tick_small (h : IsSuccLimit β) (n : StrictCofinalityIndex β) :
+    Cut (projectum β) (obj h n) :=
   (cut_point h _).mpr (n.property.trans_le (kappa_spec h).1)
 
 noncomputable def payload (e : Event β ρ) : Obj β :=
@@ -43,7 +44,8 @@ noncomputable def payload (e : Event β ρ) : Obj β :=
 theorem payload_small (e : Event β ρ) : Cut (projectum β) (t.payload e) :=
   packOrd_small h l (t.label_small _) (packOrd_small h l
     (packOrd_small h l (tick_small h _) (tick_small h _))
-    (packOrd_small h l (tick_small h _) (bit_cut h (omega0_le_of_isSuccLimit (projectum_limit h)) _)))
+    (packOrd_small h l (tick_small h _)
+      (bit_cut h (omega0_le_of_isSuccLimit (projectum_limit h)) _)))
 
 theorem inner_inj {e f : Event β ρ} (m : e.block = f.block)
     (z : t.innerCode e = t.innerCode f) : e = f := by
@@ -76,12 +78,14 @@ theorem outer_inj : Function.Injective t.outerCode := by
   obtain ⟨u, r⟩ := packOrd_inj (a e) (b e) (a f) (b f) z
   exact t.inner_inj ((blockObj_eq h _ _).mp u) r
 
-theorem bit_inj {m n : StrictCofinalityIndex β} {a b : Set.Iio ρ} (z : t.bitCode m a = t.bitCode n b) :
+theorem bit_inj {m n : StrictCofinalityIndex β} {a b : Set.Iio ρ}
+    (z : t.bitCode m a = t.bitCode n b) :
     m = n ∧ a = b := by
   have g := tag_cut h (omega0_le_of_isSuccLimit (projectum_limit h)) 5
   obtain ⟨_, v⟩ := packOrd_inj g (packOrd_small h l (tick_small h m) (t.label_small a))
     g (packOrd_small h l (tick_small h n) (t.label_small b)) z
-  obtain ⟨p, q⟩ := packOrd_inj (tick_small h m) (t.label_small a) (tick_small h n) (t.label_small b) v
+  obtain ⟨p, q⟩ := packOrd_inj (tick_small h m) (t.label_small a)
+    (tick_small h n) (t.label_small b) v
   exact ⟨(obj_eq h _ _).mp p, (t.labelObj_eq _ _).mp q⟩
 
 theorem inner_ne_bit (e : Event β ρ) (m : StrictCofinalityIndex β) (b : Set.Iio ρ) :

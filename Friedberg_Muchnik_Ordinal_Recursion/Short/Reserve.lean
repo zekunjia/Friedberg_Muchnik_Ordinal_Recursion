@@ -82,7 +82,8 @@ theorem next_injective (e : next h n = next h t) : n = t := by
   · exact le_of_not_gt fun a => (next_gt h n).not_ge (e.le.trans ((next_le h _ _).2 a))
   · exact le_of_not_gt fun a => (next_gt h t).not_ge (e.ge.trans ((next_le h _ _).2 a))
 
-theorem rest_exists (m : StrictCofinalityIndex β) (G k r : Obj β) : ∃ C, Rest h l (obj h m) G k r C := by
+theorem rest_exists (m : StrictCofinalityIndex β) (G k r : Obj β) :
+    ∃ C, Rest h l (obj h m) G k r C := by
   by_cases p : ∃ t, Mem t (obj h m) ∧ Pending h l (obj h m) G t
   · obtain ⟨t, _, q⟩ := p
     obtain ⟨n, _, rfl, _⟩ := (pending_iff h l _ _ _).1 q

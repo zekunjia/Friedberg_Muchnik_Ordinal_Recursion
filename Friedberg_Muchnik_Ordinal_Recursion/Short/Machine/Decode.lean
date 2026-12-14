@@ -85,7 +85,8 @@ def Finish (a b m : StrictCofinalityIndex β) (U V : Obj β) :=
   ∃ n, D.Follows m n ∧ who n = a ∧ birth (D.info n) = obj h b ∧ B.pos n = U ∧ B.neg n = V
 
 noncomputable def run : Run β where
-  ledger := ⟨Cut (projectum β), oneObj h, fun i t x => side (D.info t) = boolObj h i ∧ Mem x (D.responseAt t)⟩
+  ledger := ⟨Cut (projectum β), oneObj h,
+    fun i t x => side (D.info t) = boolObj h i ∧ Mem x (D.responseAt t)⟩
   marker := D.mark
   finish := D.Finish
 

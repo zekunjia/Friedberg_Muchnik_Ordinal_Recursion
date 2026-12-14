@@ -102,7 +102,8 @@ theorem product_iff (h : IsSuccLimit β) (a : A.val = α.toZFSet) :
     obtain ⟨n, rfl⟩ := lt_omega0.mp hi
     have lt := (toZFSet_mem_S h).mp (e.symm ▸ y.property : (α * n).toZFSet ∈ S β)
     obtain ⟨D, t, p, m, q, v⟩ := finite_trace h a n lt
-    exact ⟨mem_toZFSet_iff.mpr ⟨_, hi, g⟩, D, t, p, m, Subtype.ext (q.trans g), Subtype.ext (v.trans e)⟩
+    exact ⟨mem_toZFSet_iff.mpr ⟨_, hi, g⟩, D, t, p, m, Subtype.ext (q.trans g),
+      Subtype.ext (v.trans e)⟩
 
 section
 

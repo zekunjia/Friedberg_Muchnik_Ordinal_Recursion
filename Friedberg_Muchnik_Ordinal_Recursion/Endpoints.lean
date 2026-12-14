@@ -1,5 +1,6 @@
 module
 
+public import Friedberg_Muchnik_Ordinal_Recursion.Reducibility.Reductions
 public import Friedberg_Muchnik_Ordinal_Recursion.Reducibility.Variants
 
 @[expose] public section

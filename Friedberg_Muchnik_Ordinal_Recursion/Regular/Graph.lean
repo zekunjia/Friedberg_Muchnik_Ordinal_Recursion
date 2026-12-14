@@ -72,7 +72,8 @@ theorem packedRecRegular_iff (h : IsSuccLimit β) : PackedRecRegular β ↔ RecR
       (c.at_pair.congr (fun _ => (packedGraph_pair _ _).not))
 
 theorem packed_regular_iff (h : IsSuccLimit β) :
-    PackedRecRegular β ↔ projectumCof β = projectum β := (packedRecRegular_iff h).trans (recRegular_iff h)
+    PackedRecRegular β ↔ projectumCof β = projectum β :=
+  (packedRecRegular_iff h).trans (recRegular_iff h)
 
 end
 end OrdinalRecursion

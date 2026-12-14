@@ -62,7 +62,8 @@ end Base
 structure Run (β : Ordinal.{u}) where
   ledger : Ledger (Obj β) (StrictCofinalityIndex β)
   marker : StrictCofinalityIndex β → StrictCofinalityIndex β
-  finish : StrictCofinalityIndex β → StrictCofinalityIndex β → StrictCofinalityIndex β → Obj β → Obj β → Prop
+  finish : StrictCofinalityIndex β → StrictCofinalityIndex β → StrictCofinalityIndex β →
+    Obj β → Obj β → Prop
 
 namespace Run
 
@@ -71,7 +72,8 @@ variable (B : Base h l) (R : Run β)
 def Index (j a t : StrictCofinalityIndex β) : Prop :=
   ∃ x b U V, R.finish x b t U V ∧ first x = j ∧ second x = a
 
-def Injury (a t : StrictCofinalityIndex β) : Prop := ∃ x b U V, R.finish x b t U V ∧ first x < first a
+def Injury (a t : StrictCofinalityIndex β) : Prop :=
+  ∃ x b U V, R.finish x b t U V ∧ first x < first a
 
 def Survives (a b t : StrictCofinalityIndex β) : Prop :=
   ∀ s, b < s → s < t → ¬ R.Injury a s

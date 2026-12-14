@@ -15,9 +15,11 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d}
-  {G : StrictCofinalityIndex β → Obj β} {y : Block β} {a b : Set.Iio ρ} {r s j m n : StrictCofinalityIndex β}
+  {G : StrictCofinalityIndex β → Obj β} {y : Block β} {a b : Set.Iio ρ}
+  {r s j m n : StrictCofinalityIndex β}
 
-structure Lifetimes (R : Run t d) (G : StrictCofinalityIndex β → Obj β) : Prop extends R.Layout G where
+structure Lifetimes (R : Run t d)
+    (G : StrictCofinalityIndex β → Obj β) : Prop extends R.Layout G where
   visits : ∀ n, (R.step n).visits =
     t.attendance (d.span l n) (obj h n) (d.cut n) (R.step n).opens
   births : ∀ n, (R.step n).births =

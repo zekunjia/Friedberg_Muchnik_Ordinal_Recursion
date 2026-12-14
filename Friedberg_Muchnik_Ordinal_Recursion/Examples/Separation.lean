@@ -68,7 +68,8 @@ theorem minima (v : Constructible.{u}) :
     projectum height.{u} = top ∧ sigmaOneCof height.{u} = ω ∧ projectumCof height.{u} = ω₁ :=
   ⟨projectum_eq, sigmaOneCof_eq, projectumCof_eq v⟩
 
-theorem disagreement_at_height (v : Constructible.{u}) : DisagreementAt limit.{u} (codedTable limit) :=
+theorem disagreement_at_height (v : Constructible.{u}) :
+    DisagreementAt limit.{u} (codedTable limit) :=
   full_support_disagreement height limit (weak_comparison_and_cofinalities v).2
 
 /-- Assume V = L and let `β = ℵ^L_{ω₁} · ω`. There are two β-r.e. subsets of β∗

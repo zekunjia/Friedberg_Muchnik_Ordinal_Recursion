@@ -112,7 +112,8 @@ theorem simple_excludes (y : Simple v Y) (b : Simple v B) (q : Simple v Q)
   have a := simple_field 4 e
   have n := simple_field 5 e
   have r := simple_field 6 e
-  have j := simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd e))))))
+  have j :=
+    simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd (simple_snd e))))))
   have z := Eval.simple_pair q (Eval.simple_pair i (Eval.simple_pair k
     (Eval.simple_pair x (Eval.simple_pair a (Eval.simple_triple n r j)))))
   exact (e.eq z).conj ((t.simple_validFields k x a n r j).conj

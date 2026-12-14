@@ -40,13 +40,18 @@ theorem tag_zero (i : Bool) : tag (β := β) i = zero ↔ i = true := by
     exact zero_empty _ (h ▸ hz : Mem (zero (β := β)) zero)
   · exact iff_of_true rfl rfl
 
+/-- A ticket encodes one proposed action. Slots 0–3 hold the priority number, program
+parameter `e`, side tag and payload `z`. The test input `witness` combines slots 0, 1 and 3.
+Slots 4–7 hold the positive and negative supports and the test and naming witnesses.
+Slots 8–11 hold the address, task, block and splitting witness. -/
 def ticket (n : CofinalityIndex β) (i : Bool) (e z U V w a b t j c : Obj β) :=
   pair (number n) (pair e (pair (tag i) (pair z
     (pair U (pair V (pair w (pair a (pair b (pair t (pair j (pair c zero)))))))))))
 
 theorem ticket_fields (n : CofinalityIndex β) (i : Bool) (e z U V w a b t j c : Obj β) :
     let r := ticket n i e z U V w a b t j c
-    High.field 0 r = number n ∧ High.field 1 r = e ∧ side r = i ∧ witness r = Eval.leftTriple (number n) e z ∧
+    High.field 0 r = number n ∧ High.field 1 r = e ∧ side r = i ∧
+      witness r = Eval.leftTriple (number n) e z ∧
     High.field 4 r = U ∧ High.field 5 r = V ∧ High.field 6 r = w ∧ High.field 7 r = a ∧
       address r = b ∧ task r = t ∧
       block r = j ∧ splitProof r = c ∧ field 2 r = tag i := by

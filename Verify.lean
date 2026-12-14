@@ -29,7 +29,8 @@ run_cmd do
     unless env.header.moduleNames.contains mod do
       throwError "Module missing from the root import: {mod}"
     sources := sources + 1
-  logInfo m!"All {sources} local submodules imported. Checked {checked} declarations from {origins.toList.length} modules. Axioms used: {dependencies.toList}"
+  logInfo m!"All {sources} local submodules imported. Checked {checked} declarations \
+    from {origins.toList.length} modules. Axioms used: {dependencies.toList}"
 
 open OrdinalRecursion
 
@@ -41,7 +42,8 @@ run_cmd do
       ``weak_incomparable_high, ``regularity_and_weak_incomparability,
       ``weak_incomparable_regular, ``packed_regular_iff,
       ``AlephOmega.isAlephL, ``AlephOmega.disagreement_at_height,
-      ``exists_level_with_full_support_disagreement, ``AlephOmegaOne.weak_comparison_and_cofinalities,
+      ``exists_level_with_full_support_disagreement,
+      ``AlephOmegaOne.weak_comparison_and_cofinalities,
       ``AlephOmegaOne.weak_comparison_at_aleph, ``AlephOmegaOne.isAlephL,
       ``AlephOmegaOne.disagreement_at_height, ``AlephOmegaOne.separation] do
     unless (← getConstInfo decl).isTheorem do

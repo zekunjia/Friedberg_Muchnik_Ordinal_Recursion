@@ -97,7 +97,8 @@ theorem listing_native (D : Machine h l E T Rq U) (e : Presentation E) (z G i : 
   have f := (tagged_native h l).apply k m j u
   have g := (Single.prior_native e).apply (.param G) m X
   have r := (raw_native D).apply (.param (Eval.pair i z)) X j u y
-  have first := (bounded_reads h (l.proper h) (args 0) (.param (zeroObj h)) (.param (zeroObj h))).conj
+  have first :=
+    (bounded_reads h (l.proper h) (args 0) (.param (zeroObj h)) (.param (zeroObj h))).conj
     (.eq (args 1) (.param (oneObj h)))
   exact (SigmaOne.matrix first).disj (f.conj (g.conj r)).ex.ex.ex.ex
 
@@ -127,7 +128,8 @@ theorem listed (e : Presentation E) (v : Names h l n G) (bd : Bounds E T n G a)
     have cap := ord.mem_trans ((bd.2.2 m X p).1 r.1) small
     have one : Cut δ (oneObj h) :=
       (cut_point h _).mpr ((mc.isSuccLimit h hw).succ_lt (mc.isSuccLimit h hw).pos)
-    obtain ⟨b, hb, c⟩ := read_inside h lt mc hw (ord.mem_trans r.2.1 cap) (ord.mem_trans r.2.2.1 cap)
+    obtain ⟨b, hb, c⟩ := read_inside h lt mc hw
+      (ord.mem_trans r.2.1 cap) (ord.mem_trans r.2.2.1 cap)
     obtain ⟨d, hd, f⟩ := read_inside h lt mc hw mδ hb
     obtain ⟨k, hk, g⟩ := read_inside h lt mc hw one hd
     exact ⟨k, hk, .inr ⟨m, X, j, u, ⟨d, b, g, f, c⟩, p, r⟩⟩
@@ -154,7 +156,8 @@ theorem cover (D : Machine h l E T Rq U) (e : Presentation E) (s : RegularScale 
 theorem environment (D : Machine h l E T Rq U) (e : Presentation E)
     (s : RegularScale β T) (pg : Programs h Rq Rs V) :
     Environment h l D.Lives (Previous D) :=
-  ⟨D.live_map, previous_native D e, fun z _ _ i v => cover D e s pg v z i, fun _ _ _ _ => previous_below⟩
+  ⟨D.live_map, previous_native D e, fun z _ _ i v => cover D e s pg v z i,
+    fun _ _ _ _ => previous_below⟩
 
 end
 

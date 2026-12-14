@@ -65,7 +65,8 @@ theorem along_total (h : IsSuccLimit β) (hf : NativeMap β (sigmaOneCof β) β 
     fun y e => Subtype.ext ((along_eq h hf hj y).1 e)⟩
 
 def Approx (f : Ordinal.{u} → Ordinal.{u}) (s V : Obj β) : Prop :=
-  Cut (sigmaOneCof β) s ∧ ∃ t G, SuccessorGraph s t ∧ Restricted (sigmaOneCof β) (Along f) t G ∧ V = flatten G
+  Cut (sigmaOneCof β) s ∧ ∃ t G, SuccessorGraph s t ∧
+  Restricted (sigmaOneCof β) (Along f) t G ∧ V = flatten G
 
 theorem approx_native (h : IsSuccLimit β) (hf : NativeMap β (sigmaOneCof β) β f) :
     Native2 (@Mem β) (Approx f) := by

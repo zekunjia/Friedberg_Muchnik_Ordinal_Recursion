@@ -13,14 +13,16 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Run
 
 theorem Metadata.tick_mem (u : R.Metadata) (n m : StrictCofinalityIndex β) :
     Mem (obj h m) (R.step n).bound := u.clock _ _ (obj_cut h m)
 
-theorem Metadata.zero_mem (u : R.Metadata) (n : StrictCofinalityIndex β) : Mem (zeroObj h) (R.step n).bound :=
+theorem Metadata.zero_mem (u : R.Metadata) (n : StrictCofinalityIndex β) :
+    Mem (zeroObj h) (R.step n).bound :=
   u.tick_mem n (start h)
 
 section Guard

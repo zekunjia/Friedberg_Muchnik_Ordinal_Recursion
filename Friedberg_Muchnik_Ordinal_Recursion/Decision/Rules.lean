@@ -143,7 +143,8 @@ end Formulas
 
 variable {A : Obj β → Obj β → Obj β → Prop}
 
-theorem _root_.OrdinalRecursion.RelationOn.row (hc : RelationOn D C H) (he : RowAt H x y) : Mem x D ∧ Mem y C := by
+theorem _root_.OrdinalRecursion.RelationOn.row (hc : RelationOn D C H) (he : RowAt H x y) :
+    Mem x D ∧ Mem y C := by
   obtain ⟨a, ha, b, hb, eq⟩ := hc _ he
   obtain ⟨rfl, rfl⟩ := Eval.pair_eq.mp eq
   exact ⟨ha, hb⟩

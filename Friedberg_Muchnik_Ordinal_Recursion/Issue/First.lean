@@ -58,7 +58,8 @@ theorem native_ticket (n : Native2 Mem E) (hk : Term v x)
     (Eval.simple_quadruple hi.lift.simple hw.lift.simple hm.lift.simple hb.lift.simple)
   exact ((SigmaOne.matrix eq).conj (n.apply hk.lift .last)).ex.congr (by intro w; simp)
 
-theorem event_native (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β) (p : Presentation E) :
+theorem event_native (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β)
+    (p : Presentation E) :
     Native1 Mem (Event h κ E) := by
   have d := @Term.coord (Obj β) 1 0
   have k := (Term.last (v := coords (α := Obj β) 1)).lift.lift.lift.lift.lift
@@ -73,7 +74,8 @@ theorem event_native (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ project
   exact ((SigmaOne.matrix g).conj ((SigmaOne.matrix ok).conj
     (name.conj (SigmaOne.matrix (bounded_boost h l k m C))))).ex.ex.ex.ex.ex.ex
 
-theorem event_family (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β) (p : Presentation E) :
+theorem event_family (h : IsSuccLimit β) (l : CofBelow β) (hk : κ ≤ projectum β)
+    (p : Presentation E) :
     Family h κ (Event h κ E) := by
   refine ⟨event_native h l hk p, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro _ _ ⟨k, C, i, W, m, B, rfl, _, u, f⟩ ⟨a, D, j, X, n, A, rfl, _, v, g⟩ eq

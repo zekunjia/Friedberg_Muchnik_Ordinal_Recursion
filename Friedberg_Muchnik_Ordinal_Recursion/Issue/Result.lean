@@ -53,7 +53,8 @@ theorem check_exists (h : IsSuccLimit β) (l : CofBelow β) (d V : Obj β) :
     ∃ F, Check h l d V F := by
   let E := fun u y => Cut (projectum β) u ∧ Cut (projectum β) y ∧ ReadsPosition d V u y
   have b : Bounded Mem (coords 2) (fun w => E (w 0) (w 1)) :=
-    (Bounded.cut h (projectum_le h) (.coord 0)).conj ((Bounded.cut h (projectum_le h) (.coord 1)).conj
+    (Bounded.cut h (projectum_le h) (.coord 0)).conj
+      ((Bounded.cut h (projectum_le h) (.coord 1)).conj
       (bounded_position h l (.param d) (.param V) (.coord 0) (.coord 1)))
   let p := point h (l.proper h)
   obtain ⟨F, c, m⟩ := internal_relation (E := E) (X := p) (Y := p) b (fun _ _ e => ⟨e.1, e.2.1⟩)

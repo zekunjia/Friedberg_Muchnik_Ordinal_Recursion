@@ -109,7 +109,8 @@ theorem on_iff (n : StrictCofinalityIndex β) (e : Obj β) :
     B.On (obj h n) e ↔ B.Primary n ∧ B.descriptor (who n) = e := by
   rw [B.primary_iff]
   simp only [On, InRange, who_at, left_at, right_at, Enabled, descriptor]
-  rw [show Cut B.plan.length (obj h (first (who n))) ↔ (first (who n)).val < B.plan.length from cut_point h _]
+  rw [show Cut B.plan.length (obj h (first (who n))) ↔
+    (first (who n)).val < B.plan.length from cut_point h _]
   by_cases g : (first (who n)).val < B.plan.length
   · rw [B.plan.yes _ _ _ _ ((snd_le _).trans_lt g)]
     simp only [g, and_true, true_and, and_assoc]
@@ -118,7 +119,8 @@ theorem on_iff (n : StrictCofinalityIndex β) (e : Obj β) :
 theorem off_iff (n : StrictCofinalityIndex β) : B.Off (obj h n) ↔ ¬ B.Primary n := by
   rw [B.primary_iff]
   simp only [Off, InRange, who_at, left_at, right_at, Enabled]
-  rw [show Cut B.plan.length (obj h (first (who n))) ↔ (first (who n)).val < B.plan.length from cut_point h _]
+  rw [show Cut B.plan.length (obj h (first (who n))) ↔
+    (first (who n)).val < B.plan.length from cut_point h _]
   by_cases g : (first (who n)).val < B.plan.length
   · rw [B.plan.no _ _ _ ((snd_le _).trans_lt g)]
     simp only [g, and_true, true_and, not_and_or]

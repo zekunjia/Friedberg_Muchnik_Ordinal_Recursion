@@ -31,7 +31,8 @@ theorem simple_prev (e : Simple v N) : Simple v (fun w => prev h (N w)) := by
     ((a.simple.ball (b.simple.mem e.lift.lift)).conj
       (e.lift.ball ((b.simple.eq a.lift.simple).disj (b.simple.mem a.lift.simple)))))
 
-theorem prev_eq {n m : StrictCofinalityIndex β} (e : next h n = m) : prev h (obj h m) = obj h n := by
+theorem prev_eq {n m : StrictCofinalityIndex β} (e : next h n = m) :
+    prev h (obj h m) = obj h n := by
   have g := (successor_at h n m).mpr e.symm
   apply lookup_eq h g.1 g
   intro z hz s
@@ -53,7 +54,8 @@ theorem reserve_until {n m : StrictCofinalityIndex β} {i : Bool} (a : Slots h l
   have e := a.stages h l
   simp [untilAt, branch, e.2.2.1, prev_eq h e.2.2.2.2]
 
-theorem until_tick (n : StrictCofinalityIndex β) : ∃ j, j ≤ n ∧ untilAt h l (obj h n) = obj h j := by
+theorem until_tick (n : StrictCofinalityIndex β) :
+    ∃ j, j ≤ n ∧ untilAt h l (obj h n) = obj h j := by
   by_cases f : Reserve h l (obj h n)
   · have a : ∃ i, source h l (obj h n) = boolObj h i := by
       rw [source_eq h l f.1]
@@ -69,7 +71,8 @@ variable {h} (d : Displays h) (l : CofBelow β) {x : Obj β} {n m : StrictCofina
 
 noncomputable def span (n : StrictCofinalityIndex β) := window h l (d.cut n)
 
-theorem span_iff (n : StrictCofinalityIndex β) : Mem x (d.span l n) ↔ Cut (max (kappa β) (d.u n.val)) x := by
+theorem span_iff (n : StrictCofinalityIndex β) :
+    Mem x (d.span l n) ↔ Cut (max (kappa β) (d.u n.val)) x := by
   have e : Mem (domain h l) (d.cut n) ↔ kappa β < d.u n.val := cut_point h _
   by_cases a : kappa β < d.u n.val
   · rw [span, window, branch, ite_eq_left (e.2 a), max_eq_right a.le]
@@ -90,7 +93,8 @@ theorem span_width (s : kappa β < theta β) (n : StrictCofinalityIndex β) :
   · exact (cut_point h _).2 ((le_max_right _ _).trans_lt b)
   · exact (cut_point h _).2 ((le_max_left _ _).trans_lt b)
 
-theorem span_small (s : kappa β < theta β) (n : StrictCofinalityIndex β) : Cut (projectum β) (d.span l n) :=
+theorem span_small (s : kappa β < theta β) (n : StrictCofinalityIndex β) :
+    Cut (projectum β) (d.span l n) :=
   slots_small h (d.span_width l s n)
 
 theorem span_mono (p : n ≤ m) (a : Mem x (d.span l n)) : Mem x (d.span l m) :=

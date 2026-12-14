@@ -23,8 +23,10 @@ noncomputable def datum (t : StrictCofinalityIndex β) := fst (D.cmd t)
 noncomputable def responseAt (t : StrictCofinalityIndex β) := response (D.raw t)
 noncomputable def time (t : StrictCofinalityIndex β) := exposed (D.raw t)
 
-theorem hist_ok (t : StrictCofinalityIndex β) : D.Past (obj h t) (D.hist t) := (D.past t).choose_spec.1
-theorem raw_ok (t : StrictCofinalityIndex β) : D.Rec (obj h t) (D.raw t) := (D.rec_all t).choose_spec
+theorem hist_ok (t : StrictCofinalityIndex β) : D.Past (obj h t) (D.hist t) :=
+  (D.past t).choose_spec.1
+theorem raw_ok (t : StrictCofinalityIndex β) : D.Rec (obj h t) (D.raw t) :=
+  (D.rec_all t).choose_spec
 theorem table_ok (t : StrictCofinalityIndex β) :
     View h l D.E (Project h l) (obj h t) (D.hist t) (D.table t) :=
   (D.view (D.hist_ok t)).choose_spec
@@ -46,7 +48,8 @@ theorem prior_eq {t n : StrictCofinalityIndex β} {X : Obj β} :
   exact and_congr_right fun _ =>
     ⟨fun e => D.rec_unique e (D.raw_ok _), fun e => e.symm ▸ D.raw_ok _⟩
 
-theorem row_at {t n : StrictCofinalityIndex β} (a : t < n) : RowAt (D.table n) (obj h t) (D.info t) :=
+theorem row_at {t n : StrictCofinalityIndex β} (a : t < n) :
+    RowAt (D.table n) (obj h t) (D.info t) :=
   ((D.table_ok n).row h l (projection h l) (D.prior_eq.2 ⟨a, rfl⟩) ((obj_mem h _ _).2 a)).2
     (D.info_ok t).2.1
 
@@ -61,7 +64,8 @@ theorem step_ok (t : StrictCofinalityIndex β) : D.M (obj h t) (D.hist t) (D.raw
 theorem shape (t : StrictCofinalityIndex β) :
     D.raw t = Eval.pairTriple (D.cmd t) (D.time t) (D.responseAt t) (snd (D.raw t)) := by
   obtain ⟨_, _, _, _, e, _⟩ := D.sol.shape _ _ _ (D.step_ok t)
-  simp only [cmd, responseAt, response, time, exposed, e, Eval.pairTriple, Eval.triple, fst_pair, snd_pair]
+  simp only [cmd, responseAt, response, time, exposed, e, Eval.pairTriple,
+    Eval.triple, fst_pair, snd_pair]
 
 theorem program (t : StrictCofinalityIndex β) : Program B D.E D.z (obj h t) (D.hist t) (D.cmd t) ∧
     ∀ data, D.cmd t = blank h data → D.responseAt t = zeroObj h := by

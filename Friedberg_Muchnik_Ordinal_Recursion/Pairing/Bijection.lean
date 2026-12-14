@@ -63,7 +63,8 @@ theorem SquareClosed.inverseGraph_isFunc (hc : SquareClosed ρ) :
     obtain ⟨x, hx, y, hy, rfl⟩ := mem_prod.mp hz
     obtain ⟨a, ha, rfl⟩ := mem_toZFSet_iff.mp hx
     obtain ⟨b, hb, rfl⟩ := mem_toZFSet_iff.mp hy
-    refine ⟨(code a b).toZFSet, inverseGraph_iff.mpr (mem_unpairGraph_pair.mpr ⟨hc _ ha _ hb, rfl⟩), ?_⟩
+    refine ⟨(code a b).toZFSet,
+      inverseGraph_iff.mpr (mem_unpairGraph_pair.mpr ⟨hc _ ha _ hb, rfl⟩), ?_⟩
     intro w hw
     obtain ⟨i, hi, rfl, _⟩ := unpairGraph_iff.mp (inverseGraph_iff.mp hw)
     exact congrArg Ordinal.toZFSet (mem_unpairGraph_pair.mp (inverseGraph_iff.mp hw)).2.symm
@@ -73,13 +74,15 @@ theorem cardpair (h : IsSuccLimit β) (hr : MCardinal β ρ) (hw : ω ≤ ρ) :
     IsFunc ρ.toZFSet (ZFSet.prod ρ.toZFSet ρ.toZFSet) (unpairGraph ρ) ∧
     IsFunc (ZFSet.prod ρ.toZFSet ρ.toZFSet) ρ.toZFSet (inverseGraph ρ) ∧
     ∀ x y, ZFSet.pair x y ∈ unpairGraph ρ ↔ ZFSet.pair y x ∈ inverseGraph ρ :=
-  ⟨hr.isSuccLimit h hw, unpair_cardinal h hr hw, unpairGraph_mem_S h hr.1, inverseGraph_mem_S h hr.1,
+  ⟨hr.isSuccLimit h hw, unpair_cardinal h hr hw, unpairGraph_mem_S h hr.1,
+    inverseGraph_mem_S h hr.1,
     unpairGraph_isFunc ρ, (squareClosed_cardinal h hr hw).inverseGraph_isFunc,
     fun _ _ => inverseGraph_iff.symm⟩
 
 noncomputable def SquareClosed.equiv (hc : SquareClosed ρ) :
     Set.Iio ρ ≃ Set.Iio ρ × Set.Iio ρ where
-  toFun i := (⟨(unpair i).1, (fst_le i).trans_lt i.property⟩, ⟨(unpair i).2, (snd_le i).trans_lt i.property⟩)
+  toFun i := (⟨(unpair i).1, (fst_le i).trans_lt i.property⟩,
+    ⟨(unpair i).2, (snd_le i).trans_lt i.property⟩)
   invFun p := ⟨code p.1 p.2, hc _ p.1.property _ p.2.property⟩
   left_inv _ := Subtype.ext (code_unpair _)
   right_inv := by

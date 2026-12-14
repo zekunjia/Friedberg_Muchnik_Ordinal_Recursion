@@ -64,7 +64,8 @@ theorem readSupport_unique (p : d.ReadSupport l t q x) (r : d.ReadSupport l t q 
 theorem triple_support (e : d.ReadTriple l t q a b c) : d.ReadSupport l t q a :=
   ⟨Eval.triple a b c, e, (fst_pair _ _).symm⟩
 
-theorem key_eq (n : StrictCofinalityIndex β) (p : RowAt (d.table n) q k) : d.key l (d.table n) q = k :=
+theorem key_eq (n : StrictCofinalityIndex β) (p : RowAt (d.table n) q k) :
+    d.key l (d.table n) q = k :=
   lookup_eq h (d.cert.domain _ _ ((d.row _ _ _).mp p).2.2) p
     (fun _ _ s => d.stable n n q _ _ s p)
 

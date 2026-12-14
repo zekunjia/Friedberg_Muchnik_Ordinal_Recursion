@@ -110,7 +110,8 @@ theorem Index.unique (s : RegularScale β T) {r' χ' : Obj β}
 theorem Index.facts (s : RegularScale β T) (p : Index h T k b g r χ) :
     Cut (projectumCof β) r ∧ (theta β ≤ projectumCof β → r = zeroObj h) ∧
       (projectumCof β < theta β → Graph (projectumCof β) T r χ) ∧ Above k b g χ ∧
-      ∃ i, ∃ hi : i < projectumCof β, χ = point h ((s.native.maps i hi).trans_le (projectum_le h)) := by
+      ∃ i, ∃ hi : i < projectumCof β,
+        χ = point h ((s.native.maps i hi).trans_le (projectum_le h)) := by
   obtain ⟨j, _, rfl, v, t, c, _⟩ := p
   refine ⟨?_, ?_, ?_, t, ?_⟩
   · by_cases lt : projectumCof β < theta β

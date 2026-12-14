@@ -67,7 +67,8 @@ theorem Sends.datum (s : D.Sends t i r W a) : D.datum t = a := by
   obtain ⟨_, _, e⟩ := s.out
   rw [Machine.datum, e, Eval.quintuple, fst_pair]
 
-theorem Sends.subset (s : D.Sends t i r W a) {x : Obj β} (p : Mem x (D.responseAt t)) : Mem x W := by
+theorem Sends.subset (s : D.Sends t i r W a) {x : Obj β} (p : Mem x (D.responseAt t)) :
+    Mem x W := by
   obtain ⟨_, _, e⟩ := s.out
   exact (D.answer e).subset p
 
@@ -85,8 +86,11 @@ theorem Chosen.fields (c : D.Chosen n b u) :
   · exact ⟨true, g.datum, iff_of_true rfl p⟩
   · exact ⟨false, datum_blank g, iff_of_false Bool.false_ne_true p⟩
 
-macro (name := fmData) "fm_data" : tactic => `(tactic| simp only [visitData, reserveData, idle, blank,
-  visiting, sending, side, smallKey, label, marker, birth, support, packet, Eval.triple, fst_pair, snd_pair])
+/-- Simplify projections of the data recorded for visits, reservations and idle stages. -/
+macro (name := fmData) "fm_data" : tactic => `(tactic|
+  simp only [visitData, reserveData, idle, blank,
+    visiting, sending, side, smallKey, label, marker, birth, support,
+    packet, Eval.triple, fst_pair, snd_pair])
 
 theorem Chosen.read (c : D.Chosen n b u) :
     visiting (D.info n) = oneObj h ∧ label (D.info n) = obj h (who n) ∧

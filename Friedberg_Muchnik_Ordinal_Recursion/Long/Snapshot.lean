@@ -85,7 +85,8 @@ variable (a : SimpleFields v U)
 
 theorem lift (a : SimpleFields v U) : SimpleFields (Bind v) (fun w => U w.1) :=
   ⟨a.src.lift, a.dst.lift, a.primary.lift, a.reserve.lift, a.index.lift, a.column.lift,
-    a.visits.lift, a.births.lift, a.candidates.lift, a.selections.lift, a.assignments.lift, a.closures.lift⟩
+    a.visits.lift, a.births.lift, a.candidates.lift, a.selections.lift,
+    a.assignments.lift, a.closures.lift⟩
 
 include a
 

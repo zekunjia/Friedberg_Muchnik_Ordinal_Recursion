@@ -39,7 +39,7 @@ theorem history_zero (α : Ordinal.{u}) : history α 0 = ∅ := by
   simp [mem_history]
 
 theorem history_succ (α τ : Ordinal.{u}) :
-    history α (τ + 1) = insert (ZFSet.pair τ.toZFSet (α+τ).toZFSet) (history α τ) := by
+    history α (τ + 1) = insert (ZFSet.pair τ.toZFSet (α + τ).toZFSet) (history α τ) := by
   ext
   rw [mem_history, mem_insert_iff, mem_history]
   constructor
@@ -151,8 +151,8 @@ theorem mem_limitCode {T : ZFSet.{u}} :
     mem_singleton, RudExpr.eval_orderedPair, ternary_comp]
   rfl
 
-theorem limitCode_eq (ih : ∀ i < τ, history α i ∈ S (α+τ)) :
-    limitCode.eval ![α.toZFSet, τ.toZFSet, S (α+τ)] = history α τ := by
+theorem limitCode_eq (ih : ∀ i < τ, history α i ∈ S (α + τ)) :
+    limitCode.eval ![α.toZFSet, τ.toZFSet, S (α + τ)] = history α τ := by
   ext
   rw [mem_limitCode, mem_history]
   constructor
@@ -161,9 +161,10 @@ theorem limitCode_eq (ih : ∀ i < τ, history α i ∈ S (α+τ)) :
     rw [replay_iff.mp e, row_history le_rfl]
     exact ⟨j, t, rfl⟩
   · rintro ⟨j, t, rfl⟩
-    exact ⟨_, toZFSet_mem_toZFSet_iff.mpr t, _, ih j t, replay_iff.mpr rfl, by rw [row_history le_rfl]⟩
+    exact ⟨_, toZFSet_mem_toZFSet_iff.mpr t, _, ih j t, replay_iff.mpr rfl,
+      by rw [row_history le_rfl]⟩
 
-theorem history_mem_S (h : IsSuccLimit β) (lt : α+τ < β) :
+theorem history_mem_S (h : IsSuccLimit β) (lt : α + τ < β) :
     history α τ ∈ S β := by
   induction τ using Ordinal.limitRecOn generalizing β with
   | zero => rw [history_zero]; exact empty_mem_S h
@@ -175,7 +176,7 @@ theorem history_mem_S (h : IsSuccLimit β) (lt : α+τ < β) :
       ((toZFSet_mem_S h).mpr ht)) (ih h ht)
   | limit τ l ih =>
     have g := isSuccLimit_add α l
-    have sub : S (α+τ) ∈ S β := by
+    have sub : S (α + τ) ∈ S β := by
       rw [← C_eq_S g]
       exact (C_mem_S h).mpr lt
     rw [← limitCode_eq (fun j hj => ih j hj g ((add_lt_add_iff_left α).mpr hj))]
@@ -190,7 +191,7 @@ def Certificate (x y z g : Obj β) : Prop :=
   g.val = replay x.val g.val y.val ∧ z.val = row x.val g.val y.val
 
 theorem cert_iff {x y z g : Obj β} (hx : x.val = α.toZFSet) (hy : y.val = τ.toZFSet) :
-    Certificate x y z g ↔ g.val = history α τ ∧ z.val = (α+τ).toZFSet := by
+    Certificate x y z g ↔ g.val = history α τ ∧ z.val = (α + τ).toZFSet := by
   rw [Certificate, hx, hy, replay_iff]
   exact and_congr_right fun e => by rw [e, row_history le_rfl]
 
@@ -199,7 +200,7 @@ def Sum (x y z : Obj β) : Prop :=
 
 theorem sum_iff (h : IsSuccLimit β) {x y z : Obj β} :
     Sum x y z ↔ ∃ α < β, ∃ τ < β,
-      x.val = α.toZFSet ∧ y.val = τ.toZFSet ∧ z.val = (α+τ).toZFSet := by
+      x.val = α.toZFSet ∧ y.val = τ.toZFSet ∧ z.val = (α + τ).toZFSet := by
   constructor
   · rintro ⟨m, p, g, v⟩
     obtain ⟨i, hi, e⟩ := mem_toZFSet_iff.mp m

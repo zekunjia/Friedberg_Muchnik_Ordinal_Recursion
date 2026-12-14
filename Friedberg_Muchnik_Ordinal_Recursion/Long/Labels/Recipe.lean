@@ -56,7 +56,8 @@ theorem recipe_test (p : Presentation E) (scale : RegularScale β T)
   have c := past_strict t p hn hh hs hg
   have f := fresh_source env hz hn hh hw
   have g := t.big_strict d env scale hz.simple hd.simple hs.simple hb.simple
-  have u := Eval.simple_pair hd.simple (Eval.simple_triple hz.simple hh.simple (simple_target h l hn.simple))
+  have u := Eval.simple_pair hd.simple
+    (Eval.simple_triple hz.simple hh.simple (simple_target h l hn.simple))
   have v' := Support.verified_strict d l env u hs.simple hy.simple
   have w := t.simple_initialInput hn.simple hc.simple hd.simple hg.simple hw.simple hb.simple
   have j := t.computed_test d e w hm.simple

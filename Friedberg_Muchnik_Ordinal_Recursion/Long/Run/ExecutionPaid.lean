@@ -117,8 +117,10 @@ theorem default_request (u : R.Metadata) (f : R.Dynamics) (bnd : R.Connections)
     simpa [input, Labels.defaultSet, Labels.area, t.region_one, branch, Eval.tag_eq, m,
       v.1.marked f m, Schedule.obj, Schedule.start, zeroObj] using done
   · have done := p.finish (k := Eval.tag h 4) u f bnd scale
-      ⟨my, mb, mq, my, .inr ⟨rfl, .inr (.inr (.inr ⟨rfl, m, v.2⟩))⟩⟩ (v.1.stop_src u).symm (.inr rfl)
-    simpa only [input, Labels.defaultSet, branch, m, ↓reduceIte, v.1.lookup f, bnd.column c v] using done
+      ⟨my, mb, mq, my, .inr ⟨rfl, .inr (.inr (.inr ⟨rfl, m, v.2⟩))⟩⟩
+      (v.1.stop_src u).symm (.inr rfl)
+    simpa only [input, Labels.defaultSet, branch, m, ↓reduceIte, v.1.lookup f,
+      bnd.column c v] using done
 
 end Execution
 

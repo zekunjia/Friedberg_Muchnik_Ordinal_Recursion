@@ -14,7 +14,8 @@ variable {h l} {B : Base h l} (D : Machine B)
 
 variable {m n t a b : StrictCofinalityIndex β} {u U V : Obj β}
 
-theorem damage (a t : StrictCofinalityIndex β) : Damages h l (obj h a) (D.info t) ↔ D.run.Injury a t := by
+theorem damage (a t : StrictCofinalityIndex β) :
+    Damages h l (obj h a) (D.info t) ↔ D.run.Injury a t := by
   constructor
   · rintro ⟨p, e⟩
     obtain ⟨n, f⟩ := (D.tags t).2.2.2.mp p

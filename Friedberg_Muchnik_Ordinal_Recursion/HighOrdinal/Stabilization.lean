@@ -21,7 +21,8 @@ theorem bound_graph (hp : Checked p) (b : CofinalityIndex β) (f : Ordinal.{u} �
     (h : ∀ i < b, ∃ N, Least hp i N ∧ f i.val = N.val) :
     StrictGraph (@Mem β) (Graph b.val f) := by
   let _ : Nonempty (Obj β) := ⟨zero⟩
-  have cut := Bounded.cut limit (b.property.le.trans (sigmaOneCof_le limit)) (@Term.coord (Obj β) 2 0)
+  have cut := Bounded.cut limit (b.property.le.trans (sigmaOneCof_le limit))
+    (@Term.coord (Obj β) 2 0)
   refine ((SigmaOne.strict (.matrix cut)).conj (bound_strict hp)).congr ?_
   intro w
   constructor
@@ -56,7 +57,8 @@ theorem lower_stable (hp : Checked p) (b : CofinalityIndex β) (hb : b.val < kap
     refine ⟨_, (least i hi).choose_spec, ?_⟩
     exact dite_eq_left (show i.val < b.val from hi)
   have z : StrictMap β b.val (sigmaOneCof β) f := by
-    refine ⟨b.property.le.trans (sigmaOneCof_le limit), sigmaOneCof_le limit, ?_, bound_graph hp b f h⟩
+    refine ⟨b.property.le.trans (sigmaOneCof_le limit), sigmaOneCof_le limit,
+      ?_, bound_graph hp b f h⟩
     intro j hj
     let i : CofinalityIndex β := ⟨j, hj.trans b.property⟩
     obtain ⟨N, _, fe⟩ := h i hj

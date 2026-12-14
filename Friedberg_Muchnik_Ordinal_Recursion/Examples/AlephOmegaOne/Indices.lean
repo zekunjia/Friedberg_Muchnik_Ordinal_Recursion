@@ -17,7 +17,8 @@ variable {β α : Ordinal.{u}}
 theorem witness (v : Constructible.{u}) (h : IsSuccLimit β) (lt : top < β)
     (ha : α < ω₁) :
     ∃ G, Mem G (space h lt) ∧ OrderWitness h lt
-      (point h (ha.trans (omega_one_lt_top.trans lt))) (point h ((cut_lt_top.mpr ha).trans lt)) G := by
+      (point h (ha.trans (omega_one_lt_top.trans lt)))
+      (point h ((cut_lt_top.mpr ha).trans lt)) G := by
   obtain ⟨G, m, g⟩ := tables v h lt (ha.trans omega_one_lt_top) (cut_lt_top.mpr ha)
     (f := cut) (fun _ hi => cut_lt_cut.mpr hi)
   have read (i a : Obj β) : RowAt G i a ↔ Graph α cut i a := by
@@ -48,7 +49,8 @@ theorem witness (v : Constructible.{u}) (h : IsSuccLimit β) (lt : top < β)
   · intro i _ j _ a _ b _ r s
     obtain ⟨k, _, ei, ea⟩ := (read i a).mp r
     obtain ⟨t, _, ej, eb⟩ := (read j b).mp s
-    rw [Mem, Mem, ← ei, ← ej, ← ea, ← eb, toZFSet_mem_toZFSet_iff, toZFSet_mem_toZFSet_iff, cut_lt_cut]
+    rw [Mem, Mem, ← ei, ← ej, ← ea, ← eb, toZFSet_mem_toZFSet_iff,
+      toZFSet_mem_toZFSet_iff, cut_lt_cut]
 
 def Index (h : IsSuccLimit β) (lt : top < β) (x y : Obj β) : Prop :=
   Cut ω₁ x ∧ InfiniteCard h lt y ∧ ∃ G, Mem G (space h lt) ∧ OrderWitness h lt x y G

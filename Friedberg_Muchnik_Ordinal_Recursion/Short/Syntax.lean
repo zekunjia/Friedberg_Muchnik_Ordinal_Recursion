@@ -34,6 +34,7 @@ theorem up1 (x : Term v a) : Term (Bind (v)) (fun w => a w.1) := x.lift
 
 theorem up2 (x : Term v a) : Term (Bind (Bind (v))) (fun w => a w.1.1) := x.lift.lift
 
+/-- Apply one formation rule for a term or bounded formula, or use a hypothesis. -/
 macro (name := fmAtom) "fm_atom" : tactic => `(tactic|
   with_reducible first
   | assumption
@@ -57,6 +58,7 @@ macro (name := fmAtom) "fm_atom" : tactic => `(tactic|
   | apply Simple.mem
   | apply Simple.eq)
 
+/-- Apply `fm_atom` repeatedly to the resulting subgoals. -/
 macro (name := fmBound) "fm_bound" : tactic => `(tactic| repeat' fm_atom)
 
 theorem packet_simple {c d e f g i : Γ → Obj β}

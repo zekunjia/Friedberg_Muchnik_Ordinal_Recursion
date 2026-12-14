@@ -35,7 +35,8 @@ theorem charge_native (D : Machine h l E T Rq U) (pg : Programs h Rq Rs V)
   have Y := (Term.last (v := (Bind (coords (α := Obj β) 4))))
   have rs := pg.restraint.apply (.param B) k (.param r) (.param i) X
   have live := D.live_map.native.apply (.param z) (.param i) t Y
-  have idx := Simple.index h l (((Term.param W).simple.meet X.simple).meet Y.simple) y.simple v.simple
+  have idx :=
+    Simple.index h l (((Term.param W).simple.meet X.simple).meet Y.simple) y.simple v.simple
   have ov := (rs.conj (live.conj (SigmaOne.matrix idx))).ex.ex
   have showX := pg.display.apply (.param B) (args 0).lift .last
   have val := Simple.index h l (Term.last.simple.meet (Term.param (point h (l.proper h))).simple)

@@ -32,7 +32,8 @@ theorem simple_tail (hu : Term v W) (hr : Term v r) :
 noncomputable def testRow (r : Obj β) :=
   slice h l (kappa_lt_projectum h l).le (projectumObj h l) r
 
-theorem testRow_eq (B : Base h l) (t : StrictCofinalityIndex β) : testRow h l (obj h t) = B.row t := by
+theorem testRow_eq (B : Base h l) (t : StrictCofinalityIndex β) :
+    testRow h l (obj h t) = B.row t := by
   apply obj_ext
   intro x
   rw [testRow, mem_slice, B.read]

@@ -17,7 +17,8 @@ variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
     {L : ObjRel4 β} {O : ObjRel4 β} {P : ObjRel4 β}
     {z : Obj β} {M : ObjRel3 β} {J : ObjRel3 β} {raw : StrictCofinalityIndex β → Obj β}
 
-structure Proposals (R : Run t d) (G S : StrictCofinalityIndex β → Obj β) (e : Evaluator h) : Prop where
+structure Proposals (R : Run t d) (G S : StrictCofinalityIndex β → Obj β)
+    (e : Evaluator h) : Prop where
   life : R.Lifetimes G
   pass : ∀ n i q U V w, (R.step n).dst = boolObj h i → Mem q (R.step n).bound →
     d.ReadTriple l (d.table n) q U V w → (Mem q (S n) ↔ R.ledger.Pass Mem i n U V)
@@ -36,7 +37,8 @@ theorem bounds (n : StrictCofinalityIndex β) (y b q : Obj β) (v : (R.step n).C
   obtain ⟨a, b, c, _⟩ := (p.tried n _ _ _).mp v
   exact ⟨a, b, c⟩
 
-theorem candidate_label (n : StrictCofinalityIndex β) (y b q : Obj β) (v : (R.step n).Candidate y b q) :
+theorem candidate_label (n : StrictCofinalityIndex β) (y b q : Obj β)
+    (v : (R.step n).Candidate y b q) :
     Cut ρ b := by
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, ⟨_, _, _, _, s⟩, _⟩ := (p.tried n _ _ _).mp v
   exact s.2.1
@@ -54,7 +56,8 @@ theorem proposal (v : R.Candidate c) :
   have read : d.ReadTriple l (d.table c.start) (blockObj h c.q) c.pos c.neg w :=
     (d.read_iff l _ _ _).mpr g
   have pass := (p.pass _ _ _ _ _ _ (v.start_dst a) q read).mpr v.2
-  refine (p.tried _ _ _ _).mpr ⟨y, b, q, v.visit, free, pass, _, t.code d c.block c.label, c.pos, c.neg, w,
+  refine (p.tried _ _ _ _).mpr ⟨y, b, q, v.visit, free, pass, _,
+    t.code d c.block c.label, c.pos, c.neg, w,
     t.argument_iff.mpr ⟨v.valid, v.start_src a, rfl⟩, ?_, ?_, ?_⟩
   · rw [a.table]
     exact (d.read_iff l _ _ _).mpr ready.2
@@ -68,7 +71,8 @@ theorem candidate (n : StrictCofinalityIndex β) (y : Block β) (b : Set.Iio ρ)
     ∃ r m U V, R.Candidate ⟨y, b, r, n, m, q, U, V⟩ := by
   constructor
   · intro v
-    obtain ⟨my, mb, mq, visit, free, passed, x, c, U, V, w, arg, read, g, m⟩ := (p.tried _ _ _ _).mp v
+    obtain ⟨my, mb, mq, visit, free, passed, x, c, U, V, w, arg, read, g, m⟩ :=
+      (p.tried _ _ _ _).mp v
     have visit' : R.Visit y b n := visit
     obtain ⟨valid, _, pri, side, lt⟩ := (p.life.visit_iff a).mp visit'
     have slot : Slots h l (t.source y b) n (next h n) := (slots_iff h l).mpr ⟨pri, side, rfl⟩

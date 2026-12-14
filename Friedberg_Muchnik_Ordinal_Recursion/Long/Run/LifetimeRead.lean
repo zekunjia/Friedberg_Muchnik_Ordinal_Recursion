@@ -15,7 +15,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d}
-  {G : StrictCofinalityIndex β → Obj β} {y : Block β} {a b : Set.Iio ρ} {r s j m n : StrictCofinalityIndex β}
+  {G : StrictCofinalityIndex β → Obj β} {y : Block β} {a b : Set.Iio ρ}
+  {r s j m n : StrictCofinalityIndex β}
 
 namespace Lifetimes
 

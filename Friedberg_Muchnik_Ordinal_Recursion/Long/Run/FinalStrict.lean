@@ -13,7 +13,8 @@ universe u
 
 variable {β ρ : Ordinal.{u}} {h : IsSuccLimit β} {l : CofBelow β}
   {t : Labels h l ρ} {d : Displays h} {R : Run t d} {A : Bool → Obj β → Prop}
-  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β} {c : Offer β ρ} {e : Event β ρ}
+  {x y q : Block β} {a b : Set.Iio ρ} {n m r s : StrictCofinalityIndex β}
+  {c : Offer β ρ} {e : Event β ρ}
 
 namespace Run
 
@@ -78,7 +79,8 @@ theorem Metadata.strict_route (u : R.Metadata) : StrictGraph Mem R.Route := by
   have b := (Term.last (v := Bind v)).lift.lift.lift.simple
   have q := (Term.last (v := Bind (Bind v))).lift.lift.simple
   exact (u.scan (v := Bind (Bind (Bind v))) (fun w m s j =>
-    w.1.1.1 0 = Eval.pair m (Eval.triple w.1.1.2 w.1.2 w.2) ∧ t.Sent s j w.1.1.2 w.1.2 w.2 (w.1.1.1 1))
+    w.1.1.1 0 = Eval.pair m (Eval.triple w.1.1.2 w.1.2 w.2) ∧
+      t.Sent s j w.1.1.2 w.1.2 w.2 (w.1.1.1 1))
     (((x 0).lift.lift.lift.lift.lift.simple.eq
       (Eval.simple_pair Term.last.lift.simple (Eval.simple_triple y b q))).conj
       (t.bounded_sent (Input.simple_unpack (High.simple_fst Term.last.simple))

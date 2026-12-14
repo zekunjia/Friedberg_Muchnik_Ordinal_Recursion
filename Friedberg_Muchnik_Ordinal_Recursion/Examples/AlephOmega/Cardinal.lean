@@ -41,7 +41,8 @@ theorem raised_internal (h : IsSuccLimit β) (l : IsSuccLimit γ) (lt : γ < β)
   · rintro ⟨a, b, ax, by', i, hi, ia, fb⟩
     exact ⟨i, hi, ia.trans ax, fb.trans by'⟩
   · rintro ⟨i, hi, ix, fy⟩
-    exact ⟨point l (hi.trans_le n.dom), point l ((n.maps i hi).trans_le n.cod), ix, fy, i, hi, rfl, rfl⟩
+    exact ⟨point l (hi.trans_le n.dom), point l ((n.maps i hi).trans_le n.cod),
+      ix, fy, i, hi, rfl, rfl⟩
 
 theorem LCardinal.le_projectum (r : LCardinal ρ) (h : IsSuccLimit β) (le : ρ ≤ β) :
     ρ ≤ projectum β := by

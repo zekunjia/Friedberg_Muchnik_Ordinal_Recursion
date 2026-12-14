@@ -46,7 +46,8 @@ def Event (j t : StrictCofinalityIndex β) : Prop := RowAt F (obj h t) (obj h j)
 
 def Later (j t v : StrictCofinalityIndex β) : Prop := t < v ∧ ∃ i, i < j ∧ Event h F i v
 
-def NextAt (j t v : StrictCofinalityIndex β) : Prop := Later h F j t v ∧ ¬∃ u, u < v ∧ Later h F j t u
+def NextAt (j t v : StrictCofinalityIndex β) : Prop :=
+  Later h F j t v ∧ ¬∃ u, u < v ∧ Later h F j t u
 
 def Value (j t y : StrictCofinalityIndex β) : Prop :=
   RowAt H (obj h j) (obj h ((stageClock h l).pair t y))
