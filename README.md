@@ -1,6 +1,6 @@
 # Strong and weak reducibility in ordinal recursion theory
 
-For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable subsets of $`S_\beta`$ such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem]. A paper presenting these results and their proofs is in preparation.
+For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable subsets of $`S_\beta`$ such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem].
 
 The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg57][friedberg], [Muchnik56][muchnik]). The ordinal analogue depends on which reducibility one uses.
 
@@ -40,6 +40,8 @@ All Lean declarations below are in the namespace `OrdinalRecursion`.
 | If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, there are two $`\beta`$-r.e. subsets of $`\beta^\ast`$, each containing $`0`$ and omitting $`1`$, such that every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) $`(P,\varnothing)`$ with $`P\in S_\beta`$, $`P\subseteq\beta^\ast`$ and $`\mathrm{otp}(P)=\beta^\ast`$. This holds whether or not the cofinalities are equal. | `exists_full_support_disagreement` |
 
 The second theorem covers the case where both cofinalities are strictly below $`\beta^\ast`$. Otherwise, either $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$ or $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$, since $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\le\beta^\ast`$ (`projectumCof_le`). In each of these cases the weak incomparability results below give strong incomparability.
+
+A paper presenting these two main theorems and their proofs is in preparation.
 
 ### Lean proofs of known results
 
