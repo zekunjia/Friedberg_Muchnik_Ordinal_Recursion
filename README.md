@@ -41,7 +41,7 @@ All Lean declarations below are in the namespace `OrdinalRecursion`.
 
 The second theorem covers the case where both cofinalities are strictly below $`\beta^\ast`$. Otherwise, either $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$ or $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$, since $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\le\beta^\ast`$ (`projectumCof_le`). In each of these cases the weak incomparability results below give strong incomparability.
 
-A paper presenting these two main theorems and their proofs is in preparation.
+A paper presenting these results and their proofs is in preparation.
 
 ### Lean proofs of known results
 
