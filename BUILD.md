@@ -30,6 +30,21 @@ open OrdinalRecursion
 #check AlephOmegaOne.minima
 #check AlephOmegaOne.compare
 #check AlephOmegaOne.separation
+#check Splitting.complete_degree_splits
+#check Splitting.split_above_half_jump
+#check Splitting.degree_splitting_iff
+#check Splitting.diagonal_splitting_of_collection
+#check Splitting.diagonal_partitions_above_half_jump
+#check Splitting.diagonal_split_iff
+#check Splitting.diagonal_split_above_half_jump
+#check Splitting.regular_splitting_iff
+#check Splitting.Numerical.degree_range
+#check Splitting.Numerical.above_half
+#check Splitting.Friedman.diagonal_split
+#check Splitting.Friedman.intermediate
+#check Splitting.Friedman.three_partitions
+#check Splitting.full_split_iff
+#check Splitting.realization_iff
 ```
 
 Let `β` be a nonzero limit ordinal. For `γ ≤ β`, `recCof_isLeast` shows that allowing cofinal Σ₁ maps into `γ` with domains up to `β` gives the same least domain as restricting to domains up to `γ`. The identity on `γ` witnesses the bound. For `γ < β` its graph is defined by `x = y ∧ x ∈ γ` with parameter `γ`. For `γ = β` it is equality restricted to the ordinals of `S_β`.
@@ -67,6 +82,27 @@ Start with [Results](Friedberg_Muchnik_Ordinal_Recursion/Results.lean). The case
 - **Recursively regular projectum.** When `projectumCof β = projectum β`, [Regular/Subset](Friedberg_Muchnik_Ordinal_Recursion/Regular/Subset.lean) obtains two weakly incomparable subsets of `projectum β`.
   For `sigmaOneCof β < projectum β`, the proof starts with `Regular.Setting` in [Regular/Actions](Friedberg_Muchnik_Ordinal_Recursion/Regular/Actions.lean) and concludes in [Regular/Solution](Friedberg_Muchnik_Ordinal_Recursion/Regular/Solution.lean).
   For `sigmaOneCof β = projectum β` and `projectum β < sigmaOneCof β`, see [EqualCase/Solution](Friedberg_Muchnik_Ordinal_Recursion/EqualCase/Solution.lean) and [OrdinalSubset/Solution](Friedberg_Muchnik_Ordinal_Recursion/OrdinalSubset/Solution.lean), respectively.
+
+## Splitting
+
+Start with [SacksSplitting](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean) for the complete degree and the criterion for partitioning the diagonal. [Criteria](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) defines `DegreeSplit` and `FullSplit`. In [Partition](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Partition.lean), `Partition A X` includes enumerability of both parts.
+
+The following modules are in [Splitting](Friedberg_Muchnik_Ordinal_Recursion/Splitting/).
+
+| Topic | Modules |
+| --- | --- |
+| Universal diagonal, degree join and half-jump | `Diagonal`, `Join`, `HalfJump`, `Degrees` |
+| Regular representatives and splitting under Σ₁-Collection | `Representative`, `RegularSplitting`, `Cover` |
+| Partitions with prescribed degrees | `PartitionBound`, `Prescribed`, `Modify` |
+| Tests for splitting a specified set | `Permissions`, `Criteria`, `Deletion`, `FamilyDegrees` |
+| The constructible cardinals and cofinalities at the Friedman ordinal | `FriedmanOrdinal`, `FriedmanCalibration` |
+| Short supports and enumerations | `SupportEnumeration`, `ShortGraphs`, `SmallEnumeration` |
+| Splitting when Σ₁-cofinality is less than the projectum | `LowPriority`, `LowLong`, `SacksSplitting` |
+| Splitting when the projectum is at most Σ₁-cofinality and Σ₁-cofinality is less than β | `ProjectumOmega`, `ReportJoint`, `LongSplitting` |
+| Prediction and transfinite recursion | `Prediction`, `Transfinite`, `PartialRun`, `SmallRecursion` |
+| The strong degrees above the half-jump at projectum and cofinality ω | `NumericalRange`, `RelativeSplitting`, `NumericalSplitting` |
+| Matrices, splitting and join-irreducibility at the Friedman ordinal | `FriedmanRealization`, `FriedmanVerification`, `BalanceComplete`, `FriedmanSplitting` |
+| Partitions, permitted colors and levels | `LowPrescribed`, `ThreePartitions`, `LevelRowDecode`, `LevelSplitting` |
 
 ## Additional checks
 

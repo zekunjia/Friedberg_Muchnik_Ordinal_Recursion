@@ -80,6 +80,51 @@ The declaration `exists_pair_for_all_evaluators` gives the same conclusion simul
 
 **Significance.** Strong incomparability alone allows the witnessing question to involve both positive and negative information about $`A_i`$. Under the two strict inequalities $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, it suffices to ask “Is $`P\subseteq A_i`$?” for sets $`P`$ of order type exactly $`\beta^\ast`$. Even on these questions, no proposed reduction is always correct, although it may use both membership and nonmembership information about the oracle $`A_{1-i}`$.
 
+## Splitting strong degrees
+
+Write $`A\equiv_\beta B`$ for mutual strong reducibility. A strong degree is an equivalence class under $`\equiv_\beta`$. Its zero degree is the degree of $`\varnothing`$. The join is represented by
+$`A\oplus B=(\{0\}\times A)\cup(\{1\}\times B)`$.
+For an index $`i=\langle e,t\rangle`$, its section consists of the $`y`$ for which the universal evaluator accepts $`\langle t,y\rangle`$ at code $`e`$. Other indices have empty sections. The [universal diagonal](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean) $`K`$ consists of the indices that belong to their own sections. Every $`\beta`$-r.e. set is strongly reducible to $`K`$.
+
+A **strict splitting** of the degree of $`A`$ consists of two $`\beta`$-r.e. sets $`X_0,X_1`$ such that
+
+```math
+X_0<_\beta A,\qquad X_1<_\beta A,\qquad A\equiv_\beta X_0\oplus X_1.
+```
+
+A **full strict split** additionally requires $`A=X_0\sqcup X_1`$. This extra condition can depend on the representative of the degree. A set $`A`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. It is **$`\beta`$-recursive** if both it and its complement in $`S_\beta`$ are $`\beta`$-r.e.
+
+**The complete strong degree splits strictly at every nonzero limit ordinal** ([`complete_degree_splits`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean)). Requiring the two sets to partition $`K`$ changes the answer. A full strict split of $`K`$ exists exactly when
+
+```math
+\mathrm{cf}_{\Sigma_1}(\beta)<\beta\quad\text{or}\quad\beta^\ast=\beta.
+```
+
+If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, every finite cover of $`K`$ by subsets of $`K`$ has a member that strongly computes $`K`$. A different representative of the complete degree still has a full strict split.
+
+| Result | Declaration in [`OrdinalRecursion.Splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/) |
+| --- | --- |
+| The criterion for a full strict split of $`K`$ | [`diagonal_split_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean) |
+| The finite cover obstruction and the alternative representative | [`diagonal_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean), [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$, every nonzero $`\beta`$-r.e. strong degree splits strictly. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
+| Under the same hypothesis, a regular $`\beta`$-r.e. set has a full strict split exactly when it is nonrecursive. If $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_splitting_iff` and `full_projectum_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
+| At every nonzero limit $`\beta`$, conditions on the permitted colors characterize when a specified $`\beta`$-r.e. set admits a full strict split or a partition realizing two specified degrees. The permissions may overlap. | [`full_split_iff` and `realization_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) |
+
+### Splitting above the half-jump
+
+When $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, there is a $`\beta`$-recursive set $`D`$ with $`K\le_{w\beta}D`$ and $`\varnothing<_\beta D<_\beta K`$. Its strong degree, the **half-jump**, is the greatest strong degree of a $`\beta`$-recursive set (`exists_half_jump`).
+
+Under this same cofinality hypothesis, $`K`$ has a full strict split with **both parts strictly above the half-jump** ([`diagonal_split_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean)). The proof first constructs two strictly smaller degrees with complete join and then realizes them on disjoint parts of $`K`$.
+
+Given any two $`\beta`$-r.e. sets $`Y_0,Y_1`$ with $`D\le_\beta Y_i`$, the diagonal has a $`\beta`$-r.e. partition $`K=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$. This partition recovers $`K`$, meaning $`K\le_\beta X_0\oplus X_1`$, exactly when $`Y_0\oplus Y_1\equiv_\beta K`$ (`diagonal_partitions_above_half_jump`). In particular, taking both prescribed degrees equal to the half-jump yields a partition that fails to recover $`K`$.
+
+Two cases illustrate the difference between splitting the complete degree and splitting **every** enumerable degree above the half-jump.
+
+- If $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$, every $`\beta`$-r.e. strong degree strictly above the half-jump splits into two strictly smaller $`\beta`$-r.e. strong degrees, both strictly above the half-jump. Both factors have representatives contained in $`\omega`$ ([`Numerical.above_half`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalSplitting.lean)). In fact the interval from the half-jump to the complete degree is order-isomorphic to the Turing degrees of sets computably enumerable in $`R'`$ and computing $`R'`$, for a $`\beta`$-recursive oracle $`R\subseteq\omega`$. The half-jump corresponds to $`R'`$ and the complete degree to $`R''`$ ([`Numerical.degree_range`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
+- At $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$, the diagonal has a full strict split with both parts strictly above the half-jump. Yet there is an enumerable strong degree $`\mathbf{x}`$ strictly between the half-jump and the complete degree such that $`\mathbf{x}=\mathbf{y}\vee\mathbf{z}`$ implies $`\mathbf{x}=\mathbf{y}`$ or $`\mathbf{x}=\mathbf{z}`$ for **all** enumerable strong degrees $`\mathbf{y},\mathbf{z}`$. Neither factor is required to compute the half-jump. Both cardinals are computed in $`L`$. These proofs require no assumption of $`V=L`$ ([`Friedman.diagonal_split` and `Friedman.intermediate`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean)).
+
+At this same ordinal, there is also a degree strictly between the half-jump and the complete degree with three representatives having different partition properties. Every enumerable partition of the first has comparable parts. The second admits an enumerable partition into incomparable parts whose join is strictly below the original degree, but admits no full strict split. The third admits a full strict split. In the two exhibited partitions both parts are strictly above the half-jump ([`Friedman.three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean)).
+
 ## Examples
 
 Here $`\aleph^L_\eta`$ is the infinite cardinal of index $`\eta`$ in the constructible universe, starting with $`\aleph^L_0=\omega`$. In the second example, $`\omega_1`$ is the first uncountable ordinal, which equals $`\omega_1^L`$ under $`V=L`$. Multiplication is ordinal multiplication.
