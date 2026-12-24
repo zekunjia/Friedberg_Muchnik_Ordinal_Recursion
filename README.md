@@ -28,9 +28,9 @@ On the same page Friedman credits Harrington with the case $`\mathrm{cf}_{\Sigma
 
 Post’s problem as stated in [Fri80, p. 30][post] and [CF99, §II][reductions] asks for **weakly** incomparable $`\beta`$-r.e. sets. Strong reducibility implies weak reducibility (`Strong.weak`), so weak incomparability implies strong incomparability. The [second example](#examples) shows that the converse fails under $`V=L`$.
 
-## Main results
+## Main results on incomparability
 
-All Lean declarations below are in the namespace `OrdinalRecursion`.
+All Lean declarations in this section are in the namespace `OrdinalRecursion`.
 
 ### New results
 
@@ -80,94 +80,141 @@ The declaration `exists_pair_for_all_evaluators` gives the same conclusion simul
 
 **Significance.** Strong incomparability alone allows the witnessing question to involve both positive and negative information about $`A_i`$. Under the two strict inequalities $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, it suffices to ask “Is $`P\subseteq A_i`$?” for sets $`P`$ of order type exactly $`\beta^\ast`$. Even on these questions, no proposed reduction is always correct, although it may use both membership and nonmembership information about the oracle $`A_{1-i}`$.
 
-## Splitting strong degrees
+## Main results on splitting strong degrees
 
-Write $`A\equiv_\beta B`$ for mutual strong reducibility. A strong degree is an equivalence class under $`\equiv_\beta`$. Its zero degree is the degree of $`\varnothing`$. The join is represented by
-$`A\oplus B=(\{0\}\times A)\cup(\{1\}\times B)`$.
-For an index $`i=\langle e,t\rangle`$, its section consists of the $`y`$ for which the universal evaluator accepts $`\langle t,y\rangle`$ at code $`e`$. Other indices have empty sections. The [universal diagonal](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean) $`K`$ consists of the indices that belong to their own sections. Every $`\beta`$-r.e. set is strongly reducible to $`K`$.
+Fix a nonzero limit ordinal $`\beta`$. In this section, degrees are strong degrees of $`\beta`$-r.e. sets. The Lean declarations are in the namespace [`OrdinalRecursion.Splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/).
 
-A **nontrivial splitting** of a $`\beta`$-r.e. strong degree $`\mathbf{a}`$ is an equality $`\mathbf{a}=\mathbf{a}_0\vee\mathbf{a}_1`$ with $`\mathbf{a}_0,\mathbf{a}_1`$ both $`\beta`$-r.e. strong degrees strictly below $`\mathbf{a}`$. A degree admitting such a splitting is **join-reducible**. The two factors must be incomparable, since otherwise their join would equal the larger one.
+Write $`A\equiv_\beta B`$ for mutual [strong reducibility](#notation-and-definitions) and $`A\lt_\beta B`$ for $`A\le_\beta B`$ and $`B\nleq_\beta A`$. Write $`\deg_\beta A`$ for the degree of $`A`$ and $`\mathbf{0}`$ for the degree of $`\varnothing`$. The join $`\deg_\beta A\vee\deg_\beta B`$ is the degree of $`A\oplus B=(\{0\}\times A)\cup(\{1\}\times B)`$ ([`join_le_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Join.lean#L99)).
 
-For a set $`A\subseteq S_\beta`$, two $`\beta`$-r.e. sets $`X_0,X_1`$ give a nontrivial splitting of its degree exactly when
+A **nontrivial splitting** of a degree $`\mathbf{a}`$ is an equality $`\mathbf{a}=\mathbf{a}_0\vee\mathbf{a}_1`$ with $`\mathbf{a}_i\lt\mathbf{a}`$ for $`i=0,1`$. A degree admitting such a splitting is **join-reducible**. The two factors are incomparable, since otherwise their join would equal the larger one.
+
+An **enumerable partition** of $`A`$ is a disjoint union $`A=X_0\sqcup X_1`$ into two $`\beta`$-r.e. sets. It **realizes a nontrivial splitting** of $`\deg_\beta A`$ if
 
 ```math
 X_0<_\beta A,\qquad X_1<_\beta A,\qquad A\equiv_\beta X_0\oplus X_1.
 ```
 
-An **enumerable partition** of $`A`$ is a disjoint union $`A=X_0\sqcup X_1`$ into two $`\beta`$-r.e. sets. It **realizes a nontrivial splitting** of the degree of $`A`$ if the three displayed conditions hold. Whether such a partition exists can depend on the representative $`A`$. In Lean, [`NontrivialDegreeSplitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) expresses the three conditions for $`\beta`$-r.e. sets and [`RealizesNontrivialSplitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) also requires that they partition $`A`$.
+[`NontrivialDegreeSplitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L17) requires these three conditions for $`\beta`$-r.e. sets $`X_0,X_1`$. [`RealizesNontrivialSplitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L22) also requires that they partition $`A`$. Every nontrivial splitting can be realized on **some** representative by partitioning $`X_0\oplus X_1`$ into its two tagged copies ([`NontrivialDegreeSplitting.tagged`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Degrees.lean#L85)). Whether it can be realized on a **given** representative is a separate question.
 
-A set $`A`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. It is **$`\beta`$-recursive** if both it and its complement in $`S_\beta`$ are $`\beta`$-r.e.
+For $`i=\langle e,t\rangle`$, the section at $`i`$ consists of the $`y`$ for which the universal evaluator accepts $`\langle t,y\rangle`$ at code $`e`$. Other indices have empty sections ([`sectionAt`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L19)). The **universal diagonal** $`K`$ consists of the indices that belong to their own sections. It is $`\beta`$-r.e. and every $`\beta`$-r.e. set is strongly reducible to it ([`diagonal_native`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L54), [`diagonal_complete`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L69)). Write $`\mathbf{k}=\deg_\beta K`$ for the **complete degree**.
 
-**The complete strong degree is join-reducible at every nonzero limit ordinal** ([`complete_degree_splits`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean)). The diagonal $`K`$ admits an enumerable partition realizing a nontrivial splitting of this degree exactly when
+A set is **$`\beta`$-recursive** if it and its complement in $`S_\beta`$ are $`\beta`$-r.e. When $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, the **half-jump** $`\mathbf{h}`$ is the greatest strong degree of a $`\beta`$-recursive set. Fix a $`\beta`$-recursive representative $`D`$ with $`K\le_{w\beta}D`$. Then $`\mathbf{0}\lt\mathbf{h}\lt\mathbf{k}`$ [Fri79, Theorem 3.4, p. 188][half-jump].
 
-```math
-\mathrm{cf}_{\Sigma_1}(\beta)<\beta\quad\text{or}\quad\beta^\ast=\beta.
-```
+### New results
 
-If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, every finite cover of $`K`$ by subsets of $`K`$ has a member that strongly computes $`K`$. More generally, suppose $`f:S_\beta\to S_\beta`$ is a total $`\Sigma_1(S_\beta)`$ map and $`K=f^{-1}(A)`$. If $`A=\bigcup_{i<n}X_i`$ with $`n\lt\omega`$, then $`K\le_\beta X_i`$ for some $`i\lt n`$ ([`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean)). The sets $`X_i`$ need not be disjoint or definable. Some other representative of the complete degree admits an enumerable partition realizing a nontrivial splitting.
-
-| Result | Declaration in [`OrdinalRecursion.Splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/) |
+| Statement | Lean declaration |
 | --- | --- |
-| When an enumerable partition of $`K`$ can realize a nontrivial splitting | [`diagonal_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean) |
-| The finite cover obstruction and the alternative representative | [`diagonal_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean), [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
-| If $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$, every nonzero $`\beta`$-r.e. strong degree is join-reducible. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
-| Under the same hypothesis, a regular $`\beta`$-r.e. set admits an enumerable partition realizing a nontrivial splitting of its degree exactly when it is nonrecursive. If $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_realizes_splitting_iff` and `full_projectum_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
-| If $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$, a regular $`\beta`$-r.e. set can be partitioned into two $`\beta`$-r.e. sets neither of which strongly computes a given nonrecursive $`\beta`$-r.e. set. | [`regular_avoidance`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
+| For every nonzero limit ordinal $`\beta`$, the complete degree $`\mathbf{k}`$ is the join of two strictly smaller degrees. If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, both factors can be chosen strictly above $`\mathbf{h}`$. | [`complete_degree_splits`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean#L55), [`split_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean#L35) |
+| The diagonal $`K`$ admits an enumerable partition realizing a nontrivial splitting of $`\mathbf{k}`$ **if and only if** $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$ or $`\beta^\ast=\beta`$. In the first case, both parts can have degree strictly above $`\mathbf{h}`$. | [`diagonal_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean#L65), [`diagonal_realizes_splitting_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean#L45) |
+| If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$ and $`K=\bigcup_{i\lt n}X_i`$ with $`n\lt\omega`$, then $`K\le_\beta X_i`$ for some $`i\lt n`$. The sets $`X_i`$ may overlap and need not be definable. The same conclusion holds for a finite cover $`A=\bigcup_{i\lt n}X_i`$ whenever $`K=f^{-1}(A)`$ for a total $`\Sigma_1(S_\beta)`$ map $`f:S_\beta\to S_\beta`$. | [`diagonal_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L121), [`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L149) |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, any two degrees $`\mathbf{b}_0,\mathbf{b}_1\ge\mathbf{h}`$ occur on an enumerable partition $`K=X_0\sqcup X_1`$ with $`\deg_\beta X_i=\mathbf{b}_i`$ for $`i=0,1`$. Then $`K\le_\beta X_0\oplus X_1`$ if and only if $`\mathbf{b}_0\vee\mathbf{b}_1=\mathbf{k}`$. | [`diagonal_partitions_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Prescribed.lean#L121) |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, every $`\beta`$-r.e. set $`A`$ admits an enumerable partition with both parts strongly reducible to $`D`$. | [`partition_below_weak_oracle`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean#L81) |
+| At $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$ there is a degree $`\mathbf{h}\lt\mathbf{x}\lt\mathbf{k}`$ that is **join-irreducible** among all $`\beta`$-r.e. strong degrees. Whenever $`\mathbf{x}=\mathbf{u}\vee\mathbf{v}`$, either $`\mathbf{x}=\mathbf{u}`$ or $`\mathbf{x}=\mathbf{v}`$. | [`Friedman.intermediate`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean#L28) |
+| At the same ordinal, $`\mathbf{x}`$ can be chosen together with a degree $`\mathbf{h}\lt\mathbf{y}\lt\mathbf{x}`$ having [three representatives with different partition properties](#three-representatives-of-the-same-degree). | [`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L106) |
 
-**Permitted colors.** Consider a partition $`A=X_0\sqcup X_1`$ of a $`\beta`$-r.e. set. Coloring a point $`x\in A`$ with $`i`$ means putting it in $`X_i`$. Two possibly overlapping $`\beta`$-r.e. sets $`O_0,O_1`$ covering $`A`$ specify the permissions. Color $`i`$ is permitted at $`x`$ exactly when $`x\in O_i`$. The criteria [`exists_partition_realizing_splitting_iff` and `realization_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) characterize, respectively, when an enumerable partition of $`A`$ can realize a nontrivial splitting of its degree and when the parts can have two prescribed strong degrees. Whenever the desired partition exists, one can choose the permissions so that **every** $`\beta`$-r.e. partition with $`X_i\subseteq O_i`$ has the required property.
+**Scope of the results.** Shore proved splitting for all nonzero degrees when $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ [Sho75, Corollary 3.3][shore]. In the range $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved splitting above $`\mathbf{h}`$ when the $`\Sigma_2`$ cofinality of $`\beta`$ is at least its $`\Sigma_2`$ projectum [Maa79, pp. 214–215][maass-splitting]. For the complete degree, the first row removes that hypothesis and also covers $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
 
-Fix any $`W\in S_\beta`$ with $`W\subseteq A`$ admitting an injection in $`S_\beta`$ into some ordinal below $`\beta^\ast`$. The permissions can be chosen to allow both colors throughout $`W`$. For each $`E\in S_\beta`$ with $`E\subseteq W`$, a permitted $`\beta`$-r.e. partition can then be chosen with $`X_1\cap W=E`$ ([`NontrivialSplittingCondition.prescribe` and `RealizationCondition.prescribe`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean)).
+For the partition into two sets of degree at most $`\mathbf{h}`$, [Maa78, Theorem 11, p. 161][maass-partition] treats $`\beta`$-r.e. subsets of $`\beta`$ when $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$. The bound here holds for $`\beta`$-r.e. subsets of $`S_\beta`$ whenever $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$.
 
-**Deleting a subset.** Suppose $`A`$ is $`\beta`$-r.e., $`R\subseteq A`$, and $`P\mapsto P\cap R`$ is a total $`\Sigma_1(S_\beta)`$ map from $`S_\beta`$ to itself. Deleting $`R`$ preserves the degrees of both parts of every $`\beta`$-r.e. binary partition of $`A`$ exactly when both parts of every $`\beta`$-r.e. binary partition of $`R`$ have degree zero ([`deletion_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Deletion.lean)).
+**Significance.** If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, the complete degree splits, yet no enumerable partition of $`K`$ realizes such a splitting. If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, one can even partition $`K`$ into two sets of degree $`\mathbf{h}`$. Their union has degree $`\mathbf{k}`$, while their join has degree $`\mathbf{h}`$.
 
-### Splitting above the half-jump
+More generally, suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$. Every $`\beta`$-r.e. set $`A`$ with $`A\nleq_\beta D`$ admits an enumerable partition into **two sets of degree exactly $`\mathbf{h}`$**. Indeed, take an enumerable partition $`A=Y_0\sqcup Y_1`$ with $`Y_i\le_\beta D`$. By [`modify_partition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Modify.lean#L47) there is an enumerable partition $`A=X_0\sqcup X_1`$ with $`X_i\equiv_\beta D\oplus Y_i\equiv_\beta D`$ for both $`i`$.
 
-When $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, there is a $`\beta`$-recursive set $`D`$ with $`K\le_{w\beta}D`$ and $`\varnothing<_\beta D<_\beta K`$. Its strong degree, the **half-jump**, is the greatest strong degree of a $`\beta`$-recursive set (`exists_half_jump`).
+Further new results give criteria for [partitioning a specified set](#partitions-of-a-specified-set) and for [prescribing the degrees of its parts](#prescribing-the-degrees-of-the-parts).
 
-Under this same cofinality hypothesis, $`K`$ admits an enumerable partition realizing a nontrivial splitting of the complete degree with **both parts strictly above the half-jump** ([`diagonal_realizes_splitting_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean)). The proof first constructs two strictly smaller degrees with complete join and then realizes them on disjoint parts of $`K`$.
+### Lean proofs of known results
 
-Given any two $`\beta`$-r.e. sets $`Y_0,Y_1`$ with $`D\le_\beta Y_i`$, the diagonal has a $`\beta`$-r.e. partition $`K=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$. For this partition, $`K\le_\beta X_0\oplus X_1`$ holds exactly when $`Y_0\oplus Y_1\equiv_\beta K`$ (`diagonal_partitions_above_half_jump`). In particular, if both prescribed degrees equal the half-jump, then $`K\nleq_\beta X_0\oplus X_1`$.
+A set $`A`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. Assume $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ throughout the next table. By Sacks’s regular set theorem [Sac66][sacks-regular], every $`\beta`$-r.e. degree has a regular $`\beta`$-r.e. representative ([`regular_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Representative.lean#L309)). Shore’s splitting theorem applies to such representatives [Sho75, pp. 66–73][shore].
 
-Under the same cofinality hypothesis, every $`\beta`$-r.e. set has a $`\beta`$-r.e. partition with both parts strongly reducible to $`D`$ ([`partition_below_weak_oracle`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean)).
+| Statement | Lean declaration |
+| --- | --- |
+| A $`\beta`$-r.e. degree is join-reducible if and only if it is nonzero [Sho75, Corollary 3.3][shore]. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L59) |
+| Given a regular $`\beta`$-r.e. set $`A`$ and a nonrecursive $`\beta`$-r.e. set $`B`$, there is an enumerable partition $`A=X_0\sqcup X_1`$ with $`B\nleq_\beta X_i`$ for both $`i`$. | [`regular_avoidance`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L23) |
+| A regular $`\beta`$-r.e. set admits an enumerable partition realizing a nontrivial splitting of its degree if and only if it is nonrecursive. When $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L40), [`full_projectum_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L50) |
+| Even if $`\beta^\ast\lt\beta`$, some $`\beta`$-r.e. representative of the complete degree admits an enumerable partition realizing a nontrivial splitting. | [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L79) |
 
-### Prescribing the degrees of the parts
+Friedman and Sacks announced the half-jump theorem in [FS77, Theorem 1][fs]. The description of the interval in the second row follows from [Maa79, pp. 214–215][maass-splitting] and [Fri82, Theorem 7 and Corollary 8][cones]. The last row follows by relativizing Sacks’s splitting theorem [Sac63][sacks-splitting] to the oracle $`R'`$ in the second row.
 
-Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$ and $`A,Y_0,Y_1`$ are $`\beta`$-r.e. with $`D\lt_\beta A`$ and $`D\le_\beta Y_i`$ for both $`i`$. The question is whether there is a $`\beta`$-r.e. partition $`A=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$.
+| Statement | Lean declaration |
+| --- | --- |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, there is a $`\beta`$-recursive $`D`$ with $`K\le_{w\beta}D`$ and $`\varnothing\lt_\beta D\lt_\beta K`$. Every $`\beta`$-recursive set is strongly reducible to $`D`$ [Fri79, Theorem 3.4][half-jump]. | [`exists_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/HalfJump.lean#L177) |
+| If $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$, the interval $`[\mathbf{h},\mathbf{k}]`$ is order-isomorphic to the Turing degrees of sets computably enumerable in $`R'`$ and computing $`R'`$, for some $`\beta`$-recursive $`R\subseteq\omega`$. The endpoints correspond to the Turing degrees of $`R'`$ and $`R''`$, respectively. | [`Numerical.degree_range`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean#L102) |
+| If $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$, every degree strictly above $`\mathbf{h}`$ is the join of two strictly smaller degrees, both strictly above $`\mathbf{h}`$ [Fri82, Remark 1, p. 150][numerical-splitting]. | [`Numerical.above_half`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalSplitting.lean#L62) |
 
-For each $`B\subseteq S_\beta`$, let $`F_B(P)`$ be the positive question $`P\subseteq B`$, with $`P\in S_\beta`$. For predicates on $`S_\beta`$, write $`F\preceq G`$ if some relation $`T`$ with a prenex $`\Sigma_2(S_\beta)`$ definition satisfies
+### Numerical representatives
 
-```math
-F(P)\iff\exists U\in S_\beta\,(T(P,U)\land G(U))
-```
+The formalization also locates representatives of the degrees in this interval. If $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$, **every** degree in $`[\mathbf{h},\mathbf{k}]`$, including both endpoints, has a representative contained in $`\omega`$ that is $`\beta`$-r.e. over $`(S_\beta,\in)`$ ([`numerical_representatives`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean#L132)).
 
-for every $`P\in S_\beta`$. Write $`F\sim G`$ if both comparisons hold ([`Offers` and `Equivalent`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean)). The requested partition exists exactly when there is a $`\beta`$-r.e. partition $`A=Z_0\sqcup Z_1`$ with $`F_{Z_i}\sim F_{Y_i}`$ for both $`i`$. The proof may change the partition to obtain the prescribed degrees ([`partition_degrees_iff_positive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean)).
+### Three representatives of the same degree
 
-- If $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$, an equivalent condition is the existence of two families $`(V_i(\xi))_{\xi\lt\beta^\ast}`$ of members of $`S_\beta`$, each increasing under inclusion and with a prenex $`\Sigma_2(S_\beta)`$ graph. They must satisfy $`A\cap V_0(\xi)\cap V_1(\xi)=\varnothing`$ at every index. For each $`i`$, the predicate “$`P\subseteq A`$ and $`P\subseteq V_i(\xi)`$ for some $`\xi\lt\beta^\ast`$” must be equivalent under $`\sim`$ to $`F_{Y_i}`$ ([`prescribed_by_families_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean)).
-- If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$, [`low_partition_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowPrescribed.lean) gives a criterion using [`LowCover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowCover.lean). For any fixed $`C\in S_\beta`$ with $`C\subseteq A`$, one may require the cover to reserve $`C`$ for either color. The requested partition exists exactly when some such cover satisfies both comparisons for each $`i`$, namely $`F_{Y_i}\preceq\mathrm{inner}_i`$ and $`\mathrm{outer}_i\preceq F_{Y_i}`$, where `inner` and `outer` are the predicates defined from the cover in that module.
+Let $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$. Both cardinals are computed in $`L`$. Friedman proved weak comparability at this ordinal under $`V=L`$ [Fri81, Theorem 10, p. 35][comparison]. The following conclusions concern strong degrees and hold without assuming $`V=L`$.
 
-### Two examples above the half-jump
+At this ordinal $`K`$ admits an enumerable partition realizing a nontrivial splitting with both parts strictly above $`\mathbf{h}`$ ([`Friedman.diagonal_realizes_splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean#L16)).
 
-**Projectum and cofinality equal to $`\omega`$.** Suppose $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$. Every $`\beta`$-r.e. strong degree strictly above the half-jump splits into two strictly smaller $`\beta`$-r.e. strong degrees, both strictly above the half-jump ([`Numerical.above_half`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalSplitting.lean)). **Every** $`\beta`$-r.e. strong degree from the half-jump to the complete degree, including both endpoints, has a $`\beta`$-r.e. representative contained in $`\omega`$ ([`numerical_representatives`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
-
-This interval is order-isomorphic to the Turing degrees of sets computably enumerable in $`R'`$ and computing $`R'`$, for a $`\beta`$-recursive oracle $`R\subseteq\omega`$. The half-jump corresponds to $`R'`$ and the complete degree to $`R''`$ ([`Numerical.degree_range`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
-
-**The ordinal $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$.** Both cardinals are computed in $`L`$. No assumption of $`V=L`$ is needed. An enumerable partition of $`K`$ realizes a nontrivial splitting of the complete degree with both parts strictly above the half-jump ([`Friedman.diagonal_realizes_splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean)).
-
-Write $`\mathbf{h}`$ for the half-jump and $`\mathbf{k}`$ for the degree of $`K`$. There are $`\beta`$-r.e. strong degrees $`\mathbf{y},\mathbf{x}`$ satisfying
+The theorem [`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L106) gives degrees satisfying
 
 ```math
 \mathbf{h} < \mathbf{y} < \mathbf{x} < \mathbf{k}.
 ```
 
-The higher degree $`\mathbf{x}`$ is **join-irreducible** among all $`\beta`$-r.e. strong degrees. If $`\mathbf{x}=\mathbf{u}\vee\mathbf{v}`$ for such degrees $`\mathbf{u},\mathbf{v}`$, then $`\mathbf{x}=\mathbf{u}`$ or $`\mathbf{x}=\mathbf{v}`$. Neither factor is required to compute the half-jump.
+The degree $`\mathbf{x}`$ is join-irreducible. No lower bound on either proposed factor is assumed. The degree $`\mathbf{y}`$ has three $`\beta`$-r.e. representatives $`Z_0,Z_1,Z_2`$ with the following properties.
 
-The lower degree $`\mathbf{y}`$ has three $`\beta`$-r.e. representatives with distinct properties.
+1. Every enumerable partition of $`Z_0`$ has comparable parts.
+2. Some enumerable partition of $`Z_1`$ has incomparable parts of degrees strictly above $`\mathbf{h}`$ whose join is strictly below $`\mathbf{y}`$. No enumerable partition of $`Z_1`$ realizes a nontrivial splitting of $`\mathbf{y}`$.
+3. Some enumerable partition of $`Z_2`$ realizes a nontrivial splitting of $`\mathbf{y}`$ with both parts strictly above $`\mathbf{h}`$.
 
-1. Every $`\beta`$-r.e. binary partition of the first has comparable parts.
-2. The second has a $`\beta`$-r.e. partition into incomparable parts strictly above $`\mathbf{h}`$ whose join is strictly below $`\mathbf{y}`$. No enumerable partition of this representative realizes a nontrivial splitting of $`\mathbf{y}`$.
-3. The third admits an enumerable partition realizing a nontrivial splitting of $`\mathbf{y}`$ with both parts strictly above $`\mathbf{h}`$.
+In the construction, [`Friedman.Levels.level_split`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L37) splits $`\mathbf{y}`$ by partitioning a cofinal set of infinite cardinals of $`L`$ below $`\aleph^L_{\omega_1^L}`$ into two cofinal sets. The same argument applies again to either set of levels. For the chosen $`Z_0`$, every part of every enumerable partition has degree at most $`\mathbf{h}`$ or degree $`\mathbf{y}`$ ([`Friedman.part_dichotomy`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SupportFamilies.lean#L76)).
 
-[`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean) proves these conclusions for the same pair $`\mathbf{y}\lt\mathbf{x}`$. In the construction, [`Friedman.Levels.level_split`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean) splits the lower degree by partitioning a cofinal set of infinite cardinals of $`L`$ below $`\aleph^L_{\omega_1^L}`$ into two cofinal sets.
+### Partitions of a specified set
+
+Let $`A`$ be $`\beta`$-r.e. In a partition $`A=X_0\sqcup X_1`$, giving $`x\in A`$ color $`i`$ means putting $`x`$ in $`X_i`$. Two possibly overlapping $`\beta`$-r.e. sets $`O_0,O_1`$ covering $`A`$ specify which colors are permitted. A partition respects these permissions if $`X_i\subseteq O_i`$ for both $`i`$.
+
+Fix $`W\subseteq A`$ with $`W\in S_\beta`$. Assume that some injection from $`W`$ into an ordinal below $`\beta^\ast`$ belongs to $`S_\beta`$. Consider either of the following requirements on an enumerable partition.
+
+| Requirement | Lean criterion |
+| --- | --- |
+| The partition realizes a nontrivial splitting of $`\deg_\beta A`$. | [`exists_partition_realizing_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L89) |
+| For prescribed sets $`Y_0,Y_1\subseteq S_\beta`$, the parts satisfy $`X_i\equiv_\beta Y_i`$ for both $`i`$. | [`realization_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L103) |
+
+For each row a partition of the required kind exists if and only if some pair of permissions satisfies the corresponding condition, [`NontrivialSplittingCondition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L25) or [`RealizationCondition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L30). Whenever such a partition exists, one can choose a single pair $`O_0,O_1`$ with $`W\subseteq O_0\cap O_1`$ such that
+
+- **every** enumerable partition respecting the permissions meets the requirement, and
+- for **each** $`E\in S_\beta`$ with $`E\subseteq W`$ there is an enumerable partition respecting the permissions with $`X_1\cap W=E`$ ([`NontrivialSplittingCondition.prescribe`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L73), [`RealizationCondition.prescribe`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean#L79)).
+
+**Deleting a subset.** Suppose $`R\subseteq A`$ and $`P\mapsto P\cap R`$ is a total $`\Sigma_1(S_\beta)`$ map from $`S_\beta`$ to itself. Then $`X_i\setminus R\equiv_\beta X_i`$ for both parts of every enumerable partition of $`A`$ if and only if both parts of every enumerable partition of $`R`$ have degree zero ([`deletion_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Deletion.lean#L122)).
+
+### Prescribing the degrees of the parts
+
+Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$ and $`A,Y_0,Y_1`$ are $`\beta`$-r.e. with $`D\lt_\beta A`$ and $`D\le_\beta Y_i`$ for $`i=0,1`$. When is there an enumerable partition $`A=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$ for both $`i`$?
+
+For $`B\subseteq S_\beta`$ write $`F_B(P)`$ for $`P\subseteq B`$, where $`P\in S_\beta`$. For predicates on $`S_\beta`$, write $`F\preceq G`$ if there is a relation $`T`$ with a prenex $`\Sigma_2(S_\beta)`$ definition such that for every $`P\in S_\beta`$,
+
+```math
+F(P)\iff\exists U\in S_\beta\,(T(P,U)\land G(U)).
+```
+
+Write $`F\sim G`$ for mutual comparison ([`Offers`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L16), [`Equivalent`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L19)). For $`\beta`$-r.e. sets $`Z,Y`$ we have $`F_Z\sim F_Y`$ exactly when $`D\oplus Z\equiv_\beta D\oplus Y`$ ([`offers_equiv_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean#L21)). The proof may therefore change the partition to obtain the prescribed degrees.
+
+Each applicable row gives a necessary and sufficient condition for the requested partition to exist.
+
+| Additional hypothesis | Equivalent condition | Lean declaration |
+| --- | --- | --- |
+| None | There is an enumerable partition $`A=Z_0\sqcup Z_1`$ with $`F_{Z_i}\sim F_{Y_i}`$ for both $`i`$. | [`partition_degrees_iff_positive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean#L26) |
+| $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$ | There are two increasing families as below with $`G_i\sim F_{Y_i}`$ for both $`i`$. | [`prescribed_by_families_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean#L47) |
+| $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ | There is a cover as below with $`F_{Y_i}\preceq I_i`$ and $`J_i\preceq F_{Y_i}`$ for both $`i`$. | [`low_partition_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowPrescribed.lean#L22) |
+
+**Increasing families.** For $`i=0,1`$, the sets $`V_i(\xi)\in S_\beta`$, $`\xi\lt\beta^\ast`$, increase under inclusion and the map $`\xi\mapsto V_i(\xi)`$ has a prenex $`\Sigma_2(S_\beta)`$ graph. Require $`A\cap V_0(\xi)\cap V_1(\xi)=\varnothing`$ for each $`\xi`$. Put
+
+```math
+G_i(P)\iff P\subseteq A\ \land\ \exists \xi<\beta^\ast\, (P\subseteq V_i(\xi)).
+```
+
+**Covers.** Take $`\beta`$-r.e. sets $`O_0,O_1,R`$ covering $`A`$. A point of $`A`$ may receive color $`i`$ if it lies in $`O_i\cup R`$. For any fixed $`C\in S_\beta`$ with $`C\subseteq A`$, one may require $`C\subseteq R\setminus(O_0\cup O_1)`$ ([`LowCover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowCover.lean#L18)).
+
+Use the [same stages](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowWitness.lean#L24-L40) for the approximations $`T_t`$ to $`A\cap R`$ and $`V_{i,t}`$ to $`O_i`$. Choose a $`\Sigma_1(S_\beta)`$ injection $`j:S_\beta\to\beta^\ast`$ and an increasing $`\Sigma_1(S_\beta)`$ sequence of transitive sets in $`S_\beta`$ with union $`S_\beta`$, indexed by $`t\lt\mathrm{cf}_{\Sigma_1}(\beta)`$. Fix $`\Sigma_1`$ definitions of the graph of $`j`$ and of $`A,R,O_0,O_1`$. A point $`x`$ belongs to $`T_t`$ if and only if the $`t`$-th transitive set contains $`x`$ and witnesses for its value under $`j`$, for $`x\in A`$ and for $`x\in R`$. For $`V_{i,t}`$, replace the two membership tests by $`x\in O_i`$.
+
+- $`I_i(P)`$ means $`P\subseteq A\setminus(O_{1-i}\cup R)`$ ([`LowCover.inner`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowCover.lean#L80)).
+- $`J_i(P)`$ means $`P\subseteq A\cap(O_i\cup R)`$ and there are $`a\lt\mathrm{cf}_{\Sigma_1}(\beta)`$ and $`m\lt\beta^\ast`$ such that for every $`t\lt\mathrm{cf}_{\Sigma_1}(\beta)`$, the set $`P\cap(T_t\setminus(T_a\cup V_{i,t}))`$ admits an injection in $`S_\beta`$ into $`m`$ ([`LowCover.outer`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowCover.lean#L87)).
 
 ## Examples
 
@@ -261,9 +308,15 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 - **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].
 - **Fri80.** Sy D. Friedman. *Post’s problem without admissibility*. Advances in Mathematics **35**(1), 30–49, 1980. [DOI](https://doi.org/10.1016/0001-8708(80)90042-0) · [Author copy][post].
 - **Fri81.** Sy D. Friedman. *Negative solutions to Post’s problem, II*. Annals of Mathematics **113**(1), 25–43, 1981. [DOI](https://doi.org/10.2307/1971132) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf).
+- **Fri82.** Sy D. Friedman. *The Turing degrees and the metadegrees have isomorphic cones*. In *Patras Logic Symposion*, Studies in Logic and the Foundations of Mathematics **109**, 145–157, North-Holland, 1982. [DOI](https://doi.org/10.1016/S0049-237X(08)71362-4) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf).
 - **FS77.** Sy D. Friedman and Gerald E. Sacks. *Inadmissible recursion theory*. Bulletin of the American Mathematical Society **83**(2), 255–256, 1977. [DOI](https://doi.org/10.1090/S0002-9904-1977-14289-4) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.gerald.pdf).
 - **J72.** R. Björn Jensen. *The fine structure of the constructible hierarchy*. Annals of Mathematical Logic **4**(3), 229–308, 1972. [DOI](https://doi.org/10.1016/0003-4843(72)90001-0) · [PDF][jensen].
+- **Maa78.** Wolfgang Maass. *Inadmissibility, tame r.e. sets and the admissible collapse*. Annals of Mathematical Logic **13**(2), 149–170, 1978. [DOI](https://doi.org/10.1016/0003-4843(78)90002-5) · [Author copy](https://igi-web.tugraz.at/PDF/4.pdf).
+- **Maa79.** Wolfgang Maass. *On $`\alpha`$- and $`\beta`$-recursively enumerable degrees*. Annals of Mathematical Logic **16**(3), 205–231, 1979. [DOI](https://doi.org/10.1016/0003-4843(79)90002-0) · [Author copy](https://igi-web.tugraz.at/PDF/9.pdf).
 - **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956. [Bibliographic record][muchnik].
+- **Sac63.** Gerald E. Sacks. *On the degrees less than $`0'`$*. Annals of Mathematics **77**(2), 211–231, 1963. [DOI][sacks-splitting].
+- **Sac66.** Gerald E. Sacks. *Post’s problem, admissible ordinals, and regularity*. Transactions of the American Mathematical Society **124**(1), 1–23, 1966. [DOI][sacks-regular].
+- **Sho75.** Richard A. Shore. *Splitting an $`\alpha`$-recursively enumerable set*. Transactions of the American Mathematical Society **204**, 65–77, 1975. [DOI][shore].
 
 [problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
 [friedberg]: https://doi.org/10.1073/pnas.43.2.236
@@ -284,3 +337,11 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 [negative]: https://arxiv.org/pdf/math/9609203#page=16
 [first]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf#page=2
 [regularity]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf#page=11
+[half-jump]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=17
+[maass-partition]: https://igi-web.tugraz.at/PDF/4.pdf#page=13
+[maass-splitting]: https://igi-web.tugraz.at/PDF/9.pdf#page=10
+[cones]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=5
+[numerical-splitting]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=6
+[sacks-splitting]: https://doi.org/10.2307/1970214
+[sacks-regular]: https://doi.org/10.1090/S0002-9947-1966-0201299-1
+[shore]: https://doi.org/10.1090/S0002-9947-1975-0379154-1
