@@ -119,3 +119,24 @@ theorem degree_range (h : IsSuccLimit β) (p : projectum β = ω) (c : sigmaOneC
     tdegree_eq.mpr (negative_equiv e _ _).symm, fun _ => representative e r j y d.symm⟩
 
 end OrdinalRecursion.Splitting.Numerical
+
+namespace OrdinalRecursion.Splitting
+
+open Ordinal Order
+
+universe u
+variable {β : Ordinal.{u}}
+
+/-- When the projectum and Σ₁-cofinality are both ω < β, every enumerable
+strong degree at or above the half-jump has an enumerable representative contained in ω. -/
+theorem numerical_representatives (h : IsSuccLimit β) (p : projectum β = ω)
+    (c : sigmaOneCof β = ω) (b : ω < β) :
+    ∃ D, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
+      StrictlyBelow (fun _ => False) D ∧ StrictlyBelow D (diagonal h) ∧
+      ∀ X, Native1 Mem X → Strong Mem D X →
+        ∃ A, Native1 Mem (Numerical.Numbers h A) ∧ SameDegree (Numerical.Numbers h A) X := by
+  obtain ⟨D, n, m, w, z, y, _⟩ := exists_half_jump h (c.trans_lt b)
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, a⟩ := Numerical.degree_range h p c b n m w
+  exact ⟨D, n, m, w, z, y, a⟩
+
+end OrdinalRecursion.Splitting

@@ -25,20 +25,14 @@ theorem low_partition_iff (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)
     (∃ X, Partition A X ∧ ∀ i, SameDegree (X i) (B i)) ↔
     ∃ V : LowCover A, V.Reserved C ∧ ∀ i,
       Offers (positive (B i)) (V.inner i) ∧ Offers (V.outer i) (positive (B i)) := by
+  rw [partition_degrees_iff_positive h (l.trans_le (projectum_le h)) n m wk a top b up]
   constructor
   · rintro ⟨X, p, e⟩
     obtain ⟨V, r, u⟩ := LowCover.from_partition h l a c p
-    refine ⟨V, r, fun i => ?_⟩
-    have lo := (up i).trans (e i).2
-    have eq := (offers_equiv_iff h n m wk (b i) (p.native i)).mpr
-      ((add_lower h (up i)).trans ((e i).symm.trans (add_lower h lo).symm))
-    exact ⟨eq.1.trans h (u i).1, (u i).2.trans h eq.2⟩
+    exact ⟨V, r, fun i => ⟨(e i).2.trans h (u i).1, (u i).2.trans h (e i).1⟩⟩
   · rintro ⟨V, _, u⟩
     obtain ⟨X, p, t⟩ := V.sandwich h l
-    obtain ⟨Y, y, e⟩ := modify_partition h (l.trans_le (projectum_le h)) a n m wk top.2 p
-    refine ⟨Y, y, fun i => (e i).trans (SameDegree.trans ?_ (add_lower h (up i)))⟩
-    exact (offers_equiv_iff h n m wk (p.native i) (b i)).mp
-      ⟨(t i).2.trans h (u i).2, (u i).1.trans h (t i).1⟩
+    exact ⟨X, p, fun i => ⟨(t i).2.trans h (u i).2, (u i).1.trans h (t i).1⟩⟩
 
 include l in
 /-- In the same cofinality range, failure of the individual comparisons

@@ -23,6 +23,40 @@ theorem offers_equiv_iff (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     Equivalent (positive X) (positive Y) ↔ SameDegree (join h D X) (join h D Y) :=
   and_congr (offers_iff h n m wk a b) (offers_iff h n m wk b a)
 
+theorem partition_degrees_iff_positive (hc : sigmaOneCof β < β)
+    {B : Bool → Obj β → Prop} (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
+    (wk : Weak Mem (diagonal h) D) (a : Native1 Mem A) (top : StrictlyBelow D A)
+    (b : ∀ i, Native1 Mem (B i)) (up : ∀ i, Strong Mem D (B i)) :
+    (∃ X, Partition A X ∧ ∀ i, SameDegree (X i) (B i)) ↔
+    ∃ X, Partition A X ∧ ∀ i, Equivalent (positive (X i)) (positive (B i)) := by
+  constructor
+  · rintro ⟨X, p, e⟩
+    refine ⟨X, p, fun i => ?_⟩
+    have lo := (up i).trans (e i).2
+    exact (offers_equiv_iff h n m wk (p.native i) (b i)).mpr
+      ((add_lower h lo).trans ((e i).trans (add_lower h (up i)).symm))
+  · rintro ⟨X, p, s⟩
+    obtain ⟨Y, y, e⟩ := modify_partition h hc a n m wk top.2 p
+    refine ⟨Y, y, fun i => ?_⟩
+    have eq := (offers_equiv_iff h n m wk (p.native i) (b i)).mp (s i)
+    exact (e i).trans (eq.trans (add_lower h (up i)))
+
+/-- When the projectum is at most the Σ₁-cofinality and the latter is below β,
+separated increasing families characterize the pairs of enumerable degrees
+at or above the half-jump realized by partitions of a set strictly above it. -/
+theorem prescribed_by_families_iff (h : IsSuccLimit β)
+    (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
+    {A D : Obj β → Prop} {B : Bool → Obj β → Prop}
+    (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
+    (wk : Weak Mem (diagonal h) D) (a : Native1 Mem A) (top : StrictlyBelow D A)
+    (b : ∀ i, Native1 Mem (B i)) (up : ∀ i, Strong Mem D (B i)) :
+    (∃ X, Partition A X ∧ ∀ i, SameDegree (X i) (B i)) ↔
+    ∃ V : Bool → Obj β → Obj β, (∀ i, IncreasingFamily (V i)) ∧
+      SeparatedOn A (V false) (V true) ∧
+      ∀ i, Equivalent (RestrictedPositive A (V i)) (positive (B i)) :=
+  (partition_degrees_iff_positive h hc n m wk a top b up).trans
+    (partition_families_iff h pc a (fun i => positive (B i)))
+
 theorem Equivalent.symm (a : Equivalent X Y) : Equivalent Y X := ⟨a.2, a.1⟩
 
 include h in

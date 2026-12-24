@@ -84,6 +84,8 @@ run_cmd do
       ``Splitting.partition_families_iff,
       ``Splitting.family_represented,
       ``Splitting.full_split_above_iff,
+      ``Splitting.partition_degrees_iff_positive,
+      ``Splitting.prescribed_by_families_iff,
       ``Splitting.Represents.union,
       ``Splitting.diagonal_partition_below_half_jump,
       ``Splitting.Friedman.regular_zero,
@@ -134,6 +136,7 @@ run_cmd do
       ``Splitting.Friedman.changing_representatives,
       ``Splitting.Numerical.Routing.split,
       ``Splitting.Numerical.degree_range,
+      ``Splitting.numerical_representatives,
       ``Splitting.Numerical.realized_jump,
       ``Splitting.Numerical.Inversion.invert,
       ``Splitting.Friedman.Matrix.translations,
@@ -144,6 +147,7 @@ run_cmd do
       ``Splitting.Friedman.Levels.above_least_without_incomparable,
       ``Splitting.Numerical.above_half,
       ``Splitting.Friedman.three_partitions,
+      ``Splitting.Friedman.intermediate_with_three_partitions,
       ``Splitting.Friedman.Levels.level_division,
       ``Splitting.Friedman.Levels.level_split,
       ``Splitting.Friedman.Levels.below_irreducible,
@@ -249,6 +253,8 @@ run_cmd do
 #print axioms Splitting.partition_families_iff
 #print axioms Splitting.family_represented
 #print axioms Splitting.full_split_above_iff
+#print axioms Splitting.partition_degrees_iff_positive
+#print axioms Splitting.prescribed_by_families_iff
 #print axioms Splitting.Represents.union
 #print axioms Splitting.diagonal_partition_below_half_jump
 #print axioms Splitting.Friedman.regular_zero
@@ -299,6 +305,7 @@ run_cmd do
 #print axioms Splitting.Friedman.changing_representatives
 #print axioms Splitting.Numerical.Routing.split
 #print axioms Splitting.Numerical.degree_range
+#print axioms Splitting.numerical_representatives
 #print axioms Splitting.Numerical.realized_jump
 #print axioms Splitting.Numerical.Inversion.invert
 #print axioms Splitting.Friedman.Matrix.translations
@@ -309,6 +316,7 @@ run_cmd do
 #print axioms Splitting.Friedman.Levels.above_least_without_incomparable
 #print axioms Splitting.Numerical.above_half
 #print axioms Splitting.Friedman.three_partitions
+#print axioms Splitting.Friedman.intermediate_with_three_partitions
 #print axioms Splitting.Friedman.Levels.level_division
 #print axioms Splitting.Friedman.Levels.level_split
 #print axioms Splitting.Friedman.Levels.below_irreducible
@@ -529,6 +537,26 @@ example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : theta β ≤ kappa β)
   diagonal_priority_split h p q c
 
 example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : projectum β = ω)
+    (c : sigmaOneCof β = ω) (b : ω < β) :
+    ∃ D, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
+      StrictlyBelow (fun _ => False) D ∧ StrictlyBelow D (diagonal h) ∧
+      ∀ X, Native1 Mem X → Strong Mem D X →
+        ∃ A, Native1 Mem (Numerical.Numbers h A) ∧ SameDegree (Numerical.Numbers h A) X :=
+  numerical_representatives h p c b
+
+example (β : Ordinal.{u}) (h : IsSuccLimit β)
+    (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
+    {A D : Obj β → Prop} {B : Bool → Obj β → Prop}
+    (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
+    (wk : Weak Mem (diagonal h) D) (a : Native1 Mem A) (top : StrictlyBelow D A)
+    (b : ∀ i, Native1 Mem (B i)) (up : ∀ i, Strong Mem D (B i)) :
+    (∃ X, Partition A X ∧ ∀ i, SameDegree (X i) (B i)) ↔
+    ∃ V : Bool → Obj β → Obj β, (∀ i, IncreasingFamily (V i)) ∧
+      SeparatedOn A (V false) (V true) ∧
+      ∀ i, Equivalent (RestrictedPositive A (V i)) (positive (B i)) :=
+  prescribed_by_families_iff h pc hc n m wk a top b up
+
+example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : projectum β = ω)
     (c : sigmaOneCof β = ω) (b : ω < β) (D X : Obj β → Prop)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal h) D)
     (a : Native1 Mem X) (r : StrictlyBelow D X) :
@@ -549,6 +577,21 @@ example :
       ∀ X : Bool → Obj height → Prop, (∀ i, Native1 Mem (X i)) →
         SameDegree B (join limit (X false) (X true)) → ∃ i, SameDegree B (X i) :=
   Friedman.intermediate
+
+example :
+    ∃ D X A : Obj (alephL.{u} (alephL 1) * ω) → Prop,
+      Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal limit) D ∧
+      Native1 Mem X ∧ Native1 Mem A ∧
+      StrictlyBelow D A ∧ StrictlyBelow A X ∧ StrictlyBelow X (diagonal limit) ∧
+      (∀ Y : Bool → Obj height → Prop, (∀ i, Native1 Mem (Y i)) →
+        SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
+      (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
+      (∃ B, Native1 Mem B ∧ SameDegree A B ∧
+        (∃ Z, IncompleteSplit limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, FullSplit limit B Z) ∧
+      (∃ C, Native1 Mem C ∧ SameDegree A C ∧
+        ∃ Z, FullSplit limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) :=
+  Friedman.intermediate_with_three_partitions
 
 end
 

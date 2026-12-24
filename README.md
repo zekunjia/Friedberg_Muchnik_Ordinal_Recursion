@@ -100,7 +100,7 @@ A **full strict split** additionally requires $`A=X_0\sqcup X_1`$. This extra co
 \mathrm{cf}_{\Sigma_1}(\beta)<\beta\quad\text{or}\quad\beta^\ast=\beta.
 ```
 
-If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, every finite cover of $`K`$ by subsets of $`K`$ has a member that strongly computes $`K`$. A different representative of the complete degree still has a full strict split.
+If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, every finite cover of $`K`$ by subsets of $`K`$ has a member that strongly computes $`K`$. More generally, suppose $`f:S_\beta\to S_\beta`$ is a total $`\Sigma_1(S_\beta)`$ map and $`K=f^{-1}(A)`$. If $`A=\bigcup_{i<n}X_i`$ with $`n\lt\omega`$, then $`K\le_\beta X_i`$ for some $`i\lt n`$ ([`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean)). The sets $`X_i`$ need not be disjoint or definable. A different representative of the complete degree still has a full strict split.
 
 | Result | Declaration in [`OrdinalRecursion.Splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/) |
 | --- | --- |
@@ -108,7 +108,13 @@ If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, every finite cover of $
 | The finite cover obstruction and the alternative representative | [`diagonal_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean), [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
 | If $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$, every nonzero $`\beta`$-r.e. strong degree splits strictly. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
 | Under the same hypothesis, a regular $`\beta`$-r.e. set has a full strict split exactly when it is nonrecursive. If $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_splitting_iff` and `full_projectum_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
-| At every nonzero limit $`\beta`$, conditions on the permitted colors characterize when a specified $`\beta`$-r.e. set admits a full strict split or a partition realizing two specified degrees. The permissions may overlap. | [`full_split_iff` and `realization_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) |
+| If $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$, a regular $`\beta`$-r.e. set can be partitioned into two $`\beta`$-r.e. sets neither of which strongly computes a given nonrecursive $`\beta`$-r.e. set. | [`regular_avoidance`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean) |
+
+**Permitted colors.** Consider a partition $`A=X_0\sqcup X_1`$ of a $`\beta`$-r.e. set. Coloring a point $`x\in A`$ with $`i`$ means putting it in $`X_i`$. Two possibly overlapping $`\beta`$-r.e. sets $`O_0,O_1`$ covering $`A`$ specify the permissions. Color $`i`$ is permitted at $`x`$ exactly when $`x\in O_i`$. The criteria [`full_split_iff` and `realization_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) characterize when $`A`$ admits a full strict split or a $`\beta`$-r.e. partition realizing two prescribed strong degrees. Whenever the desired partition exists, one can choose the permissions so that **every** $`\beta`$-r.e. partition with $`X_i\subseteq O_i`$ has the required property.
+
+Fix any $`W\in S_\beta`$ with $`W\subseteq A`$ admitting an injection in $`S_\beta`$ into some ordinal below $`\beta^\ast`$. The permissions can be chosen to allow both colors throughout $`W`$. For each $`E\in S_\beta`$ with $`E\subseteq W`$, a permitted $`\beta`$-r.e. partition can then be chosen with $`X_1\cap W=E`$ ([`SplitCondition.prescribe` and `RealizationCondition.prescribe`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean)).
+
+**Deleting a subset.** Suppose $`A`$ is $`\beta`$-r.e., $`R\subseteq A`$, and $`P\mapsto P\cap R`$ is a total $`\Sigma_1(S_\beta)`$ map from $`S_\beta`$ to itself. Deleting $`R`$ preserves the degrees of both parts of every $`\beta`$-r.e. binary partition of $`A`$ exactly when both parts of every $`\beta`$-r.e. binary partition of $`R`$ have degree zero ([`deletion_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Deletion.lean)).
 
 ### Splitting above the half-jump
 
@@ -118,12 +124,46 @@ Under this same cofinality hypothesis, $`K`$ has a full strict split with **both
 
 Given any two $`\beta`$-r.e. sets $`Y_0,Y_1`$ with $`D\le_\beta Y_i`$, the diagonal has a $`\beta`$-r.e. partition $`K=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$. This partition recovers $`K`$, meaning $`K\le_\beta X_0\oplus X_1`$, exactly when $`Y_0\oplus Y_1\equiv_\beta K`$ (`diagonal_partitions_above_half_jump`). In particular, taking both prescribed degrees equal to the half-jump yields a partition that fails to recover $`K`$.
 
-Two cases illustrate the difference between splitting the complete degree and splitting **every** enumerable degree above the half-jump.
+Under the same cofinality hypothesis, every $`\beta`$-r.e. set has a $`\beta`$-r.e. partition with both parts strongly reducible to $`D`$ ([`partition_below_weak_oracle`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean)).
 
-- If $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$, every $`\beta`$-r.e. strong degree strictly above the half-jump splits into two strictly smaller $`\beta`$-r.e. strong degrees, both strictly above the half-jump. Both factors have representatives contained in $`\omega`$ ([`Numerical.above_half`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalSplitting.lean)). In fact the interval from the half-jump to the complete degree is order-isomorphic to the Turing degrees of sets computably enumerable in $`R'`$ and computing $`R'`$, for a $`\beta`$-recursive oracle $`R\subseteq\omega`$. The half-jump corresponds to $`R'`$ and the complete degree to $`R''`$ ([`Numerical.degree_range`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
-- At $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$, the diagonal has a full strict split with both parts strictly above the half-jump. Yet there is an enumerable strong degree $`\mathbf{x}`$ strictly between the half-jump and the complete degree such that $`\mathbf{x}=\mathbf{y}\vee\mathbf{z}`$ implies $`\mathbf{x}=\mathbf{y}`$ or $`\mathbf{x}=\mathbf{z}`$ for **all** enumerable strong degrees $`\mathbf{y},\mathbf{z}`$. Neither factor is required to compute the half-jump. Both cardinals are computed in $`L`$. These proofs require no assumption of $`V=L`$ ([`Friedman.diagonal_split` and `Friedman.intermediate`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean)).
+### Prescribing the degrees of the parts
 
-At this same ordinal, there is also a degree strictly between the half-jump and the complete degree with three representatives having different partition properties. Every enumerable partition of the first has comparable parts. The second admits an enumerable partition into incomparable parts whose join is strictly below the original degree, but admits no full strict split. The third admits a full strict split. In the two exhibited partitions both parts are strictly above the half-jump ([`Friedman.three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean)).
+Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$ and $`A,Y_0,Y_1`$ are $`\beta`$-r.e. with $`D\lt_\beta A`$ and $`D\le_\beta Y_i`$ for both $`i`$. The question is whether there is a $`\beta`$-r.e. partition $`A=X_0\sqcup X_1`$ with $`X_i\equiv_\beta Y_i`$.
+
+For each $`B\subseteq S_\beta`$, let $`F_B(P)`$ be the positive question $`P\subseteq B`$, with $`P\in S_\beta`$. For predicates on $`S_\beta`$, write $`F\preceq G`$ if some relation $`T`$ with a prenex $`\Sigma_2(S_\beta)`$ definition satisfies
+
+```math
+F(P)\iff\exists U\in S_\beta\,(T(P,U)\land G(U))
+```
+
+for every $`P\in S_\beta`$. Write $`F\sim G`$ if both comparisons hold ([`Offers` and `Equivalent`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean)). The requested partition exists exactly when there is a $`\beta`$-r.e. partition $`A=Z_0\sqcup Z_1`$ with $`F_{Z_i}\sim F_{Y_i}`$ for both $`i`$. The proof may change the partition to obtain the prescribed degrees ([`partition_degrees_iff_positive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean)).
+
+- If $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$, an equivalent condition is the existence of two families $`(V_i(\xi))_{\xi\lt\beta^\ast}`$ of members of $`S_\beta`$, each increasing under inclusion and with a prenex $`\Sigma_2(S_\beta)`$ graph. They must satisfy $`A\cap V_0(\xi)\cap V_1(\xi)=\varnothing`$ at every index. For each $`i`$, the predicate “$`P\subseteq A`$ and $`P\subseteq V_i(\xi)`$ for some $`\xi\lt\beta^\ast`$” must be equivalent under $`\sim`$ to $`F_{Y_i}`$ ([`prescribed_by_families_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean)).
+- If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$, [`low_partition_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowPrescribed.lean) gives a criterion using [`LowCover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LowCover.lean). For any fixed $`C\in S_\beta`$ with $`C\subseteq A`$, one may require the cover to reserve $`C`$ for either color. The requested partition exists exactly when some such cover satisfies both comparisons for each $`i`$, namely $`F_{Y_i}\preceq\mathrm{inner}_i`$ and $`\mathrm{outer}_i\preceq F_{Y_i}`$, where `inner` and `outer` are the predicates defined from the cover in that module.
+
+### Two examples above the half-jump
+
+**Projectum and cofinality equal to $`\omega`$.** Suppose $`\beta^\ast=\mathrm{cf}_{\Sigma_1}(\beta)=\omega\lt\beta`$. Every $`\beta`$-r.e. strong degree strictly above the half-jump splits into two strictly smaller $`\beta`$-r.e. strong degrees, both strictly above the half-jump ([`Numerical.above_half`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalSplitting.lean)). **Every** $`\beta`$-r.e. strong degree from the half-jump to the complete degree, including both endpoints, has a $`\beta`$-r.e. representative contained in $`\omega`$ ([`numerical_representatives`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
+
+This interval is order-isomorphic to the Turing degrees of sets computably enumerable in $`R'`$ and computing $`R'`$, for a $`\beta`$-recursive oracle $`R\subseteq\omega`$. The half-jump corresponds to $`R'`$ and the complete degree to $`R''`$ ([`Numerical.degree_range`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/NumericalRange.lean)).
+
+**The ordinal $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$.** Both cardinals are computed in $`L`$. No assumption of $`V=L`$ is needed. The diagonal has a full strict split with both parts strictly above the half-jump ([`Friedman.diagonal_split`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean)).
+
+Write $`\mathbf{h}`$ for the half-jump and $`\mathbf{k}`$ for the degree of $`K`$. There are $`\beta`$-r.e. strong degrees $`\mathbf{y},\mathbf{x}`$ satisfying
+
+```math
+\mathbf{h} < \mathbf{y} < \mathbf{x} < \mathbf{k}.
+```
+
+The higher degree $`\mathbf{x}`$ is **join-irreducible** among all $`\beta`$-r.e. strong degrees. If $`\mathbf{x}=\mathbf{u}\vee\mathbf{v}`$ for such degrees $`\mathbf{u},\mathbf{v}`$, then $`\mathbf{x}=\mathbf{u}`$ or $`\mathbf{x}=\mathbf{v}`$. Neither factor is required to compute the half-jump.
+
+The lower degree $`\mathbf{y}`$ has three $`\beta`$-r.e. representatives with distinct properties.
+
+1. Every $`\beta`$-r.e. binary partition of the first has comparable parts.
+2. The second has a $`\beta`$-r.e. partition into incomparable parts strictly above $`\mathbf{h}`$ whose join is strictly below $`\mathbf{y}`$. It admits no full strict split.
+3. The third has a full strict split with both parts strictly above $`\mathbf{h}`$.
+
+[`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean) proves these conclusions for the same pair $`\mathbf{y}\lt\mathbf{x}`$. In the construction, [`Friedman.Levels.level_split`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean) splits the lower degree by partitioning a cofinal set of infinite cardinals of $`L`$ below $`\aleph^L_{\omega_1^L}`$ into two cofinal sets.
 
 ## Examples
 

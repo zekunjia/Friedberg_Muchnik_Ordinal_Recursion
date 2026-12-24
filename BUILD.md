@@ -39,12 +39,17 @@ open OrdinalRecursion
 #check Splitting.diagonal_split_above_half_jump
 #check Splitting.regular_splitting_iff
 #check Splitting.Numerical.degree_range
+#check Splitting.numerical_representatives
 #check Splitting.Numerical.above_half
 #check Splitting.Friedman.diagonal_split
 #check Splitting.Friedman.intermediate
 #check Splitting.Friedman.three_partitions
+#check Splitting.Friedman.intermediate_with_three_partitions
 #check Splitting.full_split_iff
 #check Splitting.realization_iff
+#check Splitting.partition_degrees_iff_positive
+#check Splitting.prescribed_by_families_iff
+#check Splitting.low_partition_iff
 ```
 
 Let `β` be a nonzero limit ordinal. For `γ ≤ β`, `recCof_isLeast` shows that allowing cofinal Σ₁ maps into `γ` with domains up to `β` gives the same least domain as restricting to domains up to `γ`. The identity on `γ` witnesses the bound. For `γ < β` its graph is defined by `x = y ∧ x ∈ γ` with parameter `γ`. For `γ = β` it is equality restricted to the ordinals of `S_β`.
