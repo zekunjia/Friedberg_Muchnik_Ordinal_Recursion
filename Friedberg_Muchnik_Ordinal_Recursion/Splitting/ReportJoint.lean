@@ -29,7 +29,7 @@ namespace Run
 
 variable {W : Obj β} (d : Run h W) {n m₀ u v₀ o : StrictCofinalityIndex β} {b : Obj β} {i : Bool}
 
-theorem recovery (v : d.L.Valid r) (c : d.L.Code r) (j : d.J.J (d.L.key r) P)
+theorem positive_diagonal_of_no_loss (v : d.L.Valid r) (c : d.L.Code r) (j : d.J.J (d.L.key r) P)
     (s : ∀ i u, ¬ d.Loss i u r) : positive (diagonal h) P := by
   intro x m
   by_contra no
@@ -73,7 +73,7 @@ theorem joint (P : Obj β) : positive (diagonal h) P ↔
     exact ⟨_, d.issue_iff.mpr ⟨_, _, v, c, j, rfl, t⟩, z false, z true⟩
   · rintro ⟨m, g, p, q⟩
     obtain ⟨r, n, v, c, j, rfl, a⟩ := d.issue_iff.mp g
-    apply d.recovery v c j
+    apply d.positive_diagonal_of_no_loss v c j
     rintro (_|_) u y
     · exact (d.positive_row a).mp p ⟨u, y⟩
     · exact (d.positive_row a).mp q ⟨u, y⟩
@@ -83,7 +83,7 @@ end Run
 theorem split (h : IsSuccLimit β) (pc : projectum β ≤ sigmaOneCof β)
     (hc : sigmaOneCof β < β) (L : Ballot h) (c : Complete L) {D : Obj β → Prop}
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬D x)) (wk : Weak Mem (diagonal h) D) :
-    ∃ X, DegreeSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) := by
+    ∃ X, NontrivialDegreeSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) := by
   obtain ⟨J⟩ := high_display h pc
   obtain ⟨ℓ, g⟩ := delay h pc hc
   obtain ⟨d⟩ := run_exists h pc J L c _ g

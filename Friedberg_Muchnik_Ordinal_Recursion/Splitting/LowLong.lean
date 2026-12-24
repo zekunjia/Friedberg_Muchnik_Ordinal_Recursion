@@ -1,7 +1,7 @@
 module
 
 public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.LowLongDiagonal
-public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.LowLongRecovery
+public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.LowLongJointTest
 public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.LowLongSetup
 
 @[expose] public section
@@ -21,11 +21,11 @@ theorem low_long_split (h : IsSuccLimit β) (low : sigmaOneCof β < projectum β
     (wk : Weak Mem (diagonal h) D) :
     ∃ X : Bool → Obj β → Prop, (∀ i, Native1 Mem (X i)) ∧
       (∀ i y, X i y → Cut (projectum β) y) ∧
-      DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+      NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       (∀ i, StrictlyBelow D (join h D (X i))) ∧
       ∃ L R, Strict3 Mem L ∧ Native2 Mem (fun x y => R x = y) ∧ JointTest (diagonal h) X L R := by
   obtain ⟨d⟩ := LowLong.machine h low t
-  obtain ⟨L,R,f,v,q⟩ := d.recovery
+  obtain ⟨L,R,f,v,q⟩ := d.exists_joint_test
   obtain ⟨s,g⟩ := split_of_projectum_rows h low n m wk (fun _ => d.solution.native _)
     f v q d.done_strict d.answers
   exact ⟨_,fun _ => d.solution.native _,fun _ => d.solution.below _,s,g,L,R,f,v,q⟩

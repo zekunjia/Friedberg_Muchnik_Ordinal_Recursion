@@ -35,17 +35,17 @@ open OrdinalRecursion
 #check Splitting.degree_splitting_iff
 #check Splitting.diagonal_splitting_of_collection
 #check Splitting.diagonal_partitions_above_half_jump
-#check Splitting.diagonal_split_iff
-#check Splitting.diagonal_split_above_half_jump
-#check Splitting.regular_splitting_iff
+#check Splitting.diagonal_realizes_splitting_iff
+#check Splitting.diagonal_realizes_splitting_above_half_jump
+#check Splitting.regular_realizes_splitting_iff
 #check Splitting.Numerical.degree_range
 #check Splitting.numerical_representatives
 #check Splitting.Numerical.above_half
-#check Splitting.Friedman.diagonal_split
+#check Splitting.Friedman.diagonal_realizes_splitting
 #check Splitting.Friedman.intermediate
 #check Splitting.Friedman.three_partitions
 #check Splitting.Friedman.intermediate_with_three_partitions
-#check Splitting.full_split_iff
+#check Splitting.exists_partition_realizing_splitting_iff
 #check Splitting.realization_iff
 #check Splitting.partition_degrees_iff_positive
 #check Splitting.prescribed_by_families_iff
@@ -90,7 +90,7 @@ Start with [Results](Friedberg_Muchnik_Ordinal_Recursion/Results.lean). The case
 
 ## Splitting
 
-Start with [SacksSplitting](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean) for the complete degree and the criterion for partitioning the diagonal. [Criteria](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) defines `DegreeSplit` and `FullSplit`. In [Partition](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Partition.lean), `Partition A X` includes enumerability of both parts.
+Start with [SacksSplitting](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SacksSplitting.lean) for the complete degree and the criterion for partitioning the diagonal. [Criteria](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Criteria.lean) defines `NontrivialDegreeSplitting h A X` for two enumerable sets of strictly smaller degrees whose join has the degree of `A`. The predicate `RealizesNontrivialSplitting h A X` additionally requires that the two sets partition `A`. In [Partition](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Partition.lean), `Partition A X` includes enumerability of both parts. [ThreePartitions](Friedberg_Muchnik_Ordinal_Recursion/Splitting/ThreePartitions.lean) defines `IncomparablePartitionWithSmallerJoin` for a partition into incomparable parts whose join has degree strictly below that of the original set.
 
 The following modules are in [Splitting](Friedberg_Muchnik_Ordinal_Recursion/Splitting/).
 
@@ -99,7 +99,7 @@ The following modules are in [Splitting](Friedberg_Muchnik_Ordinal_Recursion/Spl
 | Universal diagonal, degree join and half-jump | `Diagonal`, `Join`, `HalfJump`, `Degrees` |
 | Regular representatives and splitting under Σ₁-Collection | `Representative`, `RegularSplitting`, `Cover` |
 | Partitions with prescribed degrees | `PartitionBound`, `Prescribed`, `Modify` |
-| Tests for splitting a specified set | `Permissions`, `Criteria`, `Deletion`, `FamilyDegrees` |
+| When a partition of a given set realizes a nontrivial degree splitting | `Permissions`, `Criteria`, `Deletion`, `FamilyDegrees` |
 | The constructible cardinals and cofinalities at the Friedman ordinal | `FriedmanOrdinal`, `FriedmanCalibration` |
 | Short supports and enumerations | `SupportEnumeration`, `ShortGraphs`, `SmallEnumeration` |
 | Splitting when Σ₁-cofinality is less than the projectum | `LowPriority`, `LowLong`, `SacksSplitting` |

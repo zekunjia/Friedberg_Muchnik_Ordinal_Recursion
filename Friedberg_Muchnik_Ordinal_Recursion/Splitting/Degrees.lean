@@ -36,8 +36,8 @@ theorem join_factor (h : IsSuccLimit β) (i : Bool) :
   · exact le_join_left h
   · exact le_join_right h
 
-theorem degreeSplit_iff (h : IsSuccLimit β) (n : ∀ i, Native1 Mem (X i)) :
-    DegreeSplit h A X ↔ SameDegree A (join h (X false) (X true)) ∧
+theorem nontrivialDegreeSplitting_iff (h : IsSuccLimit β) (n : ∀ i, Native1 Mem (X i)) :
+    NontrivialDegreeSplitting h A X ↔ SameDegree A (join h (X false) (X true)) ∧
       ∀ i, ¬ Strong Mem (X i) (X (!i)) := by
   refine ⟨fun d => ⟨d.2.2, d.incomparable h⟩, ?_⟩
   rintro ⟨e, inc⟩
@@ -47,9 +47,9 @@ theorem degreeSplit_iff (h : IsSuccLimit β) (n : ∀ i, Native1 Mem (X i)) :
   rw [Bool.not_not]
   exact q
 
-theorem DegreeSplit.replace (h : IsSuccLimit β) (d : DegreeSplit h A X)
+theorem NontrivialDegreeSplitting.replace (h : IsSuccLimit β) (d : NontrivialDegreeSplitting h A X)
     (e : SameDegree A B) (n : ∀ i, Native1 Mem (Y i)) (f : ∀ i, SameDegree (X i) (Y i)) :
-    DegreeSplit h B Y := by
+    NontrivialDegreeSplitting h B Y := by
   refine ⟨n, fun i => ⟨?_, ?_⟩, e.symm.trans (d.2.2.trans (same_join h f))⟩
   · exact (f i).2.trans ((d.2.1 i).1.trans e.1)
   · exact fun g => (d.2.1 i).2 (e.1.trans (g.trans (f i).2))
@@ -82,57 +82,60 @@ theorem tagged_partition (h : IsSuccLimit β) (n : ∀ i, Native1 Mem (X i)) :
       rw [e]
       exact (join_le_iff h).mpr ⟨empty_le h, Strong.refl _ _⟩
 
-theorem DegreeSplit.tagged (h : IsSuccLimit β) (d : DegreeSplit h A X) :
-    FullSplit h (join h (X false) (X true)) (Splitting.tagged h X) := by
+theorem NontrivialDegreeSplitting.tagged (h : IsSuccLimit β) (d : NontrivialDegreeSplitting h A X) :
+    RealizesNontrivialSplitting h (join h (X false) (X true)) (Splitting.tagged h X) := by
   obtain ⟨p, e⟩ := tagged_partition h d.1
   exact ⟨p, d.replace h d.2.2 p.native e⟩
 
-/-- A degree splits exactly when one of its enumerable representatives
-can be partitioned into two strictly lower enumerable sets with recovery. -/
-theorem degree_split_iff_representative (h : IsSuccLimit β) (A : Obj β → Prop) :
-    (∃ X, DegreeSplit h A X) ↔
-      ∃ B X, Native1 Mem B ∧ SameDegree A B ∧ FullSplit h B X := by
+/-- A degree is join-reducible exactly when some β-r.e. representative
+has a β-r.e. partition realizing a nontrivial splitting of that degree. -/
+theorem nontrivial_splitting_iff_exists_representative (h : IsSuccLimit β) (A : Obj β → Prop) :
+    (∃ X, NontrivialDegreeSplitting h A X) ↔
+      ∃ B X, Native1 Mem B ∧ SameDegree A B ∧ RealizesNontrivialSplitting h B X := by
   constructor
   · rintro ⟨X, d⟩
     exact ⟨_, _, join_native h (d.1 false) (d.1 true), d.2.2, d.tagged h⟩
   · rintro ⟨B, X, _, e, _, d⟩
     exact ⟨X, d.replace h e.symm d.1 (fun _ => ⟨Strong.refl _ _, Strong.refl _ _⟩)⟩
 
-/-- At every nonzero limit ordinal some enumerable set has a full strict split. -/
-theorem exists_full_split (β : Ordinal.{u}) (h : IsSuccLimit β) :
-    ∃ A X, Native1 Mem A ∧ FullSplit h A X := by
+/-- At every nonzero limit ordinal some β-r.e. set has a β-r.e. partition
+realizing a nontrivial splitting of its degree. -/
+theorem exists_partition_realizing_splitting (β : Ordinal.{u}) (h : IsSuccLimit β) :
+    ∃ A X, Native1 Mem A ∧ RealizesNontrivialSplitting h A X := by
   obtain ⟨X, n, inc⟩ := strong_incomparability β h
-  have d := (degreeSplit_iff (A := join h (X false) (X true)) h n).mpr
+  have d := (nontrivialDegreeSplitting_iff (A := join h (X false) (X true)) h n).mpr
     ⟨⟨Strong.refl _ _, Strong.refl _ _⟩, inc⟩
   exact ⟨_, _, join_native h (n false) (n true), d.tagged h⟩
 
-theorem regular_full_split_iff (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+theorem regular_partition_realizes_iff_incomparable (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
     (r : RegularSet A) (p : Partition A X) :
-    FullSplit h A X ↔ ∀ i, ¬ Strong Mem (X i) (X (!i)) := by
+    RealizesNontrivialSplitting h A X ↔ ∀ i, ¬ Strong Mem (X i) (X (!i)) := by
   have e := (regular_partition h hc p r).2.symm
   exact ⟨fun g => g.2.incomparable h, fun inc =>
-    ⟨p, (degreeSplit_iff h p.native).mpr ⟨e, inc⟩⟩⟩
+    ⟨p, (nontrivialDegreeSplitting_iff h p.native).mpr ⟨e, inc⟩⟩⟩
 
-theorem DegreeSplit.nonzero (h : IsSuccLimit β) (d : DegreeSplit h A X) :
+theorem NontrivialDegreeSplitting.nonzero (h : IsSuccLimit β) (d : NontrivialDegreeSplitting h A X) :
     ¬ Strong Mem A (fun _ => False) :=
   fun z => (d.2.1 false).2 (z.trans (empty_le h))
 
-theorem FullSplit.nonrecursive (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
-    (f : FullSplit h A X) : ¬ Native1 Mem (fun x => ¬ A x) :=
+theorem RealizesNontrivialSplitting.nonrecursive (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+    (f : RealizesNontrivialSplitting h A X) : ¬ Native1 Mem (fun x => ¬ A x) :=
   fun n => f.2.nonzero h ((degree_zero_iff_recursive h ((collection_iff h).mpr hc)).mpr
     ⟨f.1.source_native h, n⟩).1
 
-/-- If the projectum is strictly below β and Σ₁-cofinality is β, the
-universal diagonal admits no full strict split. -/
-theorem diagonal_no_full_split (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
-    (hp : projectum β < β) : ¬ ∃ X, FullSplit h (diagonal h) X := by
+/-- If β∗ < β and the Σ₁-cofinality of β is β, no β-r.e. partition
+of the universal diagonal realizes a nontrivial splitting of its degree. -/
+theorem diagonal_no_partition_realizes_splitting (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+    (hp : projectum β < β) : ¬ ∃ X, RealizesNontrivialSplitting h (diagonal h) X := by
   rintro ⟨X, p, d⟩
   exact (diagonal_binary_cover h hc hp p.cover).elim (d.2.1 false).2 (d.2.1 true).2
 
-theorem diagonal_split_necessary (h : IsSuccLimit β)
-    (s : ∃ X, FullSplit h (diagonal h) X) : sigmaOneCof β < β ∨ projectum β = β := by
+theorem necessary_of_diagonal_realizes_splitting (h : IsSuccLimit β)
+    (s : ∃ X, RealizesNontrivialSplitting h (diagonal h) X) :
+      sigmaOneCof β < β ∨ projectum β = β := by
   rcases (sigmaOneCof_le h).eq_or_lt with eq | lt
-  · exact .inr ((projectum_le h).eq_or_lt.resolve_right (fun hp => diagonal_no_full_split h eq hp s))
+  · exact .inr ((projectum_le h).eq_or_lt.resolve_right
+    (fun hp => diagonal_no_partition_realizes_splitting h eq hp s))
   · exact .inl lt
 
 end OrdinalRecursion.Splitting

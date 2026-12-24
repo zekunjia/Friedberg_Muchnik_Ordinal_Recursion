@@ -32,7 +32,7 @@ theorem transfer (r : Oracle h R) (j : Jump R J) (c : sigmaOneCof β < β)
     (y : ¬ oracle P ≤ᵀ oracle J) (z : ¬ oracle Q ≤ᵀ oracle J)
     (u : ¬ oracle S ≤ᵀ oracle P) (v : ¬ oracle S ≤ᵀ oracle Q)
     (w : oracle S ≡ᵀ oracle (merge P Q)) :
-    ∃ A : Bool → ℕ → Prop, DegreeSplit h X (fun i => Numbers h (A i)) ∧
+    ∃ A : Bool → ℕ → Prop, NontrivialDegreeSplitting h X (fun i => Numbers h (A i)) ∧
       ∀ i, StrictlyBelow D (Numbers h (A i)) := by
   obtain ⟨A, n, t, s, p⟩ := realize_between e r j c d x a l y ((merge_left _ _).trans w.2) u
   obtain ⟨B, m, f, g, q⟩ := realize_between e r j c d x b k z ((merge_right _ _).trans w.2) v
@@ -62,7 +62,7 @@ representatives contained in ω. -/
 theorem above_half (h : IsSuccLimit β) (p : projectum β = ω) (c : sigmaOneCof β = ω)
     (b : ω < β) (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (w : Weak Mem (diagonal h) D) (a : Native1 Mem X) (l : StrictlyBelow D X) :
-    ∃ A : Bool → ℕ → Prop, DegreeSplit h X (fun i => Numbers h (A i)) ∧
+    ∃ A : Bool → ℕ → Prop, NontrivialDegreeSplitting h X (fun i => Numbers h (A i)) ∧
       ∀ i, StrictlyBelow D (Numbers h (A i)) := by
   obtain ⟨e⟩ := enumeration h p c
   obtain ⟨R, r⟩ := exists_oracle h e

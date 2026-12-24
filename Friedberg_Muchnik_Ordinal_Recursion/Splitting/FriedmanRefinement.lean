@@ -68,11 +68,12 @@ structure Refinement (F : Obj height.{u} → Prop) (Y : Bool → Obj height → 
   strict : ∀ i, ¬ Offers (Success F) (Success (Y i))
   joint : Offers (Success F) (Together (Success (Y false)) (Success (Y true)))
 
-/-- A strict split into arbitrary enumerable degrees induces a strict pair
-of matrices, each comparable by offers to its corresponding factor. -/
+/-- A nontrivial splitting of the represented degree induces a refinement
+by two matrices whose success predicates reduce to the positive questions
+for the corresponding factors. -/
 theorem refine_split (f : Matrix F) (p : Realizes F A) (n : Native1 Mem D)
     (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal limit) D)
-    (s : DegreeSplit limit (join limit D A) X) :
+    (s : NontrivialDegreeSplitting limit (join limit D A) X) :
     ∃ Y, Refinement F Y ∧ ∀ i, Offers (Success (Y i)) (positive (X i)) := by
   have a := join_native limit (s.1 false) (s.1 true)
   have b := (offers_iff limit n m w p.1 a).mpr (s.2.2.1.trans (le_join_right limit))

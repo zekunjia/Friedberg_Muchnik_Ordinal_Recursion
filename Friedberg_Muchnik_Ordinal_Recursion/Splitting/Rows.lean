@@ -42,7 +42,7 @@ theorem split_of_positive_rows (h : IsSuccLimit β) {B : Obj β} (d : Native1 Me
       positive (X false) (tagSupport r B) ∧
       positive (X true) (tagSupport r B))
     (s : ∃ W, Native1 Mem W ∧ ∀ Y, positive W (tagSupport Y B) ↔ ¬ F Y) (a : ∀ i, OppositeAnswers h B F (X i)) :
-    DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   obtain ⟨W, nw, e⟩ := s
   let _ : Nonempty (Obj β) := ⟨(ops h).empty⟩
@@ -69,7 +69,7 @@ theorem split_of_cofinality_rows (h : IsSuccLimit β) (hc : sigmaOneCof β < β)
       positive (X false) (tagSupport r (point h hc)) ∧
       positive (X true) (tagSupport r (point h hc)))
     (s : StrictPredicate Mem F) (a : ∀ i, OppositeAnswers h (point h hc) F (X i)) :
-    DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   exact split_of_positive_rows h d m wk n l t (encode_failure_on_cofinality h hc pc s) a
 

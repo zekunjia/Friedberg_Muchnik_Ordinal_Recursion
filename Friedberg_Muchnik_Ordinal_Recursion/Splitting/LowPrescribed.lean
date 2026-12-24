@@ -35,13 +35,15 @@ theorem low_partition_iff (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)
     exact ⟨X, p, fun i => ⟨(t i).2.trans h (u i).2, (u i).1.trans h (t i).1⟩⟩
 
 include l in
-/-- In the same cofinality range, failure of the individual comparisons
-and success of the joint comparison characterize strict splitting with
-both degrees at least the half-jump. -/
-theorem low_full_split_iff (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
+/-- For cf_Σ₁(β) < β∗ and A strictly above the half-jump, the two failed
+individual comparisons and the successful joint comparison characterize when
+a β-r.e. partition of A realizes a nontrivial splitting of its degree with
+both parts at least the half-jump. -/
+theorem exists_partition_realizing_splitting_iff_low_cover
+    (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (wk : Weak Mem (diagonal h) D) (a : Native1 Mem A) (top : StrictlyBelow D A)
     (c : positive A C) :
-    (∃ Y, FullSplit h A Y ∧ ∀ i, Strong Mem D (Y i)) ↔
+    (∃ Y, RealizesNontrivialSplitting h A Y ∧ ∀ i, Strong Mem D (Y i)) ↔
     ∃ V : LowCover A, V.Reserved C ∧
       (∀ i, ¬ Offers (positive A) (V.outer i)) ∧
       Offers (positive A) (Together (V.inner false) (V.inner true)) := by

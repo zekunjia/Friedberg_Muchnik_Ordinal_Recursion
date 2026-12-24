@@ -68,7 +68,7 @@ def Division (F : Obj height.{u} → Prop) (L : Obj height) (Z : Bool → Obj he
 theorem split_of_division (f : Matrix F)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal limit) D)
     (r : Represents D (Lists L F) A) {Z : Bool → Obj height.{u}} (p : Division F L Z) :
-    ∃ X, DegreeSplit limit A X ∧ ∀ i, Represents D (Lists (Z i) F) (X i) := by
+    ∃ X, NontrivialDegreeSplitting limit A X ∧ ∀ i, Represents D (Lists (Z i) F) (X i) := by
   choose X x _ _ using fun i => list_representative (p.2.1 i) f n m w
   have t := (x false).join limit (x true)
   have q : Represents D (Lists L F) (join limit (X false) (X true)) :=

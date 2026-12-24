@@ -53,7 +53,7 @@ theorem piece_le (a : Total B f) (p : ∀ x, A x ↔ ∃ k, f (pair x k) = 0)
     · exact b ((permanent T f (le_max_left s t) m).symm.trans
         ((permanent T f (le_max_right s t) g).trans w))
 
-theorem recovered {P Q : ℕ → Prop} (p : ∀ x, A x ↔ P x ∨ Q x)
+theorem union_turing_le {P Q : ℕ → Prop} (p : ∀ x, A x ↔ P x ∨ Q x)
     (u : oracle P ≤ᵀ oracle R) (v : oracle Q ≤ᵀ oracle R) : oracle A ≤ᵀ oracle R :=
   total_iff.mpr (((show Dec R P from total_iff.mp u).disj (total_iff.mp v)).congr
     (fun i => (p i).symm)).val
@@ -101,11 +101,11 @@ theorem split (r : Oracle h R) (u : oracle R ≤ᵀ oracle B) :
   have z := merge_right B Q
   refine ⟨merge B P, merge B Q, (b.merge (piece_semi t a 1)).ce,
     (b.merge (piece_semi t a 2)).ce, merge_left .., merge_left .., ?_, ?_, x, y,
-    recovered m (l.trans (merge_left ..)) (z.trans (merge_right ..)),
+    union_turing_le m (l.trans (merge_left ..)) (z.trans (merge_right ..)),
     merge_le (merge_le d (piece_le t a p d 1 (by decide)))
       (merge_le d (piece_le t a p d 2 (by decide)))⟩
-  · exact fun j => y (recovered m (l.trans (j.trans (merge_left ..))) z)
-  · exact fun j => x (recovered m l (z.trans (j.trans (merge_left ..))))
+  · exact fun j => y (union_turing_le m (l.trans (j.trans (merge_left ..))) z)
+  · exact fun j => x (union_turing_le m l (z.trans (j.trans (merge_left ..))))
 
 end
 end OrdinalRecursion.Splitting.Numerical.Routing

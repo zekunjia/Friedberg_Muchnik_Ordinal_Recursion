@@ -137,7 +137,7 @@ theorem Partition.le_source (h : IsSuccLimit β) (hc : Collection β)
     · rintro ⟨_, ⟨S, p, rfl⟩, n⟩ x m b
       exact n x (mem_remove.mpr ⟨m, fun s => part.excludes i b (p x s)⟩) (part.subset i b)
 
-theorem Partition.recovery (h : IsSuccLimit β) (hc : Collection β)
+theorem Partition.source_le_join (h : IsSuccLimit β) (hc : Collection β)
     (part : Partition A X) : Strong Mem A (join h (X false) (X true)) := by
   refine (le_join_iff h).mpr ⟨fun P N _ V _ Z => positive A P ∧ V = N ∧ Z = N, ?_, ?_⟩
   · have t := @Term.coord (Obj β) 6
@@ -161,6 +161,6 @@ theorem regular_partition (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
   have c := (collection_iff h).mpr hc
   exact ⟨fun i => ⟨part.regular h c reg i, part.le_source h c reg i⟩,
     (join_le_iff h).mpr ⟨part.le_source h c reg false, part.le_source h c reg true⟩,
-    part.recovery h c⟩
+    part.source_le_join h c⟩
 
 end OrdinalRecursion.Splitting

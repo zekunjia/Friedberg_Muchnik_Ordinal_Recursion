@@ -22,7 +22,7 @@ def JointTest (A : Obj β → Prop) (X : Bool → Obj β → Prop)
     (L : ObjRel3 β) (R : Obj β → Obj β) : Prop :=
   ∀ P N, H Mem A P N ↔ ∃ r, L P N r ∧ positive (X false) (R r) ∧ positive (X true) (R r)
 
-theorem joint_recovery (h : IsSuccLimit β) (wk : Weak Mem (diagonal h) D)
+theorem le_join_of_joint_test (h : IsSuccLimit β) (wk : Weak Mem (diagonal h) D)
     (a : Native1 Mem A) (l : Strict3 Mem L) (n : Native2 Mem (fun x y => R x = y))
     (t : JointTest A X L R) :
     Strong Mem A (join h (join h D (X false)) (join h D (X true))) := by
@@ -124,12 +124,12 @@ theorem split_of_encoded_test (h : IsSuccLimit β) (d : Native1 Mem D)
     (t : JointTest (diagonal h) X L R) {P : Obj β}
     {W : Obj β → Prop} (nw : Native1 Mem W) (e : ∀ x, positive W (tagSupport x P) ↔ ¬ F x)
     (a : ∀ i, OppositeAnswers h P F (X i)) :
-    DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   have nd (i) := join_native h d (n i)
-  have split : DegreeSplit h (diagonal h) (fun i => join h D (X i)) :=
+  have split : NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) :=
     ⟨nd, fun i => ⟨diagonal_complete h (nd i), not_complete_of_answers h d m (n i) nw e (a i)⟩,
-      joint_recovery h wk (diagonal_native h) l r t,
+      le_join_of_joint_test h wk (diagonal_native h) l r t,
       diagonal_complete h (join_native h (nd false) (nd true))⟩
   exact ⟨split, fun i => ⟨le_join_left h, fun b =>
     split.incomparable h i (b.trans (le_join_left h))⟩⟩
@@ -141,7 +141,7 @@ theorem split_of_joint_test (h : IsSuccLimit β) (d : Native1 Mem D)
     (ne : Native2 Mem E) (tot : ∀ x, Mem x P → ∃! y, E x y)
     (onto : ∀ y, ∃ x, Mem x P ∧ E x y) (s : StrictPredicate Mem F)
     (a : ∀ i, OppositeAnswers h P F (X i)) :
-    DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   obtain ⟨W, nw, e⟩ := encode_failure h ne tot onto s
   exact split_of_encoded_test h d m wk n l r t nw e a
@@ -152,7 +152,7 @@ theorem split_of_projectum_rows (h : IsSuccLimit β) (hc : sigmaOneCof β < proj
     (t : JointTest (diagonal h) X L R) (s : StrictPredicate Mem F)
     (a : ∀ i, OppositeAnswers h (point h (proper_projectum h (hc.trans_le (projectum_le h))))
       F (X i)) :
-    DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   obtain ⟨E, e⟩ := presentation h hc.le
   refine split_of_joint_test h d m wk n l r t

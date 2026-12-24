@@ -51,11 +51,10 @@ theorem exclusion_of_schedule (s : DecisionStages J) (t : TestRows D J) (a : Ori
   exact ⟨f, testRows_not_strict s t,
     exclusion_of_simultaneous f (propagated_prohibition D s) (simultaneous_of_origins s a)⟩
 
-/-- Given an execution satisfying the two prediction rules and a strict
-split of the complete degree, the realized degree above the half-jump
-is join-irreducible. -/
+/-- Given the two prediction rules and a nontrivial splitting of the
+complete degree, the constructed degree above the half-jump is join-irreducible. -/
 theorem intermediate_of_schedule (s : DecisionStages J) (t : TestRows D J) (a : OriginRule D J)
-    (split : ∃ X, DegreeSplit limit.{u} (diagonal limit) X) :
+    (split : ∃ X, NontrivialDegreeSplitting limit.{u} (diagonal limit) X) :
     ∃ H B : Obj height.{u} → Prop, Native1 Mem H ∧ Native1 Mem (fun x => ¬ H x) ∧
       Weak Mem (diagonal limit) H ∧ Native1 Mem B ∧ StrictlyBelow H B ∧
       StrictlyBelow B (diagonal limit) ∧
@@ -75,7 +74,7 @@ theorem exclusion :
 /-- The conclusion at the Friedman ordinal uses only the splitting
 of the complete degree at this ordinal. -/
 theorem intermediate_of_complete_split
-    (split : ∃ X, DegreeSplit limit.{u} (diagonal limit) X) :
+    (split : ∃ X, NontrivialDegreeSplitting limit.{u} (diagonal limit) X) :
     ∃ H B : Obj height.{u} → Prop, Native1 Mem H ∧ Native1 Mem (fun x => ¬ H x) ∧
       Weak Mem (diagonal limit) H ∧ Native1 Mem B ∧ StrictlyBelow H B ∧
       StrictlyBelow B (diagonal limit) ∧

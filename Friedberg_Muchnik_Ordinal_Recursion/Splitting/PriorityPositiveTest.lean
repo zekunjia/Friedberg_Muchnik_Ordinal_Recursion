@@ -85,7 +85,7 @@ theorem fire_of_false (e : d.B.J j (pair (oneObj h) (pair (zeroObj h) P)))
 
 def sides (i : Bool) := Oracle h W d.R d.ℓ (boolObj h i)
 
-theorem recovery (P : Obj β) :
+theorem positive_diagonal_iff (P : Obj β) :
     positive (diagonal h) P ↔ ∃ m, d.Issue P m ∧
       positive (d.sides false) (tagSupport m W) ∧
       positive (d.sides true) (tagSupport m W) := by

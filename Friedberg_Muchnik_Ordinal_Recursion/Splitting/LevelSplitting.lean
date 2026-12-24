@@ -38,7 +38,7 @@ theorem level_split (f : Matrix F) (b : ¬ StrictPredicate Mem (Success F))
     (c : Cofinal L) (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (w : Weak Mem (diagonal limit) D) (a : Represents D (Lists L F) A) :
     ∃ Z X, Division F L Z ∧ (∀ z, Mem z (Z false) → ¬ Mem z (Z true)) ∧
-      DegreeSplit limit A X ∧
+      NontrivialDegreeSplitting limit A X ∧
       ∀ i, Represents D (Lists (Z i) F) (X i) ∧ StrictlyBelow D (X i) := by
   obtain ⟨Z, z, d⟩ := level_division f b c
   obtain ⟨X, p, q⟩ := split_of_division f n m w a z
@@ -48,11 +48,11 @@ private theorem split_below_irreducible {B : Obj height.{u} → Prop}
     (f : Matrix F) (b : ¬ StrictPredicate Mem (Success F))
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (w : Weak Mem (diagonal limit) D) (a : Realizes F A)
-    (ir : ¬ ∃ X, DegreeSplit limit (join limit D A) X) (c : Cofinal L)
+    (ir : ¬ ∃ X, NontrivialDegreeSplitting limit (join limit D A) X) (c : Cofinal L)
     (p : Represents D (Lists L F) B) :
     StrictlyBelow D B ∧
-      StrictlyBelow B (join limit D A) ∧ ∃ X, DegreeSplit limit B X ∧
-        ∀ i, StrictlyBelow D (X i) ∧ ∃ Y, DegreeSplit limit (X i) Y := by
+      StrictlyBelow B (join limit D A) ∧ ∃ X, NontrivialDegreeSplitting limit B X ∧
+        ∀ i, StrictlyBelow D (X i) ∧ ∃ Y, NontrivialDegreeSplitting limit (X i) Y := by
   obtain ⟨Z, X, z, _, d, v⟩ := level_split f b c n m w p
   have u := (lists_equivalent c.below c.unbounded f).1.trans limit (offers_to_matrix c.below f)
   have y : Strong Mem B (join limit D A) := (le_join_right limit).trans
@@ -66,10 +66,10 @@ private theorem split_below_irreducible {B : Obj height.{u} → Prop}
 theorem below_irreducible (f : Matrix F) (b : ¬ StrictPredicate Mem (Success F))
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (w : Weak Mem (diagonal limit) D) (a : Realizes F A)
-    (ir : ¬ ∃ X, DegreeSplit limit (join limit D A) X) (c : Cofinal L) :
+    (ir : ¬ ∃ X, NontrivialDegreeSplitting limit (join limit D A) X) (c : Cofinal L) :
     ∃ B, Represents D (Lists L F) B ∧ StrictlyBelow D B ∧
-      StrictlyBelow B (join limit D A) ∧ ∃ X, DegreeSplit limit B X ∧
-        ∀ i, StrictlyBelow D (X i) ∧ ∃ Y, DegreeSplit limit (X i) Y := by
+      StrictlyBelow B (join limit D A) ∧ ∃ X, NontrivialDegreeSplitting limit B X ∧
+        ∀ i, StrictlyBelow D (X i) ∧ ∃ Y, NontrivialDegreeSplitting limit (X i) Y := by
   obtain ⟨B, p, _⟩ := list_representative c f n m w
   exact ⟨B, p, split_below_irreducible f b n m w a ir c p⟩
 
@@ -79,11 +79,11 @@ namespace OrdinalRecursion.Splitting.Friedman
 
 universe u
 
-/-- At the Friedman ordinal one enumerable strong degree strictly
-between the least nonzero enumerable degree and the complete degree
-has three representatives. The first admits only comparable enumerable
-parts. The second has an incomparable partition with smaller join but
-no full strict split. The third has a full strict split. -/
+/-- At the Friedman ordinal one enumerable strong degree strictly between
+the least nonzero enumerable degree and the complete degree has three representatives.
+Every enumerable partition of the first has comparable parts. The second has
+a partition into incomparable parts with smaller join, but no enumerable partition
+realizes a nontrivial splitting of its degree. A partition of the third does. -/
 theorem three_partitions :
     ∃ D A : Obj height.{u} → Prop, Native1 Mem D ∧ Native1 Mem A ∧
       StrictlyBelow (fun _ => False) D ∧
@@ -91,10 +91,10 @@ theorem three_partitions :
       StrictlyBelow D A ∧ StrictlyBelow A (diagonal limit) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
-        (∃ Z, IncompleteSplit limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
-        ¬ ∃ Z, FullSplit limit B Z) ∧
+        (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
       (∃ C, Native1 Mem C ∧ SameDegree A C ∧
-        ∃ Z, FullSplit limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
+        ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
   obtain ⟨F, f, b⟩ := exists_nonstrict_matrix.{u}
   exact Levels.three_partitions f fun _ c =>
     (Levels.level_division f b c).imp fun _ d => d.1
@@ -112,17 +112,17 @@ theorem intermediate_with_three_partitions :
         SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
-        (∃ Z, IncompleteSplit limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
-        ¬ ∃ Z, FullSplit limit B Z) ∧
+        (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
       (∃ C, Native1 Mem C ∧ SameDegree A C ∧
-        ∃ Z, FullSplit limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
+        ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
   obtain ⟨D, n, m, w, _⟩ := least_nonzero.{u}
   obtain ⟨F, f, b, e⟩ := exclusion.{u}
   obtain ⟨U, r, _⟩ := f.realize
   let X := join limit D U
   have nx : Native1 Mem X := join_native limit n r.1
-  have no : ¬ ∃ Y, DegreeSplit limit X Y := irreducible f e r n m w
-  obtain ⟨_, Z, _, _, _, split, _⟩ := diagonal_split.{u}
+  have no : ¬ ∃ Y, NontrivialDegreeSplitting limit X Y := irreducible f e r n m w
+  obtain ⟨_, Z, _, _, _, split, _⟩ := diagonal_realizes_splitting.{u}
   obtain ⟨top, ir⟩ := below_complete_and_join_irreducible nx no ⟨Z, split.2⟩
   obtain ⟨L, l, _⟩ := Levels.all_levels.{u}
   obtain ⟨A, a, g, _⟩ := Levels.list_representative l f n m w

@@ -14,13 +14,14 @@ variable {F A D : Obj height.{u} → Prop}
 
 theorem irreducible (f : Matrix F) (a : Exclusion F) (p : Realizes F A)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal limit) D) :
-    ¬ ∃ X, DegreeSplit limit (join limit D A) X := by
+    ¬ ∃ X, NontrivialDegreeSplitting limit (join limit D A) X := by
   rintro ⟨X, s⟩
   obtain ⟨Y, d, _⟩ := refine_split f p n m w s
   exact no_refinement f a d
 
 theorem below_complete_and_join_irreducible (n : Native1 Mem A)
-    (no : ¬ ∃ X, DegreeSplit limit A X) (s : ∃ X, DegreeSplit limit.{u} (diagonal limit) X) :
+    (no : ¬ ∃ X, NontrivialDegreeSplitting limit A X)
+      (s : ∃ X, NontrivialDegreeSplitting limit.{u} (diagonal limit) X) :
     StrictlyBelow A (diagonal limit) ∧
       ∀ X : Bool → Obj height → Prop, (∀ i, Native1 Mem (X i)) →
         SameDegree A (join limit (X false) (X true)) → ∃ i, SameDegree A (X i) := by
@@ -39,7 +40,7 @@ join-irreducible strong enumerable degree at the Friedman ordinal. -/
 theorem intermediate_of_exclusion (f : Matrix F) (a : Exclusion F)
     (b : ¬ StrictPredicate Mem (Success F)) (p : Realizes F A)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal limit) D)
-    (s : ∃ X, DegreeSplit limit.{u} (diagonal limit) X) :
+    (s : ∃ X, NontrivialDegreeSplitting limit.{u} (diagonal limit) X) :
     ∃ B, Native1 Mem B ∧ StrictlyBelow D B ∧ StrictlyBelow B (diagonal limit) ∧
       ∀ X : Bool → Obj height → Prop, (∀ i, Native1 Mem (X i)) →
         SameDegree B (join limit (X false) (X true)) → ∃ i, SameDegree B (X i) := by

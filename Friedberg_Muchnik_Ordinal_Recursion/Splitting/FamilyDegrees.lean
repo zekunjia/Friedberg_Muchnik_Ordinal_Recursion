@@ -120,9 +120,9 @@ def SplittingFamilies (h : IsSuccLimit β) (D A : Obj β → Prop) :=
     (∀ i, ∃ B, Represents D (RestrictedPositive A (V i)) B ∧ StrictlyBelow B A) ∧
     Represents D (RestrictedPositive A (unionFamily h (V false) (V true))) A
 
-theorem of_full_split {Z : Bool → Obj β → Prop} (pc : projectum β ≤ sigmaOneCof β)
+theorem families_of_realizing_partition {Z : Bool → Obj β → Prop} (pc : projectum β ≤ sigmaOneCof β)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (wk : Weak Mem (diagonal h) D)
-    (a : Native1 Mem A) (p : FullSplit h A Z) (u : ∀ i, Strong Mem D (Z i)) :
+    (a : Native1 Mem A) (p : RealizesNontrivialSplitting h A Z) (u : ∀ i, Strong Mem D (Z i)) :
     SplittingFamilies h D A := by
   obtain ⟨V, v, s, e⟩ := p.1.families h pc
   have r (i) : Represents D (RestrictedPositive A (V i)) (Z i) :=
@@ -139,7 +139,7 @@ theorem SplittingFamilies.realize (pc : projectum β ≤ sigmaOneCof β)
     (a : Native1 Mem A) (f : SplittingFamilies h D A)
     (modify : ∀ X, Partition A X → ∃ Y, Partition A Y ∧
       ∀ i, SameDegree (Y i) (join h D (X i))) :
-    ∃ Y, FullSplit h A Y ∧ ∀ i, Strong Mem D (Y i) := by
+    ∃ Y, RealizesNontrivialSplitting h A Y ∧ ∀ i, Strong Mem D (Y i) := by
   obtain ⟨V, v, s, lower, top⟩ := f
   have e (i) : Equivalent (RestrictedPositive A (V i)) (RestrictedPositive A (V i)) :=
     ⟨Offers.refl _, Offers.refl _⟩
@@ -156,15 +156,16 @@ theorem SplittingFamilies.realize (pc : projectum β ≤ sigmaOneCof β)
   have t := (r i).unique h n m wk b
   exact ⟨t.1.trans l, fun q => g (q.trans t.1)⟩
 
-/-- For β∗ ≤ cf_Σ₁(β) < β, a β-r.e. set of degree above the half-jump
-splits with both pieces computing the half-jump precisely when separated
-increasing families represent proper lower degrees and their union
-represents the original degree. -/
-theorem full_split_above_iff (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
+/-- For β∗ ≤ cf_Σ₁(β) < β and A strictly above the half-jump, a β-r.e.
+partition of A can realize a nontrivial splitting with both degrees at least
+the half-jump exactly when separated increasing families represent strictly
+smaller degrees and their union represents the degree of A. -/
+theorem exists_partition_realizing_splitting_iff_families
+    (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (wk : Weak Mem (diagonal h) D)
     (a : Native1 Mem A) (b : StrictlyBelow D A) :
-    (∃ X, FullSplit h A X ∧ ∀ i, Strong Mem D (X i)) ↔ SplittingFamilies h D A :=
-  ⟨fun ⟨_, p, u⟩ => of_full_split h pc n m wk a p u, fun t =>
+    (∃ X, RealizesNontrivialSplitting h A X ∧ ∀ i, Strong Mem D (X i)) ↔ SplittingFamilies h D A :=
+  ⟨fun ⟨_, p, u⟩ => families_of_realizing_partition h pc n m wk a p u, fun t =>
     t.realize h pc n m wk a (fun _ => modify_partition h hc a n m wk b.2)⟩
 
 end OrdinalRecursion.Splitting

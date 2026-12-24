@@ -57,7 +57,7 @@ theorem region_native : Native2 Mem (fun x y => region h low x = y) := by
   exact .matrix ((simple_cone h low (simple_fst (simple_fst x)) (simple_fst (simple_snd x))
     (simple_snd (simple_snd x))).eq (Term.coord 1).simple)
 
-theorem recovery (P : Obj β) :
+theorem positive_diagonal_iff (P : Obj β) :
     positive (diagonal h) P ↔ ∃ m, d.Issue P m ∧
       positive (d.sides false) (region h low m) ∧ positive (d.sides true) (region h low m) := by
   constructor
@@ -105,14 +105,14 @@ theorem joint : JointTest (diagonal h) d.sides d.Test (region h low) := by
   intro P N
   constructor
   · rintro ⟨p,q⟩
-    obtain ⟨k,u,v⟩ := (d.recovery P).mp p
+    obtain ⟨k,u,v⟩ := (d.positive_diagonal_iff P).mp p
     exact ⟨k,⟨u,q⟩,v⟩
   · rintro ⟨k,⟨u,q⟩,v⟩
-    exact ⟨(d.recovery P).mpr ⟨k,u,v⟩,q⟩
+    exact ⟨(d.positive_diagonal_iff P).mpr ⟨k,u,v⟩,q⟩
 
 theorem split {D : Obj β → Prop} (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x))
     (wk : Weak Mem (diagonal h) D) :
-    DegreeSplit h (diagonal h) (fun i => join h D (d.sides i)) ∧
+    NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (d.sides i)) ∧
       ∀ i, StrictlyBelow D (join h D (d.sides i)) :=
   split_of_projectum_rows h low n m wk (fun _ => d.solution.native _)
     d.test_strict region_native d.joint d.finished_strict d.answers

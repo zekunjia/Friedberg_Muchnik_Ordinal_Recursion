@@ -35,13 +35,13 @@ variable {D : Obj β → Prop}
 theorem high_split_of_order (h : IsSuccLimit β) (pc : projectum β ≤ sigmaOneCof β)
     (hc : sigmaOneCof β < β) (l : Report.OrderedLabels h) (n : Native1 Mem D)
     (m : Native1 Mem (fun x => ¬ D x)) (wk : Weak Mem (diagonal h) D) :
-    ∃ X, DegreeSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
+    ∃ X, NontrivialDegreeSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
   Report.split h pc hc l.ballot l.complete n m wk
 
 theorem split_above_of_projectum_le_cofinality (h : IsSuccLimit β)
     (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (wk : Weak Mem (diagonal h) D) :
-    ∃ X, DegreeSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) := by
+    ∃ X, NontrivialDegreeSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) := by
   rcases le_or_gt (theta β) (kappa β) with t|t
   · exact split_of_theta_le_kappa h t hc n m wk
   rcases Report.cases_of_long h hc t with l|a
@@ -49,14 +49,14 @@ theorem split_above_of_projectum_le_cofinality (h : IsSuccLimit β)
   obtain ⟨L, c⟩ := Report.edge_labels h a
   exact Report.split h pc hc L c n m wk
 
-/-- At proper Σ₁-cofinality at least as large as the projectum, two β-r.e.
-sets joined separately with the half-jump give a strict splitting of the
-complete strong degree. Both factors strictly exceed the half-jump. -/
+/-- If β∗ ≤ cf_Σ₁(β) < β, adjoining the half-jump to each of two β-r.e.
+sets gives a nontrivial splitting of the complete strong degree. Both factors
+strictly exceed the half-jump. -/
 theorem high_split (h : IsSuccLimit β)
     (pc : projectum β ≤ sigmaOneCof β) (hc : sigmaOneCof β < β)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (wk : Weak Mem (diagonal h) D) :
     ∃ X : Bool → Obj β → Prop, (∀ i, Native1 Mem (X i)) ∧
-      DegreeSplit h (diagonal h) (fun i => join h D (X i)) ∧
+      NontrivialDegreeSplitting h (diagonal h) (fun i => join h D (X i)) ∧
       ∀ i, StrictlyBelow D (join h D (X i)) := by
   obtain ⟨Y, y, b⟩ := split_above_of_projectum_le_cofinality h pc hc n m wk
   have g (i) : SameDegree (Y i) (join h D (Y i)) :=

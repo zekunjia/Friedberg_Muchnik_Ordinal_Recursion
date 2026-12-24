@@ -47,16 +47,16 @@ run_cmd do
       ``Splitting.regular_partition,
       ``Splitting.regular_representative,
       ``Splitting.diagonal_finite_cover,
-      ``Splitting.diagonal_split_necessary,
-      ``Splitting.full_split_iff,
+      ``Splitting.necessary_of_diagonal_realizes_splitting,
+      ``Splitting.exists_partition_realizing_splitting_iff,
       ``Splitting.realization_iff,
       ``Splitting.deletion_iff,
       ``Splitting.exists_unbounded_zero_region,
-      ``Splitting.degree_split_iff_representative,
-      ``Splitting.exists_full_split,
+      ``Splitting.nontrivial_splitting_iff_exists_representative,
+      ``Splitting.exists_partition_realizing_splitting,
       ``Splitting.regular_avoidance,
-      ``Splitting.regular_splitting_iff,
-      ``Splitting.full_projectum_splitting_iff,
+      ``Splitting.regular_realizes_splitting_iff,
+      ``Splitting.full_projectum_realizes_splitting_iff,
       ``Splitting.degree_splitting_iff,
       ``Splitting.complete_degree_splits_of_collection,
       ``Splitting.diagonal_splitting_of_collection,
@@ -66,7 +66,7 @@ run_cmd do
       ``Splitting.exists_tame_partition,
       ``Splitting.modify_diagonal,
       ``Splitting.partition_below_weak_oracle,
-      ``Splitting.prescribe_diagonal_split,
+      ``Splitting.realize_splitting_on_diagonal,
       ``Splitting.diagonal_partitions_above_half_jump,
       ``Splitting.omit_tail,
       ``Splitting.split_of_projectum_rows,
@@ -83,7 +83,7 @@ run_cmd do
       ``Splitting.modify_partition,
       ``Splitting.partition_families_iff,
       ``Splitting.family_represented,
-      ``Splitting.full_split_above_iff,
+      ``Splitting.exists_partition_realizing_splitting_iff_families,
       ``Splitting.partition_degrees_iff_positive,
       ``Splitting.prescribed_by_families_iff,
       ``Splitting.Represents.union,
@@ -92,14 +92,14 @@ run_cmd do
       ``Splitting.Friedman.decoder,
       ``Splitting.Friedman.pressing,
       ``Splitting.low_partition_iff,
-      ``Splitting.low_full_split_iff,
+      ``Splitting.exists_partition_realizing_splitting_iff_low_cover,
       ``Splitting.high_select,
       ``Splitting.OmegaRun.certified_run,
       ``Splitting.OmegaRun.enumeration,
       ``Splitting.projectum_omega_split,
-      ``Splitting.projectum_omega_diagonal_split,
+      ``Splitting.diagonal_realizes_splitting_of_projectum_omega,
       ``Splitting.complete_degree_splits_of_projectum_omega,
-      ``Splitting.diagonal_split_iff_of_projectum_omega,
+      ``Splitting.diagonal_realizes_splitting_iff_of_projectum_omega,
       ``Splitting.Friedman.least_nonzero,
       ``Splitting.Friedman.refine_split,
       ``Splitting.Friedman.bound_function,
@@ -119,9 +119,9 @@ run_cmd do
       ``Splitting.Numerical.enumeration,
       ``Splitting.Numerical.exists_oracle,
       ``Splitting.Numerical.code_nat,
-      ``Splitting.diagonal_priority_split,
+      ``Splitting.diagonal_realizes_splitting_of_priorities,
       ``Splitting.splitting_of_priorities,
-      ``Splitting.Priority.Run.recovery,
+      ``Splitting.Priority.Run.positive_diagonal_iff,
       ``Splitting.Priority.Run.answers,
       ``Splitting.Priority.Run.bound,
       ``Splitting.partial_bound,
@@ -143,7 +143,7 @@ run_cmd do
       ``Splitting.Friedman.Matrix.realize,
       ``Splitting.Friedman.exclusion,
       ``Splitting.Friedman.intermediate,
-      ``Splitting.Friedman.diagonal_split,
+      ``Splitting.Friedman.diagonal_realizes_splitting,
       ``Splitting.Friedman.Levels.above_least_without_incomparable,
       ``Splitting.Numerical.above_half,
       ``Splitting.Friedman.three_partitions,
@@ -154,7 +154,7 @@ run_cmd do
       ``Splitting.RegularMatch.realize,
       ``Splitting.low_priority_split,
       ``Splitting.split_of_theta_le_kappa,
-      ``Splitting.diagonal_split_of_theta_le_kappa,
+      ``Splitting.diagonal_realizes_splitting_of_theta_le_kappa,
       ``Splitting.splitting_of_theta_le_kappa,
       ``Splitting.Prediction.prediction_exists,
       ``Splitting.Prediction.prediction_lists,
@@ -169,13 +169,13 @@ run_cmd do
       ``Splitting.LowLong.machine,
       ``Splitting.LowLong.Run.accurate,
       ``Splitting.LowLong.Run.correct,
-      ``Splitting.LowLong.Run.recovery,
+      ``Splitting.LowLong.Run.exists_joint_test,
       ``Splitting.low_long_split,
       ``Splitting.low_split,
       ``Splitting.split_above_half_jump,
-      ``Splitting.diagonal_split_above_half_jump,
+      ``Splitting.diagonal_realizes_splitting_above_half_jump,
       ``Splitting.complete_degree_splits,
-      ``Splitting.diagonal_split_iff,
+      ``Splitting.diagonal_realizes_splitting_iff,
       ``Splitting.Numerical.Oracle.indices_tuple_iff,
       ``Splitting.Numerical.Oracle.numbers_tuple_iff,
       ``Splitting.support_enumeration,
@@ -216,16 +216,16 @@ run_cmd do
 #print axioms Splitting.regular_partition
 #print axioms Splitting.regular_representative
 #print axioms Splitting.diagonal_finite_cover
-#print axioms Splitting.diagonal_split_necessary
-#print axioms Splitting.full_split_iff
+#print axioms Splitting.necessary_of_diagonal_realizes_splitting
+#print axioms Splitting.exists_partition_realizing_splitting_iff
 #print axioms Splitting.realization_iff
 #print axioms Splitting.deletion_iff
 #print axioms Splitting.exists_unbounded_zero_region
-#print axioms Splitting.degree_split_iff_representative
-#print axioms Splitting.exists_full_split
+#print axioms Splitting.nontrivial_splitting_iff_exists_representative
+#print axioms Splitting.exists_partition_realizing_splitting
 #print axioms Splitting.regular_avoidance
-#print axioms Splitting.regular_splitting_iff
-#print axioms Splitting.full_projectum_splitting_iff
+#print axioms Splitting.regular_realizes_splitting_iff
+#print axioms Splitting.full_projectum_realizes_splitting_iff
 #print axioms Splitting.degree_splitting_iff
 #print axioms Splitting.complete_degree_splits_of_collection
 #print axioms Splitting.diagonal_splitting_of_collection
@@ -235,7 +235,7 @@ run_cmd do
 #print axioms Splitting.exists_tame_partition
 #print axioms Splitting.modify_diagonal
 #print axioms Splitting.partition_below_weak_oracle
-#print axioms Splitting.prescribe_diagonal_split
+#print axioms Splitting.realize_splitting_on_diagonal
 #print axioms Splitting.diagonal_partitions_above_half_jump
 #print axioms Splitting.omit_tail
 #print axioms Splitting.split_of_projectum_rows
@@ -252,7 +252,7 @@ run_cmd do
 #print axioms Splitting.modify_partition
 #print axioms Splitting.partition_families_iff
 #print axioms Splitting.family_represented
-#print axioms Splitting.full_split_above_iff
+#print axioms Splitting.exists_partition_realizing_splitting_iff_families
 #print axioms Splitting.partition_degrees_iff_positive
 #print axioms Splitting.prescribed_by_families_iff
 #print axioms Splitting.Represents.union
@@ -261,14 +261,14 @@ run_cmd do
 #print axioms Splitting.Friedman.decoder
 #print axioms Splitting.Friedman.pressing
 #print axioms Splitting.low_partition_iff
-#print axioms Splitting.low_full_split_iff
+#print axioms Splitting.exists_partition_realizing_splitting_iff_low_cover
 #print axioms Splitting.high_select
 #print axioms Splitting.OmegaRun.certified_run
 #print axioms Splitting.OmegaRun.enumeration
 #print axioms Splitting.projectum_omega_split
-#print axioms Splitting.projectum_omega_diagonal_split
+#print axioms Splitting.diagonal_realizes_splitting_of_projectum_omega
 #print axioms Splitting.complete_degree_splits_of_projectum_omega
-#print axioms Splitting.diagonal_split_iff_of_projectum_omega
+#print axioms Splitting.diagonal_realizes_splitting_iff_of_projectum_omega
 #print axioms Splitting.Friedman.least_nonzero
 #print axioms Splitting.Friedman.refine_split
 #print axioms Splitting.Friedman.bound_function
@@ -288,9 +288,9 @@ run_cmd do
 #print axioms Splitting.Numerical.enumeration
 #print axioms Splitting.Numerical.exists_oracle
 #print axioms Splitting.Numerical.code_nat
-#print axioms Splitting.diagonal_priority_split
+#print axioms Splitting.diagonal_realizes_splitting_of_priorities
 #print axioms Splitting.splitting_of_priorities
-#print axioms Splitting.Priority.Run.recovery
+#print axioms Splitting.Priority.Run.positive_diagonal_iff
 #print axioms Splitting.Priority.Run.answers
 #print axioms Splitting.Priority.Run.bound
 #print axioms Splitting.partial_bound
@@ -312,7 +312,7 @@ run_cmd do
 #print axioms Splitting.Friedman.Matrix.realize
 #print axioms Splitting.Friedman.exclusion
 #print axioms Splitting.Friedman.intermediate
-#print axioms Splitting.Friedman.diagonal_split
+#print axioms Splitting.Friedman.diagonal_realizes_splitting
 #print axioms Splitting.Friedman.Levels.above_least_without_incomparable
 #print axioms Splitting.Numerical.above_half
 #print axioms Splitting.Friedman.three_partitions
@@ -323,7 +323,7 @@ run_cmd do
 #print axioms Splitting.RegularMatch.realize
 #print axioms Splitting.low_priority_split
 #print axioms Splitting.split_of_theta_le_kappa
-#print axioms Splitting.diagonal_split_of_theta_le_kappa
+#print axioms Splitting.diagonal_realizes_splitting_of_theta_le_kappa
 #print axioms Splitting.splitting_of_theta_le_kappa
 #print axioms Splitting.Prediction.prediction_exists
 #print axioms Splitting.Prediction.prediction_lists
@@ -338,13 +338,13 @@ run_cmd do
 #print axioms Splitting.LowLong.machine
 #print axioms Splitting.LowLong.Run.accurate
 #print axioms Splitting.LowLong.Run.correct
-#print axioms Splitting.LowLong.Run.recovery
+#print axioms Splitting.LowLong.Run.exists_joint_test
 #print axioms Splitting.low_long_split
 #print axioms Splitting.low_split
 #print axioms Splitting.split_above_half_jump
-#print axioms Splitting.diagonal_split_above_half_jump
+#print axioms Splitting.diagonal_realizes_splitting_above_half_jump
 #print axioms Splitting.complete_degree_splits
-#print axioms Splitting.diagonal_split_iff
+#print axioms Splitting.diagonal_realizes_splitting_iff
 #print axioms Splitting.Numerical.Oracle.indices_tuple_iff
 #print axioms Splitting.Numerical.Oracle.numbers_tuple_iff
 #print axioms Splitting.support_enumeration
@@ -485,12 +485,12 @@ example (c : sigmaOneCof β = β) :
 
 include h n in
 example (c : sigmaOneCof β = β) (r : ∀ P : Obj β, Internal (fun x => Mem x P ∧ A x)) :
-    (∃ X, FullSplit h A X) ↔ ¬ Native1 Mem (fun x => ¬ A x) :=
-  regular_splitting_iff h c n r
+    (∃ X, RealizesNontrivialSplitting h A X) ↔ ¬ Native1 Mem (fun x => ¬ A x) :=
+  regular_realizes_splitting_iff h c n r
 
 example (c : sigmaOneCof β = β) :
-    ((∃ X, FullSplit h (diagonal h) X) ↔ projectum β = β) ∧
-    ∃ B X, Native1 Mem B ∧ SameDegree (diagonal h) B ∧ FullSplit h B X :=
+    ((∃ X, RealizesNontrivialSplitting h (diagonal h) X) ↔ projectum β = β) ∧
+    ∃ B X, Native1 Mem B ∧ SameDegree (diagonal h) B ∧ RealizesNontrivialSplitting h B X :=
   diagonal_splitting_of_collection h c
 
 example (D : Obj β → Prop) (wk : Weak Mem (diagonal h) D)
@@ -502,8 +502,8 @@ example (D : Obj β → Prop) (wk : Weak Mem (diagonal h) D)
 
 include h n in
 example {W : Obj β} (s : Splitting.Small W) (w : positive A W) :
-    (∃ X, FullSplit h A X) ↔ ∃ O, SplitCondition A W O :=
-  full_split_iff h n s w
+    (∃ X, RealizesNontrivialSplitting h A X) ↔ ∃ O, NontrivialSplittingCondition A W O :=
+  exists_partition_realizing_splitting_iff h n s w
 
 include h n in
 example {W : Obj β} (s : Splitting.Small W) (w : positive A W) (B : Bool → Obj β → Prop) :
@@ -513,17 +513,17 @@ example {W : Obj β} (s : Splitting.Small W) (w : positive A W) (B : Bool → Ob
 
 include h n in
 example (hp : projectum β = β) :
-    (∃ X, FullSplit h A X) ↔ ¬ Native1 Mem (fun x => ¬ A x) :=
-  full_projectum_splitting_iff h hp n
+    (∃ X, RealizesNontrivialSplitting h A X) ↔ ¬ Native1 Mem (fun x => ¬ A x) :=
+  full_projectum_realizes_splitting_iff h hp n
 
 example (p : projectum β = ω) :
-    ∃ X, DegreeSplit h (diagonal h) X :=
+    ∃ X, NontrivialDegreeSplitting h (diagonal h) X :=
   complete_degree_splits_of_projectum_omega h p
 
 example (p : projectum β = ω) (c : sigmaOneCof β < β) :
     ∃ D X, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
-      FullSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
-  projectum_omega_diagonal_split h p c
+      RealizesNontrivialSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
+  diagonal_realizes_splitting_of_projectum_omega h p c
 
 end
 
@@ -533,8 +533,8 @@ open Splitting Splitting.Friedman
 example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : theta β ≤ kappa β)
     (q : kappa β ≤ sigmaOneCof β) (c : sigmaOneCof β < β) :
     ∃ D X, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
-      FullSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
-  diagonal_priority_split h p q c
+      RealizesNontrivialSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
+  diagonal_realizes_splitting_of_priorities h p q c
 
 example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : projectum β = ω)
     (c : sigmaOneCof β = ω) (b : ω < β) :
@@ -560,15 +560,15 @@ example (β : Ordinal.{u}) (h : IsSuccLimit β) (p : projectum β = ω)
     (c : sigmaOneCof β = ω) (b : ω < β) (D X : Obj β → Prop)
     (n : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal h) D)
     (a : Native1 Mem X) (r : StrictlyBelow D X) :
-    ∃ A : Bool → ℕ → Prop, DegreeSplit h X (fun i => Numerical.Numbers h (A i)) ∧
+    ∃ A : Bool → ℕ → Prop, NontrivialDegreeSplitting h X (fun i => Numerical.Numbers h (A i)) ∧
       ∀ i, StrictlyBelow D (Numerical.Numbers h (A i)) :=
   Numerical.above_half h p c b n m w a r
 
 example :
     ∃ H : Obj (alephL.{u} (alephL 1) * ω) → Prop, ∃ X,
       Native1 Mem H ∧ Native1 Mem (fun x => ¬ H x) ∧ Weak Mem (diagonal limit) H ∧
-      FullSplit limit (diagonal limit) X ∧ ∀ i, StrictlyBelow H (X i) :=
-  Friedman.diagonal_split
+      RealizesNontrivialSplitting limit (diagonal limit) X ∧ ∀ i, StrictlyBelow H (X i) :=
+  Friedman.diagonal_realizes_splitting
 
 example :
     ∃ H B : Obj (alephL.{u} (alephL 1) * ω) → Prop,
@@ -587,10 +587,10 @@ example :
         SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
-        (∃ Z, IncompleteSplit limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
-        ¬ ∃ Z, FullSplit limit B Z) ∧
+        (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
       (∃ C, Native1 Mem C ∧ SameDegree A C ∧
-        ∃ Z, FullSplit limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) :=
+        ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) :=
   Friedman.intermediate_with_three_partitions
 
 end
@@ -609,11 +609,11 @@ example :
 
 example (hc : sigmaOneCof β < β) :
     ∃ D X, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
-      FullSplit h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
-  diagonal_split_above_half_jump h hc
+      RealizesNontrivialSplitting h (diagonal h) X ∧ ∀ i, StrictlyBelow D (X i) :=
+  diagonal_realizes_splitting_above_half_jump h hc
 
 example :
-    (∃ X, FullSplit h (diagonal h) X) ↔ sigmaOneCof β < β ∨ projectum β = β :=
-  diagonal_split_iff h
+    (∃ X, RealizesNontrivialSplitting h (diagonal h) X) ↔ sigmaOneCof β < β ∨ projectum β = β :=
+  diagonal_realizes_splitting_iff h
 
 end

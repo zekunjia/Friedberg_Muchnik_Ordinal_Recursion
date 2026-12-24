@@ -13,14 +13,16 @@ variable {β : Ordinal.{u}}
 
 variable {A : Obj β → Prop} {O X B : Bool → Obj β → Prop} {W : Obj β}
 
-def DegreeSplit (h : IsSuccLimit β) (A : Obj β → Prop) (X : Bool → Obj β → Prop) :=
+/-- Two β-r.e. sets of strictly smaller degrees whose join has the degree of A. -/
+def NontrivialDegreeSplitting (h : IsSuccLimit β) (A : Obj β → Prop) (X : Bool → Obj β → Prop) :=
   (∀ i, Native1 Mem (X i)) ∧ (∀ i, StrictlyBelow (X i) A) ∧
     SameDegree A (join h (X false) (X true))
 
-def FullSplit (h : IsSuccLimit β) (A : Obj β → Prop) (X : Bool → Obj β → Prop) :=
-  Partition A X ∧ DegreeSplit h A X
+/-- A β-r.e. partition of A realizing a nontrivial splitting of its strong degree. -/
+def RealizesNontrivialSplitting (h : IsSuccLimit β) (A : Obj β → Prop) (X : Bool → Obj β → Prop) :=
+  Partition A X ∧ NontrivialDegreeSplitting h A X
 
-def SplitCondition (A : Obj β → Prop) (W : Obj β) (O : Bool → Obj β → Prop) :=
+def NontrivialSplittingCondition (A : Obj β → Prop) (W : Obj β) (O : Bool → Obj β → Prop) :=
   Permissions A O W ∧
     (∀ i, ToOracle (SideTest A O W i) A ∧ ¬ Via (H Mem A) (SideTest A O W i)) ∧
     RobustPair A A O
@@ -29,7 +31,8 @@ def RealizationCondition (A : Obj β → Prop) (W : Obj β) (B O : Bool → Obj 
   Permissions A O W ∧
     ∀ i, ToOracle (SideTest A O W i) (B i) ∧ Robust (B i) A O i
 
-theorem DegreeSplit.incomparable (h : IsSuccLimit β) (d : DegreeSplit h A X) (i : Bool) :
+theorem NontrivialDegreeSplitting.incomparable (h : IsSuccLimit β)
+    (d : NontrivialDegreeSplitting h A X) (i : Bool) :
     ¬ Strong Mem (X i) (X (!i)) := by
   intro b
   have u : Strong Mem (join h (X false) (X true)) (X (!i)) := by
@@ -39,8 +42,9 @@ theorem DegreeSplit.incomparable (h : IsSuccLimit β) (d : DegreeSplit h A X) (i
     · exact ⟨Strong.refl _ _, b⟩
   exact (d.2.1 (!i)).2 (d.2.2.1.trans u)
 
-theorem SplitCondition.splits (h : IsSuccLimit β) (sw : Small W) (c : SplitCondition A W O)
-    (p : Partition A X) (o : Permitted O X) : FullSplit h A X := by
+theorem NontrivialSplittingCondition.realizes (h : IsSuccLimit β) (sw : Small W)
+    (c : NontrivialSplittingCondition A W O)
+    (p : Partition A X) (o : Permitted O X) : RealizesNontrivialSplitting h A X := by
   have low (i) := (c.1.upper h sw p o i).toOracle (c.2.1 i).1
   refine ⟨p, p.native, fun i => ⟨low i, fun g => ?_⟩, c.2.2.reduce h p o,
     (join_le_iff h).mpr ⟨low false, low true⟩⟩
@@ -66,11 +70,11 @@ theorem RealizationCondition.realizes (h : IsSuccLimit β) (sw : Small W)
     ∀ i, SameDegree (X i) (B i) :=
   fun i => ⟨(c.1.upper h sw p o i).toOracle (c.2 i).1, (c.2 i).2.reduce p o⟩
 
-theorem SplitCondition.prescribe (h : IsSuccLimit β) (a : Native1 Mem A)
-    (sw : Small W) (w : ∀ x, Mem x W → A x) (c : SplitCondition A W O) (D : Obj β) :
-    ∃ X, FullSplit h A X ∧ Permitted O X ∧ ∀ x, Mem x W → (X true x ↔ Mem x D) := by
+theorem NontrivialSplittingCondition.prescribe (h : IsSuccLimit β) (a : Native1 Mem A)
+    (sw : Small W) (w : ∀ x, Mem x W → A x) (c : NontrivialSplittingCondition A W O) (D : Obj β) :
+    ∃ X, RealizesNontrivialSplitting h A X ∧ Permitted O X ∧ ∀ x, Mem x W → (X true x ↔ Mem x D) := by
   obtain ⟨X, p, o, e⟩ := c.1.assign h a D
-  exact ⟨X, c.splits h sw p o, o, fun x m => (e x m).trans (and_iff_right (w x m))⟩
+  exact ⟨X, c.realizes h sw p o, o, fun x m => (e x m).trans (and_iff_right (w x m))⟩
 
 theorem RealizationCondition.prescribe (h : IsSuccLimit β) (a : Native1 Mem A)
     (sw : Small W) (w : ∀ x, Mem x W → A x) (c : RealizationCondition A W B O) (D : Obj β) :
@@ -79,14 +83,15 @@ theorem RealizationCondition.prescribe (h : IsSuccLimit β) (a : Native1 Mem A)
   obtain ⟨X, p, o, e⟩ := c.1.assign h a D
   exact ⟨X, p, c.realizes h sw p o, o, fun x m => (e x m).trans (and_iff_right (w x m))⟩
 
-/-- An enumerable source admits a full strict split exactly when there are
-permissions with strictly lower side tests and a single robust recovery table. -/
-theorem full_split_iff (h : IsSuccLimit β) (a : Native1 Mem A)
+/-- Some β-r.e. partition of A realizes a nontrivial splitting of its degree
+exactly when there are permissions with strictly lower side tests and a
+uniform reduction of A to the join of the parts. -/
+theorem exists_partition_realizing_splitting_iff (h : IsSuccLimit β) (a : Native1 Mem A)
     (sw : Small W) (w : ∀ x, Mem x W → A x) :
-    (∃ X, FullSplit h A X) ↔ ∃ O, SplitCondition A W O := by
+    (∃ X, RealizesNontrivialSplitting h A X) ↔ ∃ O, NontrivialSplittingCondition A W O := by
   constructor
-  · rintro ⟨X, part, _, low, recov, _⟩
-    refine ⟨allowBoth X W, part.permissions h w, fun i => ?_, part.robustPair h sw recov⟩
+  · rintro ⟨X, part, _, low, leJoin, _⟩
+    refine ⟨allowBoth X W, part.permissions h w, fun i => ?_, part.robustPair h sw leJoin⟩
     have b := part.test_le h sw a w i
     exact ⟨b.trans (low i).1, fun g => (low i).2 (g.toOracle b)⟩
   · rintro ⟨O, c⟩

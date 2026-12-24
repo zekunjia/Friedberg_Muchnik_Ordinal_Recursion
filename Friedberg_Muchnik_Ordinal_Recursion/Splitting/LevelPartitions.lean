@@ -19,10 +19,10 @@ theorem three_partitions (f : Matrix F)
       StrictlyBelow D A ∧ StrictlyBelow A (diagonal limit) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
-        (∃ Z, IncompleteSplit limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
-        ¬ ∃ Z, FullSplit limit B Z) ∧
+        (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
       (∃ C, Native1 Mem C ∧ SameDegree A C ∧
-        ∃ Z, FullSplit limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
+        ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
   obtain ⟨D, n, m, w, d, _, least, _⟩ := least_nonzero.{u}
   obtain ⟨L, l, _⟩ := all_levels.{u}
   obtain ⟨B, b, _⟩ := list_representative l f n m w

@@ -51,9 +51,9 @@ theorem recursive_below_nonzero (n : Native1 Mem A) (z : ¬ Strong Mem A (fun _ 
   exact Separate.strong (ops limit)
     ⟨test_of_strict limit w (strict_positive m), test_of_strict limit w (strict_negative d)⟩
 
-/-- Both factors of any strict splitting at the Friedman ordinal are
-strictly above every recursive set in the strong degrees. -/
-theorem split_above (s : DegreeSplit limit A X)
+/-- At the Friedman ordinal both factors of a nontrivial degree splitting
+are strictly above every recursive set in the strong degrees. -/
+theorem split_above (s : NontrivialDegreeSplitting limit A X)
     (d : Native1 Mem D) (m : Native1 Mem (fun x => ¬ D x)) (i : Bool) :
     StrictlyBelow D (X i) := by
   have low (j : Bool) : Strong Mem D (X j) :=
@@ -61,14 +61,14 @@ theorem split_above (s : DegreeSplit limit A X)
       (zero.trans (empty_le limit))) d m
   exact ⟨low i, fun e => s.incomparable limit i (e.trans (low (!i)))⟩
 
-/-- The least nonzero enumerable strong degree exists at the Friedman
-ordinal, lies below the complete degree, and has no strict splitting. -/
+/-- At the Friedman ordinal the least nonzero enumerable strong degree
+is strictly below the complete degree and is join-irreducible. -/
 theorem least_nonzero :
     ∃ D : Obj height.{u} → Prop, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧
       Weak Mem (diagonal limit) D ∧ StrictlyBelow (fun _ => False) D ∧
       StrictlyBelow D (diagonal limit) ∧
       (∀ A, Native1 Mem A → ¬ Strong Mem A (fun _ => False) → Strong Mem D A) ∧
-      ¬ ∃ X, DegreeSplit limit D X := by
+      ¬ ∃ X, NontrivialDegreeSplitting limit D X := by
   have hc := sigmaOneCof_eq.{u}.trans_lt (omega_lt_alpha.trans proper)
   obtain ⟨D, n, m, w, a, b, _⟩ := exists_half_jump limit hc
   refine ⟨D, n, m, w, a, b, fun _ p q => recursive_below_nonzero p q n m, ?_⟩

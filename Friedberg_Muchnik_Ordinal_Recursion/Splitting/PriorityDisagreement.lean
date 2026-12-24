@@ -1,6 +1,6 @@
 module
 
-public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.PriorityRecovery
+public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.PriorityPositiveTest
 public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.FiniteInjury
 public import Friedberg_Muchnik_Ordinal_Recursion.Splitting.Joint
 

@@ -109,7 +109,7 @@ theorem spared (p : (sheet m).free r) (h : n < m) (l : Mem r (sheet n).size)
   exact marked (loses_now l v (still_free p h) y (date n)
     (mt (obj_mem limit n n).mp (lt_irrefl n))) h p
 
-theorem recovery {P} (c : Mem r rows) (p : Visit.Probe r k) (v : Visit.names k P)
+theorem positive_diagonal_of_success {P} (c : Mem r rows) (p : Visit.Probe r k) (v : Visit.names k P)
     (h : ∀ s, Success (Lost s) (wholeRow r)) : positive (diagonal limit) P := by
   apply (guess_iff c p v).mpr
   intro z w

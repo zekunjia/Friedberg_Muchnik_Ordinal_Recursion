@@ -22,9 +22,9 @@ theorem prescribe_on_columns (wk : Weak Mem (diagonal h) D)
   reserved_columns h n tr dis bound e (partition_below_weak_oracle h wk
     (SigmaOne.conj n (SigmaOne.conj ((tr false).signs h).2 ((tr true).signs h).2)))
 
-/-- Any two β-r.e. degrees above a weak oracle for the
-diagonal occur in a partition of the diagonal. The two pieces recover the
-diagonal precisely when the prescribed degrees have complete join. -/
+/-- Any two β-r.e. degrees at least that of a weak oracle for the diagonal
+occur on a β-r.e. partition of the diagonal. The diagonal is strongly reducible
+to the join of the parts exactly when the prescribed degrees have complete join. -/
 theorem prescribe_on_diagonal (wk : Weak Mem (diagonal h) D)
     (n : ∀ i, Native1 Mem (Y i))
     (bound : ∀ i, Strong Mem D (Y i)) :
@@ -77,8 +77,8 @@ theorem Partition.noninternal_trace (p : Partition A X)
         fun x m y => ((p.cover x).mp y).elim (b x m) (d x m)⟩
 
 /-- For β∗ ≤ cf_Σ₁(β) < β the diagonal has a partition into tame sets
-that do not recover the diagonal. On some positive support neither color
-class is represented by a set in the level. -/
+whose join does not strongly compute the diagonal. On some positive support
+neither color class is represented by a set in the level. -/
 theorem diagonal_tame_partition (pc : projectum β ≤ sigmaOneCof β)
     (hc : sigmaOneCof β < β) :
     ∃ X, Partition (diagonal h) X ∧ (∀ i, Native1 Mem (positive (X i))) ∧
@@ -92,8 +92,8 @@ theorem diagonal_tame_partition (pc : projectum β ≤ sigmaOneCof β)
   exact ⟨X, p, t, fail, p.noninternal_trace h fail⟩
 
 /-- If the Σ₁-cofinality is proper, the diagonal has a β-r.e. partition
-into two sets bounded by the half-jump whose join does not compute the
-diagonal. At least one positive support has neither trace in Sβ. -/
+into two sets bounded by the half-jump. The diagonal is not strongly reducible
+to their join. At least one positive support has neither trace in Sβ. -/
 theorem diagonal_partition_below_half_jump (hc : sigmaOneCof β < β) :
     ∃ D, Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal h) D ∧
       StrictlyBelow (fun _ => False) D ∧ StrictlyBelow D (diagonal h) ∧
@@ -106,10 +106,11 @@ theorem diagonal_partition_below_half_jump (hc : sigmaOneCof β < β) :
     fun r => lt.2 (r.trans ((join_le_iff h).mpr ⟨b false, b true⟩))
   exact ⟨D, n, m, wk, z, lt, X, p, b, fail, p.noninternal_trace h fail⟩
 
-theorem prescribe_diagonal_split (wk : Weak Mem (diagonal h) D)
-    (d : DegreeSplit h (diagonal h) Y)
+theorem realize_splitting_on_diagonal (wk : Weak Mem (diagonal h) D)
+    (d : NontrivialDegreeSplitting h (diagonal h) Y)
     (lt : ∀ i, StrictlyBelow D (Y i)) :
-    ∃ X, FullSplit h (diagonal h) X ∧ ∀ i, SameDegree (X i) (Y i) ∧ StrictlyBelow D (X i) := by
+    ∃ X, RealizesNontrivialSplitting h (diagonal h) X ∧
+      ∀ i, SameDegree (X i) (Y i) ∧ StrictlyBelow D (X i) := by
   obtain ⟨X, p, e, _⟩ := prescribe_on_diagonal h wk d.1 (fun i => (lt i).1)
   have self : SameDegree (diagonal h) (diagonal h) := ⟨Strong.refl _ _, Strong.refl _ _⟩
   exact ⟨X, ⟨p, d.replace h self p.native (fun i => (e i).symm)⟩,

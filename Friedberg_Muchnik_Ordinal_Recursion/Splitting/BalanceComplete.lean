@@ -42,11 +42,12 @@ theorem complete : Offers (positive (diagonal limit.{u}))
     obtain ⟨r,_,c,g⟩ := match_probe (matrix false) yes_strict h (bit_row false)
     exact ⟨_,⟨r,k,c.1,g,w,rfl⟩,together_pair.mpr ⟨survives c g w u false,survives c g w u true⟩⟩
   · rintro ⟨_,⟨r,k,c,g,p,rfl⟩,w⟩
-    exact recovery c g p fun s => by cases s; exact (together_pair.mp w).1; exact (together_pair.mp w).2
+    exact positive_diagonal_of_success c g p
+      fun s => by cases s; exact (together_pair.mp w).1; exact (together_pair.mp w).2
 
 theorem split {D : Obj height.{u} → Prop} (n : Native1 Mem D)
     (m : Native1 Mem (fun x => ¬ D x)) (w : Weak Mem (diagonal limit) D) :
-    ∃ X, DegreeSplit limit (diagonal limit) X ∧ ∀ i, StrictlyBelow D (X i) := by
+    ∃ X, NontrivialDegreeSplitting limit (diagonal limit) X ∧ ∀ i, StrictlyBelow D (X i) := by
   have all (i : Bool) : ∃ X, Represents D (Success (Lost i)) X := by
     obtain ⟨A,a,_⟩ := (matrix i).realize
     exact ⟨join limit D A,join_native limit n a.1,le_join_left limit,
@@ -62,7 +63,7 @@ theorem split {D : Obj height.{u} → Prop} (n : Native1 Mem D)
       have v := shown.list.domain _ _ h
       rw [projectum_eq] at v
       exact ⟨i,v,h⟩) fired_strict
-  have sp : DegreeSplit limit (diagonal limit) X := by
+  have sp : NontrivialDegreeSplitting limit (diagonal limit) X := by
     refine ⟨fun i => (z i).1, fun i => ⟨diagonal_complete limit (z i).1,fun l => ?_⟩,
       (le_join_right limit).trans (k.trans (add_lower limit t.2.1).1),
       diagonal_complete limit t.1⟩

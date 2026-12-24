@@ -142,7 +142,7 @@ private theorem intact (u : positive (diagonal h) P) (k : d.C.D.entry (d.C.L.key
   obtain ⟨b,t,_,f⟩ := d.omission e
   exact d.survives u k g v t f ((d.C.mem_row v c).mp m)
 
-theorem recovery : ∃ L R, Strict3 Mem L ∧ Native2 Mem (fun x y => R x = y) ∧
+theorem exists_joint_test : ∃ L R, Strict3 Mem L ∧ Native2 Mem (fun x y => R x = y) ∧
     JointTest (diagonal h) (fun i => d.A (boolObj h i)) L R := by
   refine ⟨d.Check,d.support,d.check_strict,d.support_native,?_⟩
   intro P N
