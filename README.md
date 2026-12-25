@@ -2,6 +2,8 @@
 
 For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively enumerable subsets of $`S_\beta`$ such that neither is strongly $`\beta`$-reducible to the other. This Lean 4 formalization gives a positive answer to [Friedman’s Problem 2][problem]. At every such ordinal, the [complete strong degree](#main-results-on-splitting-strong-degrees) is also the join of two strictly smaller $`\beta`$-r.e. strong degrees.
 
+A paper presenting these results and their proofs is in preparation.
+
 The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg57][friedberg], [Muchnik56][muchnik]). The ordinal analogue depends on which reducibility one uses.
 
 ## Friedman’s question
@@ -36,12 +38,10 @@ All Lean declarations in this section are in the namespace `OrdinalRecursion`.
 
 | Statement | Lean declaration |
 | --- | --- |
-| For every nonzero limit ordinal $`\beta`$ there are strongly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$. In particular, this answers [Fri81, Problem 2][problem]. | `exists_strongly_incomparable` |
+| For every nonzero limit ordinal $`\beta`$ there are strongly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$. This answers [Fri80, §5, question (2)][questions] and [Fri81, Problem 2][problem]. | `exists_strongly_incomparable` |
 | If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$ and $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\lt\beta^\ast`$, there are two $`\beta`$-r.e. subsets of $`\beta^\ast`$, each containing $`0`$ and omitting $`1`$, such that every proposed strong reduction in either direction fails on a [positive input](#positive-inputs) $`(P,\varnothing)`$ with $`P\in S_\beta`$, $`P\subseteq\beta^\ast`$ and $`\mathrm{otp}(P)=\beta^\ast`$. This holds whether or not the cofinalities are equal. | `exists_full_support_disagreement` |
 
 The second theorem covers the case where both cofinalities are strictly below $`\beta^\ast`$. Otherwise, either $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$ or $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$, since $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)\le\beta^\ast`$ (`projectumCof_le`). In each of these cases the weak incomparability results below give strong incomparability.
-
-A paper presenting these results and their proofs is in preparation.
 
 ### Lean proofs of known results
 
@@ -52,9 +52,7 @@ Friedman and Sacks announced both weak incomparability results in [FS77, Theorem
 | If $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$, there are weakly incomparable $`\beta`$-r.e. subsets of $`S_\beta`$ [Fri79, Theorem 3.13, p. 195][high]. | `weak_incomparable_high` |
 | The projectum $`\beta^\ast`$ is recursively regular if and only if $`\mathrm{cf}^{\beta}_{\Sigma_1}(\beta^\ast)=\beta^\ast`$. Under these equivalent conditions there are weakly incomparable $`\beta`$-r.e. subsets of $`\beta^\ast`$ [Fri80, Theorem 9, p. 43][regular]. | `regularity_and_weak_incomparability` |
 
-**Weak comparability and strong degrees.** In [Fri78, §1, p. 128][first], Friedman proved weak comparability of $`\beta`$-r.e. sets at the $`\omega`$-th primitive-recursively closed ordinal above $`\aleph^L_{\omega_1^L}`$. An ordinal is primitive-recursively closed if every primitive recursive ordinal function takes arguments below it to a value below it. See the [second example](#examples) for the later comparison theorem.
-
-In [Fri78, §3, items 2–3, p. 132][announcements], Friedman announced two claims about **strong** degrees for later publication. Under $`V=L`$, item 2 asserts that at the $`\omega_1`$-st primitive-recursively closed ordinal above $`\aleph_{\omega_1}`$ the only $`\beta`$-r.e. degrees are zero, the half-jump and the complete degree. At the different ordinal specified in item 3, Friedman claimed that incomparable $`\beta`$-r.e. degrees exist if and only if $`0^\sharp`$ exists. The [incomparability theorem](#main-results-on-incomparability) conflicts with both announcements. It gives incomparable strong degrees at both ordinals even in $`L`$, where $`0^\sharp`$ does not exist.
+**Weak comparability and strong degrees.** In [Fri78, §1, p. 128][first], Friedman proved weak comparability of $`\beta`$-r.e. sets at the $`\omega`$-th primitive-recursively closed ordinal above $`\aleph^L_{\omega_1^L}`$. Both cardinals are computed in the constructible universe $`L`$. An ordinal is primitive-recursively closed if every primitive recursive ordinal function takes arguments below it to a value below it. See the [examples](#examples) for the cardinal notation and the later comparison theorem.
 
 ### Positive inputs
 
@@ -125,7 +123,7 @@ A set is **$`\beta`$-recursive** if it and its complement in $`S_\beta`$ are $`\
 
 In [Maa79, p. 208][maass-definitions], the $`\Sigma_2`$ cofinality of $`\beta`$ is the least $`\delta`$ admitting a cofinal map $`\delta\to\beta`$, and the $`\Sigma_2`$ projectum is the least $`\delta`$ admitting an injection $`\beta\to\delta`$. In both definitions the graph must be $`\Sigma_2`$ over the level in question, here $`S_\beta`$.
 
-A $`\beta`$-r.e. set $`X`$ is **tame** if $`\{P\in S_\beta:P\subseteq X\}`$ is $`\beta`$-r.e. [Maa78, p. 152][tame]. For $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved that every $`\beta`$-r.e. subset of $`\beta`$ admits an enumerable partition into two tame sets [Maa78, Theorem 11, p. 161][maass-partition]. The Lean theorem [`exists_tame_partition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/TamePartition.lean#L167) gives tame parts for every $`\beta`$-r.e. subset of $`S_\beta`$ whenever $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$. When $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, every tame set has degree at most $`\mathbf{h}`$. The [partition bound](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean#L79-L82) gives two parts of degree at most $`\mathbf{h}`$ even when $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
+A $`\beta`$-r.e. set $`X`$ is **tame** if $`\{P\in S_\beta:P\subseteq X\}`$ is $`\beta`$-r.e. [Maa78, p. 155][tame]. For $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved that every $`\beta`$-r.e. subset of $`\beta`$ admits an enumerable partition into two tame sets [Maa78, Theorem 11, p. 161][maass-partition]. The Lean theorem [`exists_tame_partition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/TamePartition.lean#L167) gives tame parts for every $`\beta`$-r.e. subset of $`S_\beta`$ whenever $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)`$. When $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, every tame set has degree at most $`\mathbf{h}`$. The [partition bound](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean#L79-L82) gives two parts of degree at most $`\mathbf{h}`$ even when $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
 
 **Significance.** If $`\beta^\ast\lt\beta=\mathrm{cf}_{\Sigma_1}(\beta)`$, the complete degree splits, yet no enumerable partition of $`K`$ realizes such a splitting. If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, one can even partition $`K`$ into two sets of degree $`\mathbf{h}`$. Their union has degree $`\mathbf{k}`$, while their join has degree $`\mathbf{h}`$.
 
@@ -196,7 +194,7 @@ In each row, the required partition exists **if and only if** there are permissi
 
 #### Conditions on the permitted colors
 
-For $`i=0,1`$ and $`P,N\in S_\beta`$, the [question $`H_{X_i}(P,N)`$](#notation-and-definitions) asks whether $`P\subseteq X_i`$ and $`N\cap X_i=\varnothing`$. Call $`(P,N)`$ **possible** for $`i`$ if the answer is yes for some coloring of $`A`$ respecting the permissions, and **forced** for $`i`$ if it is yes for every such coloring. Here the coloring need not be definable. Equivalently,
+For $`i=0,1`$ and $`P,N\in S_\beta`$, the [question](#notation-and-definitions) $`H_{X_i}(P,N)`$ asks whether $`P\subseteq X_i`$ and $`N\cap X_i=\varnothing`$. Call $`(P,N)`$ **possible** for $`i`$ if the answer is yes for some coloring of $`A`$ respecting the permissions, and **forced** for $`i`$ if it is yes for every such coloring. Here the coloring need not be definable. Equivalently,
 
 ```math
 \begin{aligned}
@@ -369,7 +367,7 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 - **Maa78.** Wolfgang Maass. *Inadmissibility, tame r.e. sets and the admissible collapse*. Annals of Mathematical Logic **13**(2), 149–170, 1978. [DOI](https://doi.org/10.1016/0003-4843(78)90002-5) · [Author copy](https://igi-web.tugraz.at/PDF/4.pdf).
 - **Maa79.** Wolfgang Maass. *On $`\alpha`$- and $`\beta`$-recursively enumerable degrees*. Annals of Mathematical Logic **16**(3), 205–231, 1979. [DOI](https://doi.org/10.1016/0003-4843(79)90002-0) · [Author copy](https://igi-web.tugraz.at/PDF/9.pdf).
 - **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956. [Bibliographic record][muchnik].
-- **Sac63.** Gerald E. Sacks. *On the degrees less than $`0'`$*. Annals of Mathematics **77**(2), 211–231, 1963. [DOI][sacks-splitting].
+- **Sac63.** Gerald E. Sacks. *On the degrees less than 0′*. Annals of Mathematics **77**(2), 211–231, 1963. [DOI][sacks-splitting].
 - **Sac66.** Gerald E. Sacks. *Post’s problem, admissible ordinals, and regularity*. Transactions of the American Mathematical Society **124**(1), 1–23, 1966. [DOI][sacks-regular].
 - **Sho75.** Richard A. Shore. *Splitting an $`\alpha`$-recursively enumerable set*. Transactions of the American Mathematical Society **204**, 65–77, 1975. [DOI][shore].
 
@@ -393,10 +391,9 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 [comparison]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=12
 [negative]: https://arxiv.org/pdf/math/9609203#page=16
 [first]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf#page=2
-[announcements]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf#page=6
 [regularity]: https://www.logic.univie.ac.at/~dsyfriedman/papers/posts.problem.without.admissibility.pdf#page=11
 [half-jump]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=17
-[tame]: https://igi-web.tugraz.at/PDF/4.pdf#page=4
+[tame]: https://igi-web.tugraz.at/PDF/4.pdf#page=7
 [maass-partition]: https://igi-web.tugraz.at/PDF/4.pdf#page=13
 [maass-definitions]: https://igi-web.tugraz.at/PDF/9.pdf#page=4
 [maass-splitting]: https://igi-web.tugraz.at/PDF/9.pdf#page=10
