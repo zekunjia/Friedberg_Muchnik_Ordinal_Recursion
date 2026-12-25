@@ -34,6 +34,8 @@ open OrdinalRecursion
 #check Splitting.split_above_half_jump
 #check Splitting.degree_splitting_iff
 #check Splitting.diagonal_splitting_of_collection
+#check Splitting.diagonal_nonregular
+#check Splitting.exists_nonregular_complete_set
 #check Splitting.diagonal_partitions_above_half_jump
 #check Splitting.diagonal_realizes_splitting_iff
 #check Splitting.diagonal_realizes_splitting_above_half_jump
@@ -45,6 +47,7 @@ open OrdinalRecursion
 #check Splitting.Friedman.intermediate
 #check Splitting.Friedman.three_partitions
 #check Splitting.Friedman.intermediate_with_three_partitions
+#check Splitting.Friedman.three_partitions_with_dichotomy
 #check Splitting.exists_partition_realizing_splitting_iff
 #check Splitting.realization_iff
 #check Splitting.partition_degrees_iff_positive

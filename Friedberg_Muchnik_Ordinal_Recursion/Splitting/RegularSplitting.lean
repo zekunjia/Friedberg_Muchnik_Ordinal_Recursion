@@ -85,4 +85,41 @@ theorem diagonal_splitting_of_collection (h : IsSuccLimit β) (hc : sigmaOneCof 
       (complete_degree_splits_of_collection h hc)⟩
   exact (full_projectum_realizes_splitting_iff h hp (diagonal_native h)).mpr (diagonal_nonrecursive h)
 
+/-- Under Σ₁-Collection with proper projectum, the diagonal is nonregular. -/
+theorem diagonal_nonregular (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+    (b : projectum β < β) : ¬ RegularSet (diagonal h) :=
+  fun reg => diagonal_no_partition_realizes_splitting h hc b
+    ((regular_realizes_splitting_iff h hc (diagonal_native h) reg).mpr (diagonal_nonrecursive h))
+
+/-- At an admissible ordinal with proper projectum, there is a nonregular
+β-r.e. set A ⊆ β∗ of complete degree. Whenever A is a finite union,
+A is strongly reducible to one of the sets in the union. -/
+theorem exists_nonregular_complete_set (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+    (b : projectum β < β) :
+    ∃ A : Obj β → Prop, Native1 Mem A ∧ (∀ x, A x → Cut (projectum β) x) ∧
+      ¬ RegularSet A ∧ SameDegree A (diagonal h) ∧
+      ∀ {n : ℕ} (X : Fin n → Obj β → Prop), (∀ x, A x ↔ ∃ i, X i x) →
+        ∃ i, Strong Mem A (X i) := by
+  obtain ⟨j, nj, inj, cut⟩ := projectum_embedding h
+  let A := Cover.RangeOn j (diagonal h)
+  have na : Native1 Mem A :=
+    (((diagonal_native h).apply .last).conj (nj.apply .last (Term.coord 0).lift)).ex
+  have r (x) : diagonal h x ↔ A (j x) :=
+    ⟨fun t => ⟨x, t, rfl⟩, fun ⟨_, t, e⟩ => inj e ▸ t⟩
+  have le := diagonal_complete h na
+  refine ⟨A, na, ?_, ?_, ⟨le, strong_of_preimage h ((collection_iff h).2 hc) nj r⟩, ?_⟩
+  · rintro _ ⟨x, _, rfl⟩
+    exact cut x
+  · intro reg
+    obtain ⟨P, p⟩ := reg (point h b)
+    apply diagonal_nonrecursive h
+    have x := @Term.coord (Obj β) 1 0
+    refine ((nj.apply x.lift .last).conj (.matrix (Bounded.mem .last (.param P)).neg)).ex.congr ?_
+    have m (z) : Mem (j z) (point h b) := cut z
+    intro w
+    simp [← p, ← r, m]
+  · intro n X e
+    obtain ⟨i, g⟩ := preimage_finite_cover h hc b nj r X e
+    exact ⟨i, le.trans g⟩
+
 end OrdinalRecursion.Splitting

@@ -102,14 +102,16 @@ theorem three_partitions :
 /-- At the Friedman ordinal there are enumerable strong degrees strictly
 between the half-jump and the complete degree, one strictly below the other.
 The higher is join-irreducible. The lower has three representatives with
-different splitting properties. -/
-theorem intermediate_with_three_partitions :
+different splitting properties. Each part of every enumerable partition
+of the first has degree at most the half-jump or degree equal to that of the whole set. -/
+theorem three_partitions_with_dichotomy :
     ∃ D X A : Obj height.{u} → Prop,
       Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal limit) D ∧
       Native1 Mem X ∧ Native1 Mem A ∧
       StrictlyBelow D A ∧ StrictlyBelow A X ∧ StrictlyBelow X (diagonal limit) ∧
       (∀ Y : Bool → Obj height → Prop, (∀ i, Native1 Mem (Y i)) →
         SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
+      (∀ Z, Partition A Z → ∀ i, Strong Mem (Z i) D ∨ SameDegree (Z i) A) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
         (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
@@ -128,6 +130,27 @@ theorem intermediate_with_three_partitions :
   obtain ⟨A, a, g, _⟩ := Levels.list_representative l f n m w
   obtain ⟨da, ax, Y, d, t⟩ := Levels.split_below_irreducible f b n m w r no l a
   obtain ⟨_, k⟩ := (t false).2
-  exact ⟨D, X, A, n, m, w, nx, a.1, da, ax, top, ir, changing_representatives a.1 n m w g d k⟩
+  exact ⟨D, X, A, n, m, w, nx, a.1, da, ax, top, ir,
+    fun _ p i => part_dichotomy g n m w da p i, changing_representatives a.1 n m w g d k⟩
+
+/-- At the Friedman ordinal there are enumerable strong degrees strictly
+between the half-jump and the complete degree, one strictly below the other.
+The higher is join-irreducible. The lower has three representatives with
+different splitting properties. -/
+theorem intermediate_with_three_partitions :
+    ∃ D X A : Obj height.{u} → Prop,
+      Native1 Mem D ∧ Native1 Mem (fun x => ¬ D x) ∧ Weak Mem (diagonal limit) D ∧
+      Native1 Mem X ∧ Native1 Mem A ∧
+      StrictlyBelow D A ∧ StrictlyBelow A X ∧ StrictlyBelow X (diagonal limit) ∧
+      (∀ Y : Bool → Obj height → Prop, (∀ i, Native1 Mem (Y i)) →
+        SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
+      (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
+      (∃ B, Native1 Mem B ∧ SameDegree A B ∧
+        (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
+        ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
+      (∃ C, Native1 Mem C ∧ SameDegree A C ∧
+        ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) := by
+  obtain ⟨D, X, A, n, m, w, nx, na, da, ax, top, ir, _, rest⟩ := three_partitions_with_dichotomy.{u}
+  exact ⟨D, X, A, n, m, w, nx, na, da, ax, top, ir, rest⟩
 
 end OrdinalRecursion.Splitting.Friedman

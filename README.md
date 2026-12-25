@@ -117,9 +117,9 @@ A set is **$`\beta`$-recursive** if it and its complement in $`S_\beta`$ are $`\
 | Suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$. For any two degrees $`\mathbf{b}_0,\mathbf{b}_1\ge\mathbf{h}`$, there is an enumerable partition $`K=X_0\sqcup X_1`$ such that $`\deg_\beta X_i=\mathbf{b}_i`$ for $`i=0,1`$. Consequently, $`K\le_\beta X_0\oplus X_1`$ if and only if $`\mathbf{b}_0\vee\mathbf{b}_1=\mathbf{k}`$. | [`diagonal_partitions_above_half_jump`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Prescribed.lean#L121) |
 | If $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, every $`\beta`$-r.e. set $`A`$ admits an enumerable partition with both parts strongly reducible to $`D`$. | [`partition_below_weak_oracle`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/PartitionBound.lean#L81) |
 | At $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$ there is a degree $`\mathbf{h}\lt\mathbf{x}\lt\mathbf{k}`$ that is **join-irreducible** among all $`\beta`$-r.e. strong degrees. Whenever $`\mathbf{x}=\mathbf{u}\vee\mathbf{v}`$, either $`\mathbf{x}=\mathbf{u}`$ or $`\mathbf{x}=\mathbf{v}`$. | [`Friedman.intermediate`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean#L28) |
-| At the same ordinal, $`\mathbf{x}`$ can be chosen together with a degree $`\mathbf{h}\lt\mathbf{y}\lt\mathbf{x}`$ having [three representatives with different partition properties](#three-representatives-of-the-same-degree). | [`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L106) |
+| At the same ordinal, $`\mathbf{x}`$ can be chosen together with a degree $`\mathbf{h}\lt\mathbf{y}\lt\mathbf{x}`$ having [three representatives with different partition properties](#three-representatives-of-the-same-degree). | [`Friedman.three_partitions_with_dichotomy`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L107) |
 
-**Scope of the results.** Shore proved splitting for all nonzero degrees when $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ [Sho75, Corollary 3.3, p. 73][shore]. In the range $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved splitting above $`\mathbf{h}`$ when the $`\Sigma_2`$ cofinality of $`\beta`$ is at least its $`\Sigma_2`$ projectum [Maa79, pp. 214–215][maass-splitting]. For the complete degree, the first row removes that hypothesis and also covers $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
+**Scope of the results.** The ordinal $`\beta`$ is **admissible** if and only if $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ [Fri79, p. 178][minima]. Equivalently, $`S_\beta`$ satisfies $`\Sigma_1`$-Collection ([`collection_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Collection.lean#L186)). Shore proved splitting for all nonzero degrees at every admissible ordinal [Sho75, Corollary 3.3, p. 73][shore]. In the range $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved splitting above $`\mathbf{h}`$ when the $`\Sigma_2`$ cofinality of $`\beta`$ is at least its $`\Sigma_2`$ projectum [Maa79, pp. 214–215][maass-splitting]. For the complete degree, the first row removes that hypothesis and also covers $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
 
 In [Maa79, p. 208][maass-definitions], the $`\Sigma_2`$ cofinality of $`\beta`$ is the least $`\delta`$ admitting a cofinal map $`\delta\to\beta`$, and the $`\Sigma_2`$ projectum is the least $`\delta`$ admitting an injection $`\beta\to\delta`$. In both definitions the graph must be $`\Sigma_2`$ over the level in question, here $`S_\beta`$.
 
@@ -129,11 +129,17 @@ A $`\beta`$-r.e. set $`X`$ is **tame** if $`\{P\in S_\beta:P\subseteq X\}`$ is $
 
 More generally, suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$. Every $`\beta`$-r.e. set $`A`$ with $`A\nleq_\beta D`$ admits an enumerable partition into **two sets of degree exactly $`\mathbf{h}`$**. Indeed, take an enumerable partition $`A=Y_0\sqcup Y_1`$ with $`Y_i\le_\beta D`$. By [`modify_partition`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Modify.lean#L47) there is an enumerable partition $`A=X_0\sqcup X_1`$ with $`X_i\equiv_\beta D\oplus Y_i\equiv_\beta D`$ for both $`i`$.
 
+**Shore’s question.** A set $`A\subseteq S_\beta`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. Suppose $`\beta`$ is admissible and $`\beta^\ast\lt\beta`$. Shore observed that if the cofinality of $`\beta^\ast`$ computed in $`L_\beta`$ is less than the $`\Sigma_2`$-projectum of $`\beta`$, no nonregular $`\beta`$-r.e. set has an enumerable partition into two sets of strictly smaller degree. He asked whether every nonregular $`\beta`$-r.e. set admits such a partition when that cofinality is at least the $`\Sigma_2`$-projectum [Sho75, §5, p. 76][shore].
+
+The answer is **no**. For every admissible $`\beta`$ with $`\beta^\ast\lt\beta`$, there is a nonregular $`\beta`$-r.e. set $`A\subseteq\beta^\ast`$ of complete degree such that whenever $`A=\bigcup_{i\lt n}X_i`$ with $`n\lt\omega`$, we have $`A\le_\beta X_i`$ for some $`i\lt n`$ ([`exists_nonregular_complete_set`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L97)). In particular, every enumerable partition of this $`A`$ has a part of degree $`\mathbf{k}`$.
+
+The diagonal $`K`$ is itself nonregular ([`diagonal_nonregular`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L89)). To obtain a set of ordinals, take a total $`\Sigma_1(S_\beta)`$ injection $`j:S_\beta\to\beta^\ast`$ ([`projectum_embedding`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L17)) and put $`A=j[K]`$. Then $`A`$ is $`\beta`$-r.e. and $`K=j^{-1}(A)`$. For any such cover of $`A`$, [`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L149) gives $`K\le_\beta X_i`$ for some $`i`$. Since $`A\le_\beta K`$ by completeness, $`A\le_\beta X_i`$ as well. If $`A`$ were regular, then $`A=A\cap\beta^\ast\in S_\beta`$ because $`\beta^\ast\in S_\beta`$. With $`A`$ as a parameter, $`\exists y\,(j(x)=y\land y\notin A)`$ would then be a $`\Sigma_1(S_\beta)`$ definition of the complement of $`K`$, contradicting [`diagonal_nonrecursive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L63).
+
 Further new results give criteria for [partitioning a specified set](#partitions-of-a-specified-set), [prescribing the degrees of its parts](#prescribing-the-degrees-of-the-parts), and [splitting above the half-jump](#splitting-above-the-half-jump).
 
 ### Lean proofs of known results
 
-A set $`A`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. Assume $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ throughout the next table. By Sacks’s regular set theorem [Sac66][sacks-regular], every $`\beta`$-r.e. degree has a regular $`\beta`$-r.e. representative ([`regular_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Representative.lean#L309)). Shore’s splitting theorem applies to such representatives [Sho75, Theorem, p. 66][shore].
+Assume $`\beta`$ is admissible throughout the next table. By Sacks’s regular set theorem [Sac66, Theorem 1ᵅ, p. 6][sacks-regular], every $`\beta`$-r.e. degree has a regular $`\beta`$-r.e. representative ([`regular_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Representative.lean#L309)). Shore’s splitting theorem applies to such representatives [Sho75, Theorem, p. 66][shore].
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -142,7 +148,7 @@ A set $`A`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$.
 | A regular $`\beta`$-r.e. set admits an enumerable partition realizing a nontrivial splitting of its degree if and only if it is nonrecursive. When $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L40), [`full_projectum_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L50) |
 | Even if $`\beta^\ast\lt\beta`$, some $`\beta`$-r.e. representative of the complete degree admits an enumerable partition realizing a nontrivial splitting. | [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L79) |
 
-Friedman and Sacks announced the half-jump theorem in [FS77, Theorem 1][fs]. The description of the interval in the second row follows from [Maa79, pp. 214–215][maass-splitting] and [Fri82, Theorem 7 and Corollary 8][cones]. The last row follows by relativizing Sacks’s splitting theorem [Sac63][sacks-splitting] to the oracle $`R'`$ in the second row.
+Friedman and Sacks announced the half-jump theorem in [FS77, Theorem 1][fs]. The description of the interval in the second row follows from [Maa79, pp. 214–215][maass-splitting] and [Fri82, Theorem 7 and Corollary 8][cones]. The last row follows by applying Sacks’s relativized splitting theorem [Sac63, Corollary 1, p. 217][sacks-splitting] with the Turing degree of $`R'`$ as the base degree.
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -160,7 +166,7 @@ Let $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$. Both cardinals are computed in $
 
 At this ordinal $`K`$ admits an enumerable partition realizing a nontrivial splitting with both parts strictly above $`\mathbf{h}`$ ([`Friedman.diagonal_realizes_splitting`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean#L16)).
 
-The theorem [`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L106) gives degrees satisfying
+The theorem [`Friedman.three_partitions_with_dichotomy`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L107) gives degrees satisfying
 
 ```math
 \mathbf{h} < \mathbf{y} < \mathbf{x} < \mathbf{k}.
@@ -168,13 +174,11 @@ The theorem [`Friedman.intermediate_with_three_partitions`](Friedberg_Muchnik_Or
 
 The degree $`\mathbf{x}`$ is join-irreducible. No lower bound on either proposed factor is assumed. The degree $`\mathbf{y}`$ has three $`\beta`$-r.e. representatives $`Z_0,Z_1,Z_2`$ with the following properties.
 
-1. Every enumerable partition of $`Z_0`$ has comparable parts.
+1. Every enumerable partition of $`Z_0`$ has comparable parts. Each part has degree at most $`\mathbf{h}`$ or degree exactly $`\mathbf{y}`$.
 2. Some enumerable partition of $`Z_1`$ has incomparable parts of degrees strictly above $`\mathbf{h}`$ whose join is strictly below $`\mathbf{y}`$. No enumerable partition of $`Z_1`$ realizes a nontrivial splitting of $`\mathbf{y}`$.
 3. Some enumerable partition of $`Z_2`$ realizes a nontrivial splitting of $`\mathbf{y}`$ with both parts strictly above $`\mathbf{h}`$.
 
 In the construction, [`Friedman.Levels.level_split`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L37) splits $`\mathbf{y}`$ by partitioning a cofinal set of infinite cardinals of $`L`$ below $`\aleph^L_{\omega_1^L}`$ into two cofinal sets. The same argument applies again to either set of levels.
-
-The [proof](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L128-L131) chooses $`Z_0`$ using [`Friedman.Levels.list_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelDegrees.lean#L35). This choice supplies the extra hypothesis of [`Friedman.part_dichotomy`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/SupportFamilies.lean#L76). Thus each part of every enumerable partition of this $`Z_0`$ has degree at most $`\mathbf{h}`$ or degree exactly $`\mathbf{y}`$.
 
 ### Partitions of a specified set
 
@@ -317,7 +321,7 @@ x\notin X &\quad\Longleftrightarrow\quad \exists U,V\in S_\beta\ \bigl(E_-(x,U,V
 
 The declaration `signed_iff_weak` combines the two tests into a single relation with an extra argument, as in [Fri80, p. 30][post]. Any two distinct tags suffice. Friedman uses $`0`$ for membership and $`1`$ for nonmembership.
 
-**A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][chong-mourad]. In their equations (3) and (4), the reduction fixes one enumeration of $`Y`$ for both tests. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$ that may depend on the input, together with $`V\cap Y=\varnothing`$. Restricting a strong reduction to singleton inputs gives weak reducibility (`Strong.weak`). The condition $`U\subseteq Y`$ in ordinary weak reducibility does not by itself supply such a stage.
+**A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][chong-mourad]. In their equations (3) and (4), the reduction fixes one enumeration of $`Y`$ for both tests. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$ that may depend on the input, together with $`V\cap Y=\varnothing`$. Restricting a strong reduction to singleton inputs gives weak reducibility (`Strong.weak`). The condition $`U\subseteq Y`$ in ordinary weak reducibility does not by itself supply such a stage. Thus the singleton argument alone does not establish strong incomparability of Chong and Mourad’s sets.
 
 **Recursive regularity.** Let $`\gamma\lt\beta^\ast`$ and let $`f\colon\gamma\to\beta^\ast`$ be a total function whose graph and its complement in $`S_\beta^2`$ are both $`\Sigma_1`$. The projectum $`\beta^\ast`$ is recursively regular if every such function has bounded range [Fri80, p. 40][regularity]. That is, for each such $`f`$ there is a $`\delta\lt\beta^\ast`$ with $`f(i)\lt\delta`$ for all $`i\lt\gamma`$.
 
@@ -355,7 +359,7 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 ## References
 
 - **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203). Section and theorem references here follow the author version.
-- **CM90.** C. T. Chong and K. J. Mourad. *Positive solutions to Post’s problem*. In *Recursion Theory Week*, Lecture Notes in Mathematics **1432**, 33–40, Springer, 1990. [DOI][chong-mourad] · [Publisher preview][dynamic].
+- **CM90.** C. T. Chong and K. J. Mourad. *Positive solutions to Post’s problem*. In *Recursion Theory Week*, Lecture Notes in Mathematics **1432**, 33–40, Springer, 1990. [DOI][chong-mourad] · [Publisher preview][dynamic] · [Archived preview, pp. 33–34](https://web.archive.org/web/20230819114427/https://page-one.springer.com/pdf/preview/10.1007/BFb0086112).
 - **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI][friedberg] · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
 - **Fri78.** Sy D. Friedman. *Negative solutions to Post’s problem, I*. In *Generalized Recursion Theory II*, Studies in Logic and the Foundations of Mathematics **94**, 127–133, North-Holland, 1978. [DOI](https://doi.org/10.1016/S0049-237X(08)70930-3) · [Author copy](https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.1.pdf).
 - **Fri79.** Sy D. Friedman. *$`\beta`$-recursion theory*. Transactions of the American Mathematical Society **255**, 173–200, 1979. [DOI](https://doi.org/10.1090/S0002-9947-1979-0542876-7) · [Author copy][beta].

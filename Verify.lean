@@ -47,6 +47,8 @@ run_cmd do
       ``Splitting.regular_partition,
       ``Splitting.regular_representative,
       ``Splitting.diagonal_finite_cover,
+      ``Splitting.diagonal_nonregular,
+      ``Splitting.exists_nonregular_complete_set,
       ``Splitting.necessary_of_diagonal_realizes_splitting,
       ``Splitting.exists_partition_realizing_splitting_iff,
       ``Splitting.realization_iff,
@@ -148,6 +150,7 @@ run_cmd do
       ``Splitting.Numerical.above_half,
       ``Splitting.Friedman.three_partitions,
       ``Splitting.Friedman.intermediate_with_three_partitions,
+      ``Splitting.Friedman.three_partitions_with_dichotomy,
       ``Splitting.Friedman.Levels.level_division,
       ``Splitting.Friedman.Levels.level_split,
       ``Splitting.Friedman.Levels.below_irreducible,
@@ -216,6 +219,8 @@ run_cmd do
 #print axioms Splitting.regular_partition
 #print axioms Splitting.regular_representative
 #print axioms Splitting.diagonal_finite_cover
+#print axioms Splitting.diagonal_nonregular
+#print axioms Splitting.exists_nonregular_complete_set
 #print axioms Splitting.necessary_of_diagonal_realizes_splitting
 #print axioms Splitting.exists_partition_realizing_splitting_iff
 #print axioms Splitting.realization_iff
@@ -317,6 +322,7 @@ run_cmd do
 #print axioms Splitting.Numerical.above_half
 #print axioms Splitting.Friedman.three_partitions
 #print axioms Splitting.Friedman.intermediate_with_three_partitions
+#print axioms Splitting.Friedman.three_partitions_with_dichotomy
 #print axioms Splitting.Friedman.Levels.level_division
 #print axioms Splitting.Friedman.Levels.level_split
 #print axioms Splitting.Friedman.Levels.below_irreducible
@@ -493,6 +499,19 @@ example (c : sigmaOneCof β = β) :
     ∃ B X, Native1 Mem B ∧ SameDegree (diagonal h) B ∧ RealizesNontrivialSplitting h B X :=
   diagonal_splitting_of_collection h c
 
+example (c : sigmaOneCof β = β) (b : projectum β < β) :
+    ∃ B : Obj β → Prop, Native1 Mem B ∧ (∀ x, B x → Cut (projectum β) x) ∧
+      ¬ RegularSet B ∧ SameDegree B (diagonal h) ∧
+      ∀ (X Y : Obj β → Prop), (∀ x, B x ↔ X x ∨ Y x) →
+        Strong Mem B X ∨ Strong Mem B Y := by
+  obtain ⟨B, nb, sub, nr, eq, cover⟩ := exists_nonregular_complete_set h c b
+  refine ⟨B, nb, sub, nr, eq, ?_⟩
+  intro X Y e
+  let Z : Fin 2 → Obj β → Prop := ![X, Y]
+  have r := cover Z (fun x => by rw [Fin.exists_fin_two]; exact e x)
+  rw [Fin.exists_fin_two] at r
+  exact r
+
 example (D : Obj β → Prop) (wk : Weak Mem (diagonal h) D)
     (Y : Bool → Obj β → Prop) (a : ∀ i, Native1 Mem (Y i)) (b : ∀ i, Strong Mem D (Y i)) :
     ∃ X, Partition (diagonal h) X ∧ (∀ i, SameDegree (X i) (Y i)) ∧
@@ -585,13 +604,14 @@ example :
       StrictlyBelow D A ∧ StrictlyBelow A X ∧ StrictlyBelow X (diagonal limit) ∧
       (∀ Y : Bool → Obj height → Prop, (∀ i, Native1 Mem (Y i)) →
         SameDegree X (join limit (Y false) (Y true)) → ∃ i, SameDegree X (Y i)) ∧
+      (∀ Z, Partition A Z → ∀ i, Strong Mem (Z i) D ∨ SameDegree (Z i) A) ∧
       (∀ Z, Partition A Z → Strong Mem (Z false) (Z true) ∨ Strong Mem (Z true) (Z false)) ∧
       (∃ B, Native1 Mem B ∧ SameDegree A B ∧
         (∃ Z, IncomparablePartitionWithSmallerJoin limit B Z ∧ ∀ i, StrictlyBelow D (Z i)) ∧
         ¬ ∃ Z, RealizesNontrivialSplitting limit B Z) ∧
       (∃ C, Native1 Mem C ∧ SameDegree A C ∧
         ∃ Z, RealizesNontrivialSplitting limit C Z ∧ ∀ i, StrictlyBelow D (Z i)) :=
-  Friedman.intermediate_with_three_partitions
+  Friedman.three_partitions_with_dichotomy
 
 end
 
