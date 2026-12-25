@@ -239,7 +239,7 @@ For $`B\subseteq S_\beta`$ write $`F_B(P)`$ for $`P\subseteq B`$, where $`P\in S
 F(P)\iff\exists U\in S_\beta\,(T(P,U)\land G(U)).
 ```
 
-Write $`F\sim G`$ for mutual comparison ([`Offers`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L16), [`Equivalent`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L19)). For $`\beta`$-r.e. sets $`Z,Y`$ we have $`F_Z\sim F_Y`$ exactly when $`D\oplus Z\equiv_\beta D\oplus Y`$ ([`offers_equiv_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean#L21)). The proof may therefore change the partition to obtain the prescribed degrees.
+Write $`F\sim G`$ if both $`F\preceq G`$ and $`G\preceq F`$ hold ([`Offers`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L16), [`Equivalent`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/StrictOffers.lean#L19)). For $`\beta`$-r.e. sets $`Z,Y`$ we have $`F_Z\sim F_Y`$ exactly when $`D\oplus Z\equiv_\beta D\oplus Y`$ ([`offers_equiv_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FamilyDegrees.lean#L21)). The proof may therefore change the partition to obtain the prescribed degrees.
 
 Each applicable row gives a necessary and sufficient condition for the requested partition to exist.
 
