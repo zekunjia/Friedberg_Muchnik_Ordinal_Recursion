@@ -45,7 +45,7 @@ The second theorem covers the case where both cofinalities are strictly below $`
 
 ### Lean proofs of known results
 
-Friedman and Sacks announced both weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs], where they credit Theorem 3 to S. D. Friedman. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. The second uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
+Friedman and Sacks announced both weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs], where they credit Theorem 3 to S. D. Friedman. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. Sacks and Simpson proved weak incomparability for admissible $`\beta`$, that is, when $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ ([SS72][sacks-simpson], [Fri80, p. 30][post]). The second row uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -327,6 +327,12 @@ The declaration `signed_iff_weak` combines the two tests into a single relation 
 
 **A related reducibility.** Chong and Mourad obtain incomparable $`\beta`$-r.e. sets for every limit ordinal $`\beta`$ under weak $`d\beta`$-reducibility [CM90, Theorem 2, p. 34][chong-mourad]. In their equations (3) and (4), the reduction fixes one enumeration of $`Y`$ for both tests. Each successful test requires $`U\subseteq Y^\sigma`$ at a single stage $`\sigma`$ that may depend on the input, together with $`V\cap Y=\varnothing`$. Restricting a strong reduction to singleton inputs gives weak reducibility (`Strong.weak`). The condition $`U\subseteq Y`$ in ordinary weak reducibility does not by itself supply such a stage. Thus the singleton argument alone does not establish strong incomparability of Chong and Mourad’s sets.
 
+**Maass’s reducibility.** For every limit ordinal $`\beta`$, Maass constructs two $`\Sigma_1(L_\beta)`$ subsets of $`L_\beta`$ incomparable under his reducibility $`\le_i`$ ([Maa81, Definition 1.1, p. 28][maass-enumerability], [Theorem 7.1, p. 54][maass-post]). A set $`P\in L_\beta`$ is **i-finite** if and only if some bijection in $`L_\beta`$ maps $`P`$ onto an ordinal below the $`\Sigma_1`$ cofinality of $`\beta`$ computed over $`L_\beta`$ ([Maa81, Definition 1.5(b), p. 30][maass-cofinality], [Theorem 1.11, p. 32][maass-finite]).
+
+For $`X,Y\subseteq L_\beta`$, put $`X_0=X`$ and $`X_1=L_\beta\setminus X`$. Then $`X\le_i Y`$ if and only if there is a single $`\Sigma_1(L_\beta)`$ relation $`W`$ such that for every i-finite $`P`$ and each $`j\in\{0,1\}`$, we have $`P\subseteq X_j`$ exactly when $`W(P,j,U,V)`$ holds for some i-finite sets $`U\subseteq Y`$ and $`V\subseteq L_\beta\setminus Y`$ [Maa81, Definition 4.2(c), p. 43][maass-invariant].
+
+For admissible $`\beta`$, $`\le_i`$ agrees with strong reducibility [Maa81, p. 43][maass-invariant]. In general, Maass observes that neither $`\le_i`$ nor Friedman–Sacks reducibility over $`L_\beta`$ implies the other [Maa81, pp. 57–58][maass-comparison]. Thus Theorem 7.1 alone does not give strong incomparability over $`S_\beta`$ for every limit ordinal.
+
 **Recursive regularity.** Let $`\gamma\lt\beta^\ast`$ and let $`f\colon\gamma\to\beta^\ast`$ be a total function whose graph and its complement in $`S_\beta^2`$ are both $`\Sigma_1`$. The projectum $`\beta^\ast`$ is recursively regular if every such function has bounded range [Fri80, p. 40][regularity]. That is, for each such $`f`$ there is a $`\delta\lt\beta^\ast`$ with $`f(i)\lt\delta`$ for all $`i\lt\gamma`$.
 
 In the table, `h : IsSuccLimit β` expresses that $`\beta`$ is a nonzero limit ordinal. For the order-type entry we assume the two strict inequalities and $`P\in S_\beta`$, $`P\subseteq\beta^\ast`$.
@@ -374,10 +380,12 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 - **J72.** R. Björn Jensen. *The fine structure of the constructible hierarchy*. Annals of Mathematical Logic **4**(3), 229–308, 1972. [DOI](https://doi.org/10.1016/0003-4843(72)90001-0) · [PDF][jensen].
 - **Maa78.** Wolfgang Maass. *Inadmissibility, tame r.e. sets and the admissible collapse*. Annals of Mathematical Logic **13**(2), 149–170, 1978. [DOI](https://doi.org/10.1016/0003-4843(78)90002-5) · [Author copy](https://igi-web.tugraz.at/PDF/4.pdf).
 - **Maa79.** Wolfgang Maass. *On $`\alpha`$- and $`\beta`$-recursively enumerable degrees*. Annals of Mathematical Logic **16**(3), 205–231, 1979. [DOI](https://doi.org/10.1016/0003-4843(79)90002-0) · [Author copy](https://igi-web.tugraz.at/PDF/9.pdf).
+- **Maa81.** Wolfgang Maass. *Recursively invariant $`\beta`$-recursion theory*. Annals of Mathematical Logic **21**(1), 27–73, 1981. [DOI](https://doi.org/10.1016/0003-4843(81)90015-2) · [Author copy](https://igi-web.tugraz.at/PDF/13.pdf).
 - **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956. [Bibliographic record][muchnik].
 - **Sac63.** Gerald E. Sacks. *On the degrees less than 0′*. Annals of Mathematics **77**(2), 211–231, 1963. [DOI][sacks-splitting].
 - **Sac66.** Gerald E. Sacks. *Post’s problem, admissible ordinals, and regularity*. Transactions of the American Mathematical Society **124**(1), 1–23, 1966. [DOI][sacks-regular].
 - **Sho75.** Richard A. Shore. *Splitting an $`\alpha`$-recursively enumerable set*. Transactions of the American Mathematical Society **204**, 65–77, 1975. [DOI][shore].
+- **SS72.** Gerald E. Sacks and Stephen G. Simpson. *The $`\alpha`$-finite injury method*. Annals of Mathematical Logic **4**(4), 343–367, 1972. [DOI][sacks-simpson].
 
 [problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
 [friedberg]: https://doi.org/10.1073/pnas.43.2.236
@@ -406,8 +414,15 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 [maass-partition]: https://igi-web.tugraz.at/PDF/4.pdf#page=13
 [maass-definitions]: https://igi-web.tugraz.at/PDF/9.pdf#page=4
 [maass-splitting]: https://igi-web.tugraz.at/PDF/9.pdf#page=10
+[maass-enumerability]: https://igi-web.tugraz.at/PDF/13.pdf#page=2
+[maass-cofinality]: https://igi-web.tugraz.at/PDF/13.pdf#page=4
+[maass-finite]: https://igi-web.tugraz.at/PDF/13.pdf#page=6
+[maass-invariant]: https://igi-web.tugraz.at/PDF/13.pdf#page=17
+[maass-post]: https://igi-web.tugraz.at/PDF/13.pdf#page=28
+[maass-comparison]: https://igi-web.tugraz.at/PDF/13.pdf#page=32
 [cones]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=5
 [numerical-splitting]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=6
 [sacks-splitting]: https://doi.org/10.2307/1970214
+[sacks-simpson]: https://doi.org/10.1016/0003-4843(72)90004-6
 [sacks-regular]: https://doi.org/10.1090/S0002-9947-1966-0201299-1
 [shore]: https://doi.org/10.1090/S0002-9947-1975-0379154-1
