@@ -4,6 +4,8 @@ For every nonzero limit ordinal $`\beta`$, there are two $`\beta`$-recursively e
 
 A paper presenting these results and their proofs is in preparation.
 
+To the best of our knowledge, the results labelled new below have not previously appeared in the stated generality.
+
 The classical Friedberg–Muchnik theorem gives two recursively enumerable sets of natural numbers of incomparable Turing degrees ([Friedberg57][friedberg], [Muchnik56][muchnik]). The ordinal analogue depends on which reducibility one uses.
 
 ## Friedman’s question
@@ -30,6 +32,8 @@ On the same page Friedman credits Harrington with the case $`\mathrm{cf}_{\Sigma
 
 Post’s problem as stated in [Fri80, p. 30][post] and [CF99, §II][reductions] asks for **weakly** incomparable $`\beta`$-r.e. sets. Strong reducibility implies weak reducibility (`Strong.weak`), so weak incomparability implies strong incomparability. The [second example](#examples) shows that the converse fails under $`V=L`$.
 
+Sacks calls a pair of strongly incomparable $`\beta`$-r.e. sets a “weak solution” to Post’s problem and leaves open whether every limit ordinal admits one [Sac90, ch. IX, §6, pp. 227–228][sacks-ix]. His sketch uses $`L_\beta`$ in place of Jensen’s hierarchy. The results here are over $`S_\beta`$.
+
 ## Main results on incomparability
 
 All Lean declarations in this section are in the namespace `OrdinalRecursion`.
@@ -45,7 +49,7 @@ The second theorem covers the case where both cofinalities are strictly below $`
 
 ### Lean proofs of known results
 
-Friedman and Sacks announced both weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs], where they credit Theorem 3 to S. D. Friedman. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. Sacks and Simpson proved weak incomparability for admissible $`\beta`$, that is, when $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ ([SS72][sacks-simpson], [Fri80, p. 30][post]). The second row uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
+Friedman and Sacks announced both weak incomparability results in [FS77, Theorems 2 and 3, p. 256][fs], where they credit Theorem 3 to S. D. Friedman. The first row records the weak incomparability conclusion of [Fri79, Theorem 3.13][high], including equality. Sacks and Simpson proved weak incomparability for admissible $`\beta`$, that is, when $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ ([SS72, Theorem 4.1, p. 351 and §5][sacks-simpson], [Fri80, p. 30][post]). The second row uses the characterization of [recursive regularity](#notation-and-definitions) proved in `recRegular_iff`.
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -119,7 +123,7 @@ A set is **$`\beta`$-recursive** if it and its complement in $`S_\beta`$ are $`\
 | At $`\beta=\aleph^L_{\omega_1^L}\cdot\omega`$ there is a degree $`\mathbf{h}\lt\mathbf{x}\lt\mathbf{k}`$ that is **join-irreducible** among all $`\beta`$-r.e. strong degrees. Whenever $`\mathbf{x}=\mathbf{u}\vee\mathbf{v}`$, either $`\mathbf{x}=\mathbf{u}`$ or $`\mathbf{x}=\mathbf{v}`$. | [`Friedman.intermediate`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/FriedmanSplitting.lean#L28) |
 | At the same ordinal, $`\mathbf{x}`$ can be chosen together with a degree $`\mathbf{h}\lt\mathbf{y}\lt\mathbf{x}`$ having [three representatives with different partition properties](#three-representatives-of-the-same-degree). | [`Friedman.three_partitions_with_dichotomy`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/LevelSplitting.lean#L107) |
 
-**Scope of the results.** The ordinal $`\beta`$ is **admissible** if and only if $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ [Fri79, p. 178][minima]. Equivalently, $`S_\beta`$ satisfies $`\Sigma_1`$-Collection ([`collection_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Collection.lean#L186)). Shore proved splitting for all nonzero degrees at every admissible ordinal [Sho75, Corollary 3.3, p. 73][shore]. In the range $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved splitting above $`\mathbf{h}`$ when the $`\Sigma_2`$ cofinality of $`\beta`$ is at least its $`\Sigma_2`$ projectum [Maa79, pp. 214–215][maass-splitting]. For the complete degree, the first row removes that hypothesis and also covers $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
+**Scope of the results.** The ordinal $`\beta`$ is **admissible** if and only if $`\mathrm{cf}_{\Sigma_1}(\beta)=\beta`$ [Fri79, p. 178][minima]. Equivalently, $`S_\beta`$ satisfies $`\Sigma_1`$-Collection ([`collection_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Collection.lean#L186)). Shore proved splitting for all nonzero degrees at every admissible ordinal [Sho75b, Corollary 3.3, p. 73][shore]. In the range $`\beta^\ast\le\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$, Maass proved splitting above $`\mathbf{h}`$ when the $`\Sigma_2`$ cofinality of $`\beta`$ is at least its $`\Sigma_2`$ projectum [Maa79, pp. 214–215][maass-splitting]. Bailey reports that the general splitting problem remained open in this range when the $`\Sigma_2`$ projectum exceeds the $`\Sigma_2`$ cofinality, although degrees strictly between $`\mathbf{h}`$ and $`\mathbf{k}`$ were already known [Bai97, Theorem 1.2(b), p. 291][bailey]. For the complete degree, the first row removes Maass’s extra hypothesis and also covers $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta^\ast`$.
 
 In [Maa79, p. 208][maass-definitions], the $`\Sigma_2`$ cofinality of $`\beta`$ is the least $`\delta`$ admitting a cofinal map $`\delta\to\beta`$, and the $`\Sigma_2`$ projectum is the least $`\delta`$ admitting an injection $`\beta\to\delta`$. In both definitions the graph must be $`\Sigma_2`$ over the level in question, here $`S_\beta`$.
 
@@ -131,23 +135,35 @@ More generally, suppose $`\mathrm{cf}_{\Sigma_1}(\beta)\lt\beta`$. Every $`\beta
 
 **Shore’s question.** A set $`A\subseteq S_\beta`$ is **regular** if $`A\cap P\in S_\beta`$ for every $`P\in S_\beta`$. Suppose $`\beta=\omega\cdot\xi`$ is admissible and $`\beta^\ast\lt\beta`$. Then the $`\beta`$-th level $`L_\beta`$ of Gödel’s constructible hierarchy satisfies $`L_\beta=J_\xi=S_\beta`$ [J72, Lemma 2.15, p. 255][coincidence].
 
-Shore observed that if the cofinality of $`\beta^\ast`$ computed in $`L_\beta`$ is less than the $`\Sigma_2`$ projectum of $`\beta`$, no nonregular $`\beta`$-r.e. set has an enumerable partition into two sets of strictly smaller degree [Sho75, §5, p. 76][shore]. Since the diagonal $`K`$ is nonregular ([`diagonal_nonregular`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L89)), Shore’s observation already rules out an enumerable partition of $`K`$ realizing a nontrivial splitting of $`\mathbf{k}`$ in this case.
+Shore observed that if the cofinality of $`\beta^\ast`$ computed in $`L_\beta`$ is less than the $`\Sigma_2`$ projectum of $`\beta`$, no nonregular $`\beta`$-r.e. set has an enumerable partition into two sets of strictly smaller degree [Sho75b, §5, p. 76][shore]. Since the diagonal $`K`$ is nonregular ([`diagonal_nonregular`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L89)), Shore’s observation already rules out an enumerable partition of $`K`$ realizing a nontrivial splitting of $`\mathbf{k}`$ in this case.
 
-Shore asked whether every nonregular $`\beta`$-r.e. set admits an enumerable partition into two sets of strictly smaller degree when that cofinality is at least the $`\Sigma_2`$ projectum [Sho75, §5, p. 76][shore].
+Shore asked whether every nonregular $`\beta`$-r.e. set admits an enumerable partition into two sets of strictly smaller degree when that cofinality is at least the $`\Sigma_2`$ projectum [Sho75b, §5, p. 76][shore].
 
 The answer is **no**. For every admissible $`\beta`$ with $`\beta^\ast\lt\beta`$, there is a nonregular $`\beta`$-r.e. set $`A\subseteq\beta^\ast`$ of complete degree such that whenever $`A=\bigcup_{i\lt n}X_i`$ with $`n\lt\omega`$, we have $`A\le_\beta X_i`$ for some $`i\lt n`$ ([`exists_nonregular_complete_set`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L97)). In particular, every enumerable partition of this $`A`$ has a part of degree $`\mathbf{k}`$.
 
-Shore formulates his question for subsets of $`\beta`$ [Sho75, pp. 68, 76][shore]. To code the ordered pairs in $`K`$ by ordinals below $`\beta^\ast`$, take a total $`\Sigma_1(S_\beta)`$ injection $`j:S_\beta\to\beta^\ast`$ ([`projectum_embedding`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L17)) and put $`A=j[K]`$. Then $`A`$ is $`\beta`$-r.e. and $`K=j^{-1}(A)`$. For any such cover of $`A`$, [`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L149) gives $`K\le_\beta X_i`$ for some $`i`$. Since $`A\le_\beta K`$ by completeness, $`A\le_\beta X_i`$ as well. If $`A`$ were regular, taking $`P=\beta^\ast`$ would give $`A=A\cap\beta^\ast\in L_\beta=S_\beta`$. With $`A`$ as a parameter, $`\exists y\,(j(x)=y\land y\notin A)`$ would then be a $`\Sigma_1(S_\beta)`$ definition of the complement of $`K`$, contradicting [`diagonal_nonrecursive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L63).
+Shore formulates his question for subsets of $`\beta`$ [Sho75b, pp. 68, 76][shore]. To code the ordered pairs in $`K`$ by ordinals below $`\beta^\ast`$, take a total $`\Sigma_1(S_\beta)`$ injection $`j:S_\beta\to\beta^\ast`$ ([`projectum_embedding`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L17)) and put $`A=j[K]`$. Then $`A`$ is $`\beta`$-r.e. and $`K=j^{-1}(A)`$. For any such cover of $`A`$, [`preimage_finite_cover`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L149) gives $`K\le_\beta X_i`$ for some $`i`$. Since $`A\le_\beta K`$ by completeness, $`A\le_\beta X_i`$ as well. If $`A`$ were regular, taking $`P=\beta^\ast`$ would give $`A=A\cap\beta^\ast\in L_\beta=S_\beta`$. With $`A`$ as a parameter, $`\exists y\,(j(x)=y\land y\notin A)`$ would then be a $`\Sigma_1(S_\beta)`$ definition of the complement of $`K`$, contradicting [`diagonal_nonrecursive`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Diagonal.lean#L63).
+
+Under the cofinality hypothesis in his question, Shore obtained a positive result for **simple** $`\beta`$-r.e. subsets of $`\beta^\ast`$ [Sho75a, Theorem 2.1 and the remark on p. 39][shore-irregular]. In Shore’s terminology, a $`\beta`$-r.e. set $`C\subseteq\beta^\ast`$ is simple if $`\beta^\ast\setminus C`$ is unbounded in $`\beta^\ast`$ and $`C`$ meets every unbounded $`\beta`$-finite subset of $`\beta^\ast`$. Every such set is the disjoint union of two simple $`\beta`$-r.e. sets of strictly smaller degree.
+
+**Owings’s conjecture.** A lightface $`\Pi^1_1`$ set of natural numbers is **simple** in Owings’s sense if its complement is infinite and contains no infinite $`\Pi^1_1`$ subset. Owings proved that every such simple set is the disjoint union of two weakly incomparable $`\Pi^1_1`$ sets of strictly smaller metadegree. He conjectured that simplicity could not be dropped and suggested Kleene’s $`\mathcal O`$ as a possible counterexample [Owi71, pp. 434–435, 438][owings].
+
+**Kleene’s $`\mathcal O`$ is a counterexample.** Let $`\beta=\omega_1^{\mathrm{CK}}`$ be the first nonrecursive ordinal. For every finite cover $`\mathcal O=\bigcup_{i\lt n}X_i`$, we have $`\mathcal O\le_\beta X_i`$ for some $`i\lt n`$. In particular, if the $`X_i`$ are $`\Pi^1_1`$, some $`X_i`$ has the same metadegree as $`\mathcal O`$.
+
+For the general argument, let $`\beta`$ be admissible with $`\beta^\ast\lt\beta`$, and let $`A`$ be $`\beta`$-r.e. Suppose that for each $`\beta`$-r.e. set $`B\subseteq\beta^\ast`$ there is a total $`\Sigma_1(S_\beta)`$ map $`g:S_\beta\to S_\beta`$ such that $`x\in B\iff g(x)\in A`$ for every $`x\lt\beta^\ast`$. Then every finite cover $`A=\bigcup_{i\lt n}X_i`$ has a member $`X_i`$ with $`A\le_\beta X_i`$ ([`finite_cover_of_many_one_complete`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Cover.lean#L173)). Indeed, taking $`B=j[K]`$ gives $`K=(g\circ j)^{-1}(A)`$, so the cover theorem gives $`K\le_\beta X_i`$ and completeness gives $`A\le_\beta K`$.
+
+The application to $`\mathcal O`$ uses classical facts outside the Lean formalization. The ordinal $`\beta=\omega_1^{\mathrm{CK}}`$ is admissible with $`\beta^\ast=\omega`$, and the $`\beta`$-r.e. subsets of $`\omega`$ are precisely the lightface $`\Pi^1_1`$ sets [Sac66, pp. 2–3, 6][sacks-regular]. For sets of natural numbers, the **metadegrees** are the strong degrees at this $`\beta`$. Sacks tests inclusion in a set and in its complement on metafinite sets ($`\beta`$-finite sets of ordinals) [Sac66, p. 3][sacks-regular]. These are the [separate subset and disjointness tests](#notation-and-definitions). Failure of either test is witnessed by a single element. For sets of natural numbers we can restrict both inputs and oracle queries to subsets of $`\omega`$. Inclusion requires the tested set to lie in $`\omega`$, and intersecting it with $`\omega`$ preserves disjointness.
+
+Kleene’s set $`\mathcal O`$ of ordinal notations is $`\Pi^1_1`$-complete under recursive many-one reductions [Sac90, ch. I, Theorems 2.2(i) and 5.4][sacks-i]. Thus for each $`\beta`$-r.e. set $`B\subseteq\omega`$ there is a recursive $`g:\omega\to\omega`$ with $`B=g^{-1}(\mathcal O)`$. Set $`g(x)=\omega`$ for $`x\in S_\beta\setminus\omega`$. This gives a total $`\Sigma_1(S_\beta)`$ map and preserves the preimage equality since $`\omega\notin\mathcal O`$. The general result now gives $`\mathcal O\le_\beta X_i`$ for some $`i`$. If the $`X_i`$ are $`\Pi^1_1`$, applying many-one completeness separately to each $`X_i`$ gives $`X_i\le_\beta\mathcal O`$ by [`strong_of_preimage`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Pullback.lean#L61).
 
 Further new results give criteria for [partitioning a specified set](#partitions-of-a-specified-set), [prescribing the degrees of its parts](#prescribing-the-degrees-of-the-parts), and [splitting above the half-jump](#splitting-above-the-half-jump).
 
 ### Lean proofs of known results
 
-Assume $`\beta`$ is admissible throughout the next table. By Sacks’s regular set theorem [Sac66, Theorem 1ᵅ, p. 6][sacks-regular], every $`\beta`$-r.e. degree has a regular $`\beta`$-r.e. representative ([`regular_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Representative.lean#L309)). Shore’s splitting theorem applies to such representatives [Sho75, Theorem, p. 66][shore].
+Assume $`\beta`$ is admissible throughout the next table. By Sacks’s regular set theorem [Sac66, Theorem 1ᵅ, p. 6][sacks-regular], every $`\beta`$-r.e. degree has a regular $`\beta`$-r.e. representative ([`regular_representative`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/Representative.lean#L309)). Shore’s splitting theorem applies to such representatives [Sho75b, Theorem, p. 66][shore].
 
 | Statement | Lean declaration |
 | --- | --- |
-| A $`\beta`$-r.e. degree is join-reducible if and only if it is nonzero [Sho75, Corollary 3.3, p. 73][shore]. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L59) |
+| A $`\beta`$-r.e. degree is join-reducible if and only if it is nonzero [Sho75b, Corollary 3.3, p. 73][shore]. | [`degree_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L59) |
 | Given a regular $`\beta`$-r.e. set $`A`$ and a nonrecursive $`\beta`$-r.e. set $`B`$, there is an enumerable partition $`A=X_0\sqcup X_1`$ with $`B\nleq_\beta X_i`$ for both $`i`$. | [`regular_avoidance`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L23) |
 | A regular $`\beta`$-r.e. set admits an enumerable partition realizing a nontrivial splitting of its degree if and only if it is nonrecursive. When $`\beta^\ast=\beta`$, this holds for every $`\beta`$-r.e. set. | [`regular_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L40), [`full_projectum_realizes_splitting_iff`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L50) |
 | Even if $`\beta^\ast\lt\beta`$, some $`\beta`$-r.e. representative of the complete degree admits an enumerable partition realizing a nontrivial splitting. | [`diagonal_splitting_of_collection`](Friedberg_Muchnik_Ordinal_Recursion/Splitting/RegularSplitting.lean#L79) |
@@ -368,6 +384,7 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 
 ## References
 
+- **Bai97.** Colin G. Bailey. *Relativized projecta and $`\beta`$-r.e. sets*. Archive for Mathematical Logic **36**, 289–296, 1997. [DOI][bailey].
 - **CF99.** C. T. Chong and Sy D. Friedman. *Ordinal recursion theory*. In *Handbook of Computability Theory*, Studies in Logic and the Foundations of Mathematics **140**, 277–299, Elsevier, 1999. [DOI](https://doi.org/10.1016/S0049-237X(99)80025-1) · [Author version](https://arxiv.org/abs/math/9609203). Section and theorem references here follow the author version.
 - **CM90.** C. T. Chong and K. J. Mourad. *Positive solutions to Post’s problem*. In *Recursion Theory Week*, Lecture Notes in Mathematics **1432**, 33–40, Springer, 1990. [DOI][chong-mourad] · [Publisher preview][dynamic].
 - **Friedberg57.** Richard M. Friedberg. *Two recursively enumerable sets of incomparable degrees of unsolvability (solution of Post’s problem, 1944)*. Proceedings of the National Academy of Sciences **43**(2), 236–238, 1957. [DOI][friedberg] · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/).
@@ -382,9 +399,12 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 - **Maa79.** Wolfgang Maass. *On $`\alpha`$- and $`\beta`$-recursively enumerable degrees*. Annals of Mathematical Logic **16**(3), 205–231, 1979. [DOI](https://doi.org/10.1016/0003-4843(79)90002-0) · [Author copy](https://igi-web.tugraz.at/PDF/9.pdf).
 - **Maa81.** Wolfgang Maass. *Recursively invariant $`\beta`$-recursion theory*. Annals of Mathematical Logic **21**(1), 27–73, 1981. [DOI](https://doi.org/10.1016/0003-4843(81)90015-2) · [Author copy](https://igi-web.tugraz.at/PDF/13.pdf).
 - **Muchnik56.** A. A. Muchnik. *On the unsolvability of the problem of reducibility in the theory of algorithms* (in Russian). Doklady Akademii Nauk SSSR **108**(2), 194–197, 1956. [Bibliographic record][muchnik].
+- **Owi71.** James C. Owings, Jr. *A splitting theorem for simple $`\Pi^1_1`$ sets*. The Journal of Symbolic Logic **36**(3), 433–438, 1971. [DOI][owings].
 - **Sac63.** Gerald E. Sacks. *On the degrees less than 0′*. Annals of Mathematics **77**(2), 211–231, 1963. [DOI][sacks-splitting].
 - **Sac66.** Gerald E. Sacks. *Post’s problem, admissible ordinals, and regularity*. Transactions of the American Mathematical Society **124**(1), 1–23, 1966. [DOI][sacks-regular].
-- **Sho75.** Richard A. Shore. *Splitting an $`\alpha`$-recursively enumerable set*. Transactions of the American Mathematical Society **204**, 65–77, 1975. [DOI][shore].
+- **Sac90.** Gerald E. Sacks. *Higher Recursion Theory*. Springer, 1990. Cambridge reprint, 2017. [Chapter I][sacks-i] · [Chapter IX][sacks-ix].
+- **Sho75a.** Richard A. Shore. *The irregular and non-hyperregular $`\alpha`$-r.e. degrees*. Israel Journal of Mathematics **22**(1), 28–41, 1975. [DOI][shore-irregular].
+- **Sho75b.** Richard A. Shore. *Splitting an $`\alpha`$-recursively enumerable set*. Transactions of the American Mathematical Society **204**, 65–77, 1975. [DOI][shore].
 - **SS72.** Gerald E. Sacks and Stephen G. Simpson. *The $`\alpha`$-finite injury method*. Annals of Mathematical Logic **4**(4), 343–367, 1972. [DOI][sacks-simpson].
 
 [problem]: https://www.logic.univie.ac.at/~dsyfriedman/papers/neg.solns.2.pdf#page=20
@@ -396,6 +416,7 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 [coincidence]: https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf#page=27
 [beta]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf
 [minima]: https://www.logic.univie.ac.at/~dsyfriedman/papers/beta.rec.pdf#page=7
+[bailey]: https://doi.org/10.1007/s001530050066
 [chong-mourad]: https://doi.org/10.1007/BFb0086112
 [dynamic]: https://page-one.springer.com/pdf/preview/10.1007/BFb0086112#page=2
 [survey]: https://arxiv.org/pdf/math/9609203#page=13
@@ -422,7 +443,11 @@ The [verification file](Verify.lean) checks selected theorem statements, confirm
 [maass-comparison]: https://igi-web.tugraz.at/PDF/13.pdf#page=32
 [cones]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=5
 [numerical-splitting]: https://www.logic.univie.ac.at/~dsyfriedman/papers/turing.meta.pdf#page=6
+[owings]: https://doi.org/10.2307/2269950
 [sacks-splitting]: https://doi.org/10.2307/1970214
 [sacks-simpson]: https://doi.org/10.1016/0003-4843(72)90004-6
 [sacks-regular]: https://doi.org/10.1090/S0002-9947-1966-0201299-1
+[sacks-i]: https://doi.org/10.1017/9781316717301.004
+[sacks-ix]: https://doi.org/10.1017/9781316717301.014
+[shore-irregular]: https://doi.org/10.1007/BF02757271
 [shore]: https://doi.org/10.1090/S0002-9947-1975-0379154-1

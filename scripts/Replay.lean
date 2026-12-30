@@ -41,6 +41,7 @@ run_cmd do
     ``OrdinalRecursion.Splitting.regular_partition,
     ``OrdinalRecursion.Splitting.regular_representative,
     ``OrdinalRecursion.Splitting.diagonal_finite_cover,
+    ``OrdinalRecursion.Splitting.finite_cover_of_many_one_complete,
     ``OrdinalRecursion.Splitting.diagonal_nonregular,
     ``OrdinalRecursion.Splitting.exists_nonregular_complete_set,
     ``OrdinalRecursion.Splitting.necessary_of_diagonal_realizes_splitting,

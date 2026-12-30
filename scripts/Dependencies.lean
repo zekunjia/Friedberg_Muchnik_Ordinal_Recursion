@@ -23,6 +23,7 @@ run_cmd do
       ``Splitting.regular_partition,
       ``Splitting.regular_representative,
       ``Splitting.diagonal_finite_cover,
+      ``Splitting.finite_cover_of_many_one_complete,
       ``Splitting.diagonal_nonregular,
       ``Splitting.exists_nonregular_complete_set,
       ``Splitting.necessary_of_diagonal_realizes_splitting,

@@ -167,4 +167,27 @@ theorem diagonal_binary_cover (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
     rw [r, e]
     exact or_iff_right (m x)
 
+/-- Let β be admissible with β* < β and let A be β-r.e. Suppose that for each β-r.e.
+B ⊆ β* some total Σ₁ map g on Sβ satisfies x ∈ B ↔ g(x) ∈ A for all x < β*.
+If A is a finite union of sets Xᵢ, then A is strongly reducible to some Xᵢ. -/
+theorem finite_cover_of_many_one_complete (h : IsSuccLimit β) (hc : sigmaOneCof β = β)
+    (b : projectum β < β) {A : Obj β → Prop} (na : Native1 Mem A)
+    (m : ∀ B : Obj β → Prop, Native1 Mem B → (∀ x, B x → Cut (projectum β) x) →
+      ∃ g : Obj β → Obj β, Native2 Mem (fun x y => g x = y) ∧
+        ∀ x, Cut (projectum β) x → (B x ↔ A (g x)))
+    {n : ℕ} (X : Fin n → Obj β → Prop) (e : ∀ x, A x ↔ ∃ i, X i x) :
+    ∃ i, Strong Mem A (X i) := by
+  obtain ⟨j, nj, inj, cut⟩ := projectum_embedding h
+  have nB : Native1 Mem (Cover.RangeOn j (diagonal h)) :=
+    (((diagonal_native h).apply .last).conj (nj.apply .last (Term.coord 0).lift)).ex
+  obtain ⟨g, ng, r⟩ := m _ nB (by rintro _ ⟨x, _, rfl⟩; exact cut x)
+  have nf : Native2 Mem (fun x y => g (j x) = y) :=
+    ((nj.apply (Term.coord 0).lift .last).conj
+      (ng.apply .last (Term.coord 1).lift)).ex.congr (by intro w; simp)
+  have k (x) : diagonal h x ↔ A (g (j x)) := by
+    rw [← r _ (cut x)]
+    exact ⟨fun t => ⟨x, t, rfl⟩, fun ⟨_, t, q⟩ => inj q ▸ t⟩
+  obtain ⟨i, s⟩ := preimage_finite_cover h hc b nf k X e
+  exact ⟨i, (diagonal_complete h na).trans s⟩
+
 end OrdinalRecursion.Splitting
